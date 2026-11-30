@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Opiina — landing page do canal de denúncias (2026-11-30)
+   Usa styles.css + contadores.css (mesmo esqueleto da landing de contadores);
+   aqui só o que é próprio desta página.
+   ========================================================================== */
+
+/* Título do topo sem a palavra que gira: <em> com o gradiente do site */
+.hero--parceria h1 em { white-space: nowrap; }
+
+/* Quem pode relatar: 2 cartões */
+.publicos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 880px; }
+.publicos .nicho__quem { min-height: 0; }
+
+/* Recursos em 3 colunas (6 cartões) */
+.ganhos--3 { grid-template-columns: repeat(3, 1fr); margin-top: 40px; margin-bottom: 0; }
+
+/* Categorias: as 16, um pouco maiores que na home */
+.categorias { gap: 10px; }
+.categorias li { padding: 9px 16px; background: #fff; color: var(--texto); font-size: 15px; }
+
+/* Planos com botão */
+.plano-mini__preco { margin-bottom: 20px; }
+.plano-mini__btn { width: 100%; margin-top: auto; }
+
+.duvidas__ajuda { margin-top: 28px; text-align: center; }
+
+@media (max-width: 1099px) {
+  .ganhos--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .publicos, .ganhos--3 { grid-template-columns: 1fr; }
+  .hero--parceria h1 em { white-space: normal; }
+}
