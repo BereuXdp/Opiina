@@ -65,13 +65,11 @@
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="nav__entrar" href="#parceria">Quero ser parceiro</a>
-      <a class="nav__entrar" href="parceiro-entrar.html">Entrar como parceiro</a>
       <a class="nav__voltar" href="index.html">← Voltar ao site do Opiina</a>
     </nav>
 
     <div class="cabecalho__acoes">
       <a class="voltar-site" href="index.html" title="Voltar ao site do Opiina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Voltar ao site</a>
-      <a class="btn btn--contorno cabecalho__login" href="parceiro-entrar.html">Entrar</a>
       <a class="btn btn--solido cabecalho__entrar" href="#parceria">Quero ser parceiro</a>
     </div>
     <button class="menu-botao" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu" data-menu-botao>
@@ -102,7 +100,7 @@
                 <a class="btn btn--solido btn--grande surgir s-botao" style="--d:.72s" href="#parceria">Quero ser parceiro</a>
                 <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="#como-funciona">Ver como funciona</a>
               </div>
-              <p class="fino surgir s-suave" style="--d:.9s">Cadastro na hora, com cupom e painel próprio. · <a href="parceiro-entrar.html">Já sou parceiro? Entrar</a></p>
+              <p class="fino surgir s-suave" style="--d:.9s">A parceria começa numa conversa rápida pelo WhatsApp.</p>
             </div>
 
             <!-- Ilustração do caminho da indicação (não é tela do produto) -->
@@ -168,9 +166,9 @@
           <span class="tag tag--clara">Como funciona</span>
           <h2 id="como-titulo">Três passos. <em>Sem letrinha miúda.</em></h2>
           <ol class="trilha">
-            <li class="trilha__passo"><b aria-hidden="true">1</b><h3>Cadastre-se</h3><p>Crie sua conta de parceiro nesta página. Seu cupom sai na hora, junto com o acesso ao seu painel.</p></li>
-            <li class="trilha__passo"><b aria-hidden="true">2</b><h3>Indique</h3><p>Mande seu cupom ou seu link pras empresas que você atende. Quem usa o cupom ganha desconto na assinatura.</p></li>
-            <li class="trilha__passo"><b aria-hidden="true">3</b><h3>Receba</h3><p>Acompanhe no painel quem usou seu cupom. Quando o cliente paga o plano, a comissão entra no seu saldo e você pede o saque.</p></li>
+            <li class="trilha__passo"><b aria-hidden="true">1</b><h3>Fale com a gente</h3><p>Mande uma mensagem pelo WhatsApp. A gente explica a comissão e combina como você vai indicar.</p></li>
+            <li class="trilha__passo"><b aria-hidden="true">2</b><h3>Indique</h3><p>Apresente o Opiina pras empresas que você atende, do jeito que combinarmos.</p></li>
+            <li class="trilha__passo"><b aria-hidden="true">3</b><h3>Receba</h3><p>Quando o cliente indicado paga o plano, você recebe a comissão.</p></li>
           </ol>
         </div>
       </div>
@@ -280,85 +278,26 @@
       </div>
     </section>
 
-    <!-- Cadastro do parceiro (2026-11-19): cria a conta e entrega o cupom na hora.
-         PROTÓTIPO: a conta fica guardada no navegador (assets/js/parceiros.js). No app, o envio cria a conta no servidor. -->
+    <!-- Seja parceiro (2026-12-02): o cadastro com cupom e painel era protótipo (ficava só no navegador).
+         Até o app ter o programa de verdade, a parceria começa no WhatsApp. O formulário antigo está no histórico do Git. -->
     <section class="sec" id="parceria" aria-labelledby="parceria-titulo">
       <div class="sec__in parceria">
         <div class="parceria__texto">
           <span class="tag revelar">Seja parceiro</span>
-          <h2 class="revelar" id="parceria-titulo">Crie sua conta e <em>pegue seu cupom</em></h2>
-          <p class="sub revelar">Leva um minuto. No fim, você já sai com o cupom e o acesso ao seu painel de parceiro.</p>
+          <h2 class="revelar" id="parceria-titulo">Fale com a gente e <em>vire parceiro</em></h2>
+          <p class="sub revelar">A parceria começa numa conversa: a gente explica como funciona a comissão, tira suas dúvidas e combina como você vai indicar.</p>
           <ul class="parceria__lista revelar">
-            <li><svg aria-hidden="true"><use href="#c-check"/></svg>Cupom próprio, que dá desconto pro seu cliente</li>
-            <li><svg aria-hidden="true"><use href="#c-check"/></svg>Painel com quem usou o cupom e quanto você tem a receber</li>
-            <li><svg aria-hidden="true"><use href="#c-check"/></svg>Saque da comissão por PIX, pedido no próprio painel</li>
+            <li><svg aria-hidden="true"><use href="#c-check"/></svg>Comissão por cliente indicado que assinar</li>
+            <li><svg aria-hidden="true"><use href="#c-check"/></svg>Condições combinadas direto com a equipe do Opiina</li>
+            <li><svg aria-hidden="true"><use href="#c-check"/></svg>Serve pra clientes de qualquer nicho que atende o público</li>
           </ul>
         </div>
 
-        <div class="cartao revelar">
-          <form class="form" id="form-parceria" novalidate data-form-parceria>
-            <div class="campo">
-              <label for="p-nome">Seu nome</label>
-              <input id="p-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Ana Souza" required aria-describedby="p-nome-erro">
-              <p class="campo__erro" id="p-nome-erro" hidden></p>
-            </div>
-            <div class="campo">
-              <label for="p-escritorio">Escritório de contabilidade</label>
-              <input id="p-escritorio" name="escritorio" type="text" autocomplete="organization" placeholder="Ex.: Souza Contabilidade" required aria-describedby="p-escritorio-erro">
-              <p class="campo__erro" id="p-escritorio-erro" hidden></p>
-            </div>
-            <div class="form__dupla">
-              <div class="campo">
-                <label for="p-email">E-mail</label>
-                <input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@escritorio.com.br" required aria-describedby="p-email-erro">
-                <p class="campo__erro" id="p-email-erro" hidden></p>
-              </div>
-              <div class="campo">
-                <label for="p-telefone">WhatsApp</label>
-                <input id="p-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required aria-describedby="p-telefone-erro">
-                <p class="campo__erro" id="p-telefone-erro" hidden></p>
-              </div>
-            </div>
-            <div class="campo">
-              <label for="p-senha">Crie uma senha</label>
-              <input id="p-senha" name="senha" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required aria-describedby="p-senha-erro">
-              <p class="campo__erro" id="p-senha-erro" hidden></p>
-            </div>
-            <div class="campo">
-              <label for="p-clientes">Quantos clientes o escritório atende? <span class="campo__opcional">(opcional)</span></label>
-              <select id="p-clientes" name="clientes">
-                <option value="">Prefiro não dizer</option>
-                <option value="1-5">De 1 a 5</option>
-                <option value="6-20">De 6 a 20</option>
-                <option value="21-50">De 21 a 50</option>
-                <option value="51-200">De 51 a 200</option>
-                <option value="200+">Mais de 200</option>
-              </select>
-            </div>
-            <fieldset class="campo campo--grupo">
-              <legend>Nichos dos seus clientes <span class="campo__opcional">(opcional)</span></legend>
-              <div class="opcoes">
-                <label class="opcao"><input type="checkbox" name="nichos" value="alimentacao">Alimentação</label>
-                <label class="opcao"><input type="checkbox" name="nichos" value="varejo">Varejo e shoppings</label>
-                <label class="opcao"><input type="checkbox" name="nichos" value="saude-beleza">Saúde e beleza</label>
-                <label class="opcao"><input type="checkbox" name="nichos" value="servicos">Serviços em geral</label>
-              </div>
-            </fieldset>
-            <button class="btn btn--solido btn--grande form__enviar" type="submit">Criar conta e pegar meu cupom</button>
-            <p class="form__nota">Já é parceiro? <a href="parceiro-entrar.html">Entrar no seu painel</a></p>
-          </form>
-
-          <div class="sucesso" data-sucesso hidden>
-            <svg class="sucesso__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            <h3 tabindex="-1" data-sucesso-titulo>Conta criada!</h3>
-            <p><span data-sucesso-nome></span>, este é o seu cupom de parceiro:</p>
-            <div class="cupom">
-              <strong class="cupom__codigo" data-sucesso-cupom></strong>
-              <button class="btn btn--contorno cupom__copiar" type="button" data-copiar-cupom>Copiar</button>
-            </div>
-            <p class="sucesso__dica">Quem usar o cupom no cadastro do Opiina ganha desconto, e a indicação aparece no seu painel.</p>
-            <a class="btn btn--solido btn--grande sucesso__painel" href="painel/parceiro.html?novo=1">Abrir meu painel</a>
-          </div>
+        <div class="cartao parceria__zap revelar">
+          <h3>Quero ser parceiro</h3>
+          <p>Mande uma mensagem pelo WhatsApp. A gente responde e explica tudo.</p>
+          <a class="btn btn--solido btn--grande" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Sou%20contador%20e%20quero%20ser%20parceiro%20do%20Opiina." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <p class="parceria__zap-numero">(85) 99760-4444</p>
         </div>
       </div>
     </section>
@@ -371,11 +310,11 @@
         <div class="faq revelar">
           <details><summary>Quem pode ser parceiro?</summary><p>Contadores e escritórios de contabilidade, de qualquer nicho. O que importa é ter clientes que atendem o público.</p></details>
           <details><summary>Serve pra que tipo de negócio?</summary><p>Pra quem atende o público: alimentação, varejo e shoppings, saúde e beleza e serviços em geral. Funciona numa unidade só ou na rede toda.</p></details>
-          <details><summary>Quanto eu ganho por indicação?</summary><p>Uma comissão única por cliente indicado que assinar: um percentual da primeira mensalidade do plano escolhido. O percentual aparece no seu painel de parceiro.</p></details>
-          <details><summary>Como funciona o cupom?</summary><p>Ao criar a conta, você recebe um cupom próprio. O cliente digita o cupom (ou abre o seu link de indicação) no cadastro do Opiina e ganha desconto na assinatura. A indicação aparece no seu painel na hora.</p></details>
-          <details><summary>Como recebo a comissão?</summary><p>Quando o cliente indicado paga o plano, a comissão entra no seu saldo. Você cadastra a chave PIX e pede o saque pelo próprio painel.</p></details>
+          <details><summary>Quanto eu ganho por indicação?</summary><p>Uma comissão única por cliente indicado que assinar: um percentual da primeira mensalidade do plano escolhido. O percentual é combinado na conversa pelo WhatsApp.</p></details>
+          <details><summary>Como a indicação é registrada?</summary><p>Na conversa pelo WhatsApp, a gente combina com você como identificar os clientes que você indicar.</p></details>
+          <details><summary>Como recebo a comissão?</summary><p>Depois que o cliente indicado paga o plano. A forma de pagamento é combinada com você na conversa.</p></details>
           <details><summary>Como meu cliente começa a usar?</summary><p>Ele escolhe o plano, cria a conta e usa o Opiina por 7 dias grátis. Para continuar, faz o pagamento pelo painel, numa página segura da Stripe.</p></details>
-          <details><summary>O que o Opiina faz, em uma frase?</summary><p>Captura o NPS, mostra o que o cliente falou e organiza o atendimento num Kanban simples — numa unidade ou na rede toda.</p></details>
+          <details><summary>O que o Opiina faz, em uma frase?</summary><p>Dá à empresa um canal de denúncias para clientes e equipe e uma pesquisa NPS, com tudo organizado num painel, numa unidade ou na rede toda.</p></details>
         </div>
       </div>
     </section>
@@ -385,9 +324,9 @@
       <div class="sec__in">
         <div class="cta revelar">
           <h2 id="cta-titulo">Leu até aqui? <em>Já tem cliente em mente.</em></h2>
-          <p class="sub">Crie sua conta, pegue seu cupom e indique o Opiina pras empresas que você atende.</p>
+          <p class="sub">Fale com a gente no WhatsApp e comece a indicar o Opiina pras empresas que você atende.</p>
           <div class="acoes">
-            <a class="btn btn--solido btn--grande" href="#parceria">Quero ser parceiro</a>
+            <a class="btn btn--solido btn--grande" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Sou%20contador%20e%20quero%20ser%20parceiro%20do%20Opiina." target="_blank" rel="noopener">Falar no WhatsApp</a>
             <a class="btn btn--contorno btn--grande" href="index.html">Conhecer o Opiina</a>
           </div>
         </div>
@@ -408,7 +347,6 @@
       <a href="#planos">Planos</a>
       <a href="#parceria">Seja parceiro</a>
       <a href="#duvidas">Dúvidas</a>
-      <a href="parceiro-entrar.html">Entrar (parceiro)</a>
       <a href="painel/suporte.html">Suporte</a>
     </nav>
     <p class="rodape__credito"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="assets/img/devmais-logo-dark.svg" alt="Dev+" height="20"></a> Desenvolvido por <a href="https://devmais.com">Dev+</a> · <a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>

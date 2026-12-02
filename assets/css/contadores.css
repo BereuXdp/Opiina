@@ -327,3 +327,11 @@
   .cartao { padding: 24px 18px; }
   .faixa__trilho li { font-size: 14px; }
 }
+
+/* Seja parceiro pelo WhatsApp (2026-12-02), no lugar do cadastro de protótipo */
+.parceria__zap { display: grid; justify-items: start; gap: 12px; padding: 32px; }
+.parceria__zap h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.parceria__zap p { color: var(--mudo); }
+.parceria__zap .btn { margin-top: 6px; }
+.parceria__zap-numero { font-size: 14px; }
+@media (max-width: 560px) { .parceria__zap { padding: 24px; } .parceria__zap .btn { width: 100%; } }
