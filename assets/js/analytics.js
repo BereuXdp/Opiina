@@ -3,8 +3,9 @@
 //
 // COMO LIGAR: crie o projeto em clarity.microsoft.com (Settings › Overview › Project ID)
 // e cole o ID abaixo. Vazio = desligado. Em localhost nunca carrega, para não sujar os dados.
-// No Clarity, deixe Settings › Masking em "Strict": o que for digitado em formulário não aparece nas gravações.
-const CLARITY_ID = '';
+// Mascaramento no Clarity: "Equilibrado" (padrão), que já esconde o que é digitado (e-mail, senha, campos).
+// Não usar "Rígido": ele esconde todo o texto da página e as gravações ficam ilegíveis.
+const CLARITY_ID = 'zmwco1y75g';   // projeto "Opiina" (criado em 2026-12-02)
 
 (() => {
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
