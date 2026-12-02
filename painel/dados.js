@@ -135,7 +135,9 @@ window.OPIINA_DEMO = {
   // criada: dias a partir de hoje. identificacao: null = anônima. Relatos fictícios.
   denunciaSituacoes: ['Recebida', 'Em análise', 'Em investigação', 'Aguardando informações', 'Concluída', 'Arquivada'],
   denunciaPrioridades: ['Baixa', 'Média', 'Alta', 'Crítica'],
-  denunciaCategorias: ['Assédio moral', 'Assédio sexual', 'Discriminação', 'Racismo', 'Injúria racial', 'Homofobia', 'Transfobia',
+  // Assuntos de cliente na frente (cliente, 2026-12-02: "quem mais denuncia é o cliente"); os de trabalho seguem
+  denunciaCategorias: ['Mau atendimento ou grosseria', 'Higiene e segurança', 'Cobrança ou preço errado', 'Conduta da equipe',
+    'Assédio moral', 'Assédio sexual', 'Discriminação', 'Racismo', 'Injúria racial', 'Homofobia', 'Transfobia',
     'Intolerância religiosa', 'Fraude', 'Corrupção', 'Conflito de interesses', 'Violação de políticas internas',
     'Segurança do trabalho', 'LGPD / privacidade', 'Conduta inadequada', 'Outro'],
   // Prazo para concluir, em dias a partir do recebimento (PROPOSTA do protótipo, 2026-11-27; a confirmar com o cliente)
@@ -145,6 +147,16 @@ window.OPIINA_DEMO = {
   // Denúncias de exemplo (fictícias). Dias a partir de hoje: criada = recebida; primeiraAnalise = saiu de "Recebida";
   // concluida = encerrada. mensagens = conversa com quem denunciou pelo protocolo (quem denunciou vê; anotações internas não).
   denuncias: [
+    { id: 'DEN-1021', categoria: 'Higiene e segurança', unidade: 'Centro', criada: 0, identificacao: null, situacao: 'Recebida', prioridade: 'Alta',
+      resumo: 'Barata perto do balcão de sobremesas',
+      relato: 'Vi uma barata andando perto do balcão de sobremesas por volta das 21h. Avisei um garçom, mas ninguém fez nada.' },
+    { id: 'DEN-1020', categoria: 'Cobrança ou preço errado', unidade: 'Orla', criada: -2, primeiraAnalise: -1, identificacao: { nome: 'Paulo R.', contato: '(11) 90000-0001' }, situacao: 'Em análise', prioridade: 'Média',
+      resumo: 'Taxa de serviço cobrada duas vezes',
+      relato: 'A conta veio com a taxa de serviço lançada duas vezes. Só percebi em casa, olhando o extrato do cartão.' },
+    { id: 'DEN-1019', categoria: 'Mau atendimento ou grosseria', unidade: 'Shopping Norte', criada: -4, primeiraAnalise: -3, concluida: -1, identificacao: null, situacao: 'Concluída', prioridade: 'Média',
+      desfecho: 'Procedente', medidas: 'Conversa com o atendente e reforço do treinamento de atendimento da unidade.',
+      resumo: 'Atendente respondeu de forma grosseira',
+      relato: 'Pedi para trocar um prato que veio frio e o atendente respondeu de forma grosseira na frente da minha família.' },
     { id: 'DEN-1018', categoria: 'Assédio moral', unidade: 'Shopping Norte', criada: -1, identificacao: null, situacao: 'Recebida', prioridade: 'Alta',
       resumo: 'Gerente grita com a equipe na frente dos clientes',
       relato: 'No turno da noite, o gerente grita com os atendentes na frente dos clientes e ameaça cortar a folga de quem reclama. Aconteceu de novo no sábado.' },

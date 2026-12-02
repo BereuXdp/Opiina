@@ -26,7 +26,8 @@
   <!-- Landing page do canal de denúncias, o carro-chefe do Opiina (pedido do cliente, 2026-11-30).
        Mesmo esqueleto e componentes de contadores.html (contadores.css) + canal-de-denuncias.css.
        Só fatos já publicados na home (#denuncias) e confirmados: link e QR Code por unidade, separado da pesquisa,
-       clientes e equipe, anônimo ou com nome, protocolo, situação e prioridade, 16 categorias do app, todos os planos.
+       clientes e equipe, anônimo ou com nome, protocolo, situação e prioridade, 20 categorias (4 de cliente, 2026-12-02), todos os planos,
+       implantação inclusa e Lei 14.457/2022 + NR-1 (validado pelo cliente em 2026-12-02; dizer "ajuda a cumprir", nunca "cumpre").
        Fora de propósito (a confirmar com o app): conversa pelo protocolo, prazos, desfecho, exportação, anonimato "absoluto". -->
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
@@ -96,7 +97,7 @@
                 <a class="btn btn--solido btn--grande surgir s-botao" style="--d:.72s" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20conhecer%20o%20canal%20de%20den%C3%BAncias." target="_blank" rel="noopener">Pedir uma demonstração</a>
                 <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="#planos">Ver planos</a>
               </div>
-              <p class="fino surgir s-suave" style="--d:.9s">Vem em todos os planos do Opiina, com 7 dias grátis. · <a href="#como-funciona">Ver como funciona</a></p>
+              <p class="fino surgir s-suave" style="--d:.9s"><strong>Ajuda a cumprir a Lei 14.457/2022 e a NR-1.</strong> Em todos os planos, com 7 dias grátis. · <a href="#como-funciona">Ver como funciona</a></p>
             </div>
 
             <!-- Ilustração do caminho de uma denúncia (não é tela do produto) -->
@@ -134,7 +135,7 @@
           </li>
           <li class="fato surgir s-fato" style="--d:1.15s">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            Em todos os planos · 7 dias grátis
+            7 dias grátis com implantação feita por nós
           </li>
         </ul>
       </div>
@@ -172,7 +173,7 @@
           <li class="nicho revelar">
             <svg aria-hidden="true"><use href="#d-cliente"/></svg>
             <h3>O cliente</h3>
-            <p class="nicho__quem">Viu algo errado no salão, no atendimento ou no caixa.</p>
+            <p class="nicho__quem">Foi mal atendido, viu falta de higiene, foi cobrado errado ou presenciou uma conduta errada da equipe.</p>
             <p class="nicho__uso">Lê o QR Code na mesa ou no balcão e relata pelo celular, na hora.</p>
           </li>
           <li class="nicho revelar" style="--d:.08s">
@@ -182,6 +183,7 @@
             <p class="nicho__uso">Abre o link do mural ou do grupo da equipe e relata sem precisar se expor.</p>
           </li>
         </ul>
+        <p class="denuncia__lei revelar"><strong>Ajuda a cumprir a lei.</strong> A Lei 14.457/2022 pede um canal de denúncia de assédio nas empresas com CIPA, e a NR-1 cobra a gestão dos riscos psicossociais. O canal do Opiina atende a equipe e ainda abre espaço para o cliente. As regras internas e o treinamento continuam com a empresa.</p>
       </div>
     </section>
 
@@ -218,8 +220,8 @@
           </li>
           <li class="ganho revelar" style="--d:.16s">
             <svg aria-hidden="true"><use href="#d-categorias"/></svg>
-            <h3>16 categorias</h3>
-            <p>O relato já chega classificado, do assédio à fraude.</p>
+            <h3>20 categorias</h3>
+            <p>O relato já chega classificado, do mau atendimento ao assédio.</p>
           </li>
         </ul>
       </div>
@@ -230,8 +232,9 @@
       <div class="sec__in sec__in--estreito">
         <span class="tag revelar">Categorias</span>
         <h2 class="revelar" id="categorias-titulo">O que dá pra <em>relatar</em></h2>
-        <p class="sub revelar">São 16 categorias. Se nenhuma servir, tem "Outro".</p>
+        <p class="sub revelar">São 20 categorias, de cliente e de equipe. Se nenhuma servir, tem "Outro".</p>
         <ul class="denuncia__categorias categorias revelar">
+          <li>Mau atendimento ou grosseria</li><li>Higiene e segurança</li><li>Cobrança ou preço errado</li><li>Conduta da equipe</li>
           <li>Assédio moral</li><li>Assédio sexual</li><li>Discriminação</li><li>Racismo</li>
           <li>Injúria racial</li><li>Homofobia</li><li>Transfobia</li><li>Intolerância religiosa</li>
           <li>Fraude</li><li>Corrupção</li><li>Conflito de interesses</li><li>Violação de políticas internas</li>
@@ -246,6 +249,7 @@
         <span class="tag revelar">Planos</span>
         <h2 class="revelar" id="planos-titulo">O canal vem em <em>todos os planos</em></h2>
         <p class="sub revelar">Todos os planos têm todas as funções do Opiina, e o canal de denúncias é uma delas. Muda só quantas unidades e quantos usuários você precisa. 7 dias grátis pra testar.</p>
+        <p class="planos__implantacao revelar"><strong>Implantação inclusa:</strong> a gente configura o canal na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor.</p>
         <ul class="planos-mini">
           <li class="plano-mini revelar">
             <span class="ptag">Ideal para começar</span>
@@ -280,6 +284,8 @@
         <h2 class="revelar" id="duvidas-titulo">Perguntas <em>frequentes</em></h2>
         <div class="faq revelar">
           <details><summary>Quem pode fazer uma denúncia?</summary><p>Clientes e equipe. Cada unidade tem um link e um QR Code próprios, que você divulga onde fizer sentido: na mesa, no balcão, no mural ou no grupo da equipe.</p></details>
+          <details><summary>Minha empresa precisa ter um canal de denúncias?</summary><p>Empresas com CIPA precisam ter um canal para denúncias de assédio (Lei 14.457/2022), e a NR-1 passou a cobrar a gestão dos riscos psicossociais. O Opiina ajuda a cumprir essa parte com um canal pronto, com protocolo e registro de cada caso. As regras internas e o treinamento da equipe continuam com a empresa.</p></details>
+          <details><summary>Vocês ajudam a configurar?</summary><p>Sim. A implantação vem em todos os planos: a gente configura o canal na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor.</p></details>
           <details><summary>Quem relata precisa se identificar?</summary><p>Não. Quem relata escolhe se quer se identificar ou ficar anônimo.</p></details>
           <details><summary>Como sei que a denúncia foi registrada?</summary><p>Cada relato ganha um protocolo, um número próprio, e entra no painel do Opiina.</p></details>
           <details><summary>Como a gestão acompanha os casos?</summary><p>No painel, cada denúncia tem categoria, unidade, prioridade e situação: recebida, em análise, em investigação, aguardando informações ou concluída.</p></details>
@@ -296,7 +302,7 @@
       <div class="sec__in">
         <div class="cta revelar">
           <h2 id="cta-titulo">Dê a quem viu algo errado <em>um lugar pra falar.</em></h2>
-          <p class="sub">Link e QR Code por unidade, protocolo para cada relato e acompanhamento no painel. Em todos os planos, a partir de R$ 147,00 por mês.</p>
+          <p class="sub">Link e QR Code por unidade, protocolo para cada relato e acompanhamento no painel. Em todos os planos, a partir de R$ 147,00 por mês, com implantação feita por nós.</p>
           <div class="acoes">
             <a class="btn btn--solido btn--grande" href="#planos">Ver planos</a>
             <a class="btn btn--contorno btn--grande" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20conhecer%20o%20canal%20de%20den%C3%BAncias." target="_blank" rel="noopener">Pedir uma demonstração</a>

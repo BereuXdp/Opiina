@@ -930,3 +930,16 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
 .rodape__credito { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; }
 .rodape__credito img { height: 20px; width: auto; }
 .rodape__credito a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Oferta com o canal de denúncias na frente (cliente, 2026-12-02) */
+.denuncia__texto .sub:has(+ .denuncia__lei) { margin-bottom: 16px; }
+.denuncia__lei {
+  margin-bottom: 24px; padding: 14px 16px; border-left: 3px solid var(--acento); border-radius: 0 12px 12px 0;
+  background: var(--bg-suave); color: var(--mudo); font-size: 15px; line-height: 1.55;
+}
+.denuncia__lei strong { color: var(--texto); }
+.planos__implantacao {
+  max-width: 820px; margin: -8px auto 28px; padding: 14px 20px; border: 1px solid rgba(37, 99, 235, .22); border-radius: 14px;
+  background: #EEF4FF; color: var(--texto); font-size: 15px; line-height: 1.5; text-align: center;
+}
+.publicos + .denuncia__lei { margin-top: 28px; margin-bottom: 0; }
