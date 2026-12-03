@@ -243,7 +243,7 @@ function baixarQr(texto, arquivo) {
 
 // Pop-up "Links": escolhe a unidade (quando há mais de uma) e mostra o link com "Copiar link",
 // o QR Code e "Baixar imagem". itens: [{ nome, link, arquivo, abrir? }]. Montado no primeiro uso.
-function abrirLinks({ titulo, sub = '', itens, inicial = 0 }) {
+function abrirLinks({ titulo, sub = '', itens, inicial = 0, rotuloAbrir = 'Abrir a pesquisa' }) {
   let dlg = document.querySelector('[data-qr-janela]');
   if (!dlg) {
     dlg = document.createElement('dialog');
@@ -264,7 +264,7 @@ function abrirLinks({ titulo, sub = '', itens, inicial = 0 }) {
       </div>
       <p class="qr-janela__dica">Teste o QR Code com a câmera do celular antes de imprimir. Para mesas e balcão, imprima com pelo menos 3 cm de lado.</p>
       <div class="confirmar__acoes">
-        <a class="btn btn--fantasma" data-qr-abrir target="_blank" rel="noopener" hidden>Abrir a pesquisa<span class="visualmente-oculto"> (nova aba)</span></a>
+        <a class="btn btn--fantasma" data-qr-abrir target="_blank" rel="noopener" hidden><span data-qr="abrir-texto">Abrir a pesquisa</span><span class="visualmente-oculto"> (nova aba)</span></a>
         <button class="btn btn--secundario" type="button" data-qr-baixar>Baixar QR Code (PNG)</button>
       </div>`;
     document.body.append(dlg);
@@ -278,6 +278,7 @@ function abrirLinks({ titulo, sub = '', itens, inicial = 0 }) {
   const q = (nome) => dlg.querySelector(`[data-qr="${nome}"]`);
   q('titulo').textContent = titulo;
   q('sub').textContent = sub;
+  q('abrir-texto').textContent = rotuloAbrir;
   const grupo = q('unidades');
   grupo.hidden = itens.length < 2;
   grupo.innerHTML = itens.map((it, i) => `<button type="button" class="qr-janela__unidade" data-qr-unidade="${i}" aria-pressed="false">${icone('loja')}${esc(it.nome)}</button>`).join('');

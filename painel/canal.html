@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="painel.css">
   <script src="dados.js" defer></script>
+  <script src="canal-config.js" defer></script>
   <script src="canal.js" defer></script>
 </head>
 <!--
@@ -83,7 +84,9 @@
             <p class="campo__erro" id="d-relato-erro" hidden>Conte o que aconteceu (pelo menos 20 caracteres).</p>
           </div>
 
-          <fieldset class="canal__ident">
+          <div class="canal__extras" data-canal-extras></div>
+
+          <fieldset class="canal__ident" data-canal-ident>
             <legend class="campo__rotulo">Como você quer enviar?</legend>
             <label class="cl-opcao"><input type="radio" name="ident" value="anonima" checked><span><strong>Anônimo</strong>Sem nome e sem contato. Não dá para falarem com você.</span></label>
             <label class="cl-opcao"><input type="radio" name="ident" value="identificada"><span><strong>Com meu nome</strong>O time responsável pode falar com você para entender melhor.</span></label>

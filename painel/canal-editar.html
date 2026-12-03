@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Configurar o canal — Opiina</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/icons/logo-opiina-64.png" type="image/png">
+  <!-- Login de demonstração: sem ele, volta para o login (protótipo) -->
+  <script>try { if (/[?&]demo=1/.test(location.search)) sessionStorage.setItem('opiina-demo', '1'); if (!sessionStorage.getItem('opiina-demo')) location.replace('../login.html'); } catch (e) {}</script>
+  <!-- Modo escuro: escolha guardada (botão no menu) ou, sem escolha, o tema do sistema. Antes do CSS, para não piscar. -->
+  <script>try { var t = localStorage.getItem('opiina-tema'); if (t === 'escuro' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.tema = 'escuro'; } catch (e) {}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="painel.css">
+  <script src="dados.js" defer></script>
+  <script src="painel.js" defer></script>
+  <script src="canal-config.js" defer></script>
+  <script src="canal-editar.js" defer></script>
+</head>
+<!-- Protótipo (2026-12-03): configurar o canal de denúncias no mesmo formato da criação de pesquisa
+     (etapas numeradas + prévia ao vivo no celular + salvar rascunho / publicar). Um canal só por empresa. -->
+<body data-tela="denuncias" data-subtela="canal-editar">
+  <a class="pular" href="#conteudo" data-fora-do-menu>Pular para o conteúdo</a>
+
+  <div class="app">
+    <header class="barra-movel" data-fora-do-menu>
+      <button class="botao-icone" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral" data-menu-abrir>
+        <svg class="icone" aria-hidden="true"><use href="icones.svg#menu"/></svg>
+      </button>
+      <a class="marca" href="index.html"><img src="../assets/icons/logo-opiina-256.png" alt="" width="256" height="256">Opiina</a>
+    </header>
+
+    <aside class="lateral" id="menu-lateral" aria-label="Menu do painel" data-lateral>
+      <div class="lateral__topo">
+        <a class="marca" href="index.html"><img src="../assets/icons/logo-opiina-256.png" alt="" width="256" height="256">Opiina</a>
+        <button class="botao-icone lateral__fechar" type="button" aria-label="Fechar menu" data-menu-fechar>
+          <svg class="icone" aria-hidden="true"><use href="icones.svg#fechar"/></svg>
+        </button>
+      </div>
+      <span class="marca__empresa">Casa Exemplo</span>
+
+      <nav class="nav" aria-label="Principal">
+        <div class="nav__grupo">
+          <p class="nav__titulo">Visão geral</p>
+          <a class="nav__item" href="index.html" data-nav="dashboard"><svg class="icone" aria-hidden="true"><use href="icones.svg#dashboard"/></svg>Dashboard</a>
+          <a class="nav__item" href="ranking.html" data-nav="ranking"><svg class="icone" aria-hidden="true"><use href="icones.svg#ranking"/></svg>Ranking</a>
+        </div>
+        <div class="nav__grupo">
+          <p class="nav__titulo">Atendimento</p>
+          <a class="nav__item" href="feedbacks.html" data-nav="feedbacks"><svg class="icone" aria-hidden="true"><use href="icones.svg#feedbacks"/></svg>Feedbacks<span class="nav__selo" data-selo-vencidas hidden></span></a>
+          <a class="nav__item" href="avaliacoes.html" data-nav="avaliacoes"><svg class="icone" aria-hidden="true"><use href="icones.svg#estrela"/></svg>Avaliações</a>
+          <a class="nav__item" href="denuncias.html" data-nav="denuncias"><svg class="icone" aria-hidden="true"><use href="icones.svg#denuncias"/></svg>Denúncias</a>
+        </div>
+        <div class="nav__grupo">
+          <p class="nav__titulo">Pesquisa e clientes</p>
+          <a class="nav__item" href="pesquisas.html" data-nav="pesquisas"><svg class="icone" aria-hidden="true"><use href="icones.svg#pesquisas"/></svg>Pesquisas</a>
+          <a class="nav__item" href="clientes.html" data-nav="clientes"><svg class="icone" aria-hidden="true"><use href="icones.svg#clientes"/></svg>Clientes</a>
+          <a class="nav__item" href="breve.html?tela=premios" data-nav="premios"><svg class="icone" aria-hidden="true"><use href="icones.svg#premios"/></svg>Prêmios</a>
+        </div>
+        <div class="nav__grupo">
+          <a class="nav__item" href="configuracoes.html" data-nav="configuracoes"><svg class="icone" aria-hidden="true"><use href="icones.svg#config"/></svg>Configurações</a>
+          <a class="nav__item" href="ajuda.html" data-nav="ajuda"><svg class="icone" aria-hidden="true"><use href="icones.svg#ajuda"/></svg>Central de ajuda</a>
+          <a class="nav__item" href="suporte.html?de=painel" data-nav="suporte"><svg class="icone" aria-hidden="true"><use href="icones.svg#suporte"/></svg>Suporte</a>
+        </div>
+      </nav>
+
+      <div class="conta">
+        <span class="avatar" aria-hidden="true">AS</span>
+        <span class="conta__texto"><span class="conta__nome">Ana Souza</span><span class="conta__perfil">Administradora</span></span>
+        <a class="conta__sair" href="../login.html" aria-label="Sair" title="Sair" data-sair>
+          <svg class="icone" aria-hidden="true"><use href="icones.svg#sair"/></svg>
+        </a>
+      </div>
+    </aside>
+    <div class="lateral-fundo" data-menu-fundo></div>
+
+    <main class="principal" id="conteudo" data-fora-do-menu>
+      <div class="principal__conteudo" data-canal-editor>
+        <div class="cabeca">
+          <div>
+            <p class="trilha"><a href="denuncias.html">Denúncias</a><span aria-hidden="true">›</span><span>Configurar o canal</span></p>
+            <h1 class="cabeca__titulo">Configurar o canal</h1>
+            <p class="cabeca__desc" data-canal-situacao>Monte o canal e acompanhe na prévia como clientes e equipe vão relatar.</p>
+          </div>
+        </div>
+
+        <div class="editor">
+          <form class="editor__form" data-canal-form novalidate>
+            <!-- 1 · Sobre o canal -->
+            <section class="cartao passo" aria-labelledby="c1">
+              <div class="passo__topo">
+                <span class="passo__num" aria-hidden="true">1</span>
+                <div><h2 class="passo__titulo" id="c1">Sobre o canal</h2><p class="passo__sub">O nome e as mensagens aparecem para quem vai relatar.</p></div>
+              </div>
+              <div class="campo">
+                <label for="titulo">Nome do canal <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input id="titulo" name="titulo" type="text" maxlength="60" placeholder="Ex.: Canal dos clientes" required aria-describedby="titulo-erro" autocomplete="off">
+                <p class="campo__erro" id="titulo-erro" hidden>Dê um nome para o canal.</p>
+              </div>
+              <div class="campo">
+                <label for="abertura">Mensagem de abertura <span class="opcional-rotulo">(opcional)</span></label>
+                <textarea id="abertura" name="abertura" rows="3" maxlength="400" aria-describedby="abertura-dica"></textarea>
+                <p class="campo__dica" id="abertura-dica">Explique para que serve o canal. Aparece logo abaixo do título.</p>
+              </div>
+              <div class="campo">
+                <label for="fim">Mensagem depois do envio <span class="opcional-rotulo">(opcional)</span></label>
+                <input id="fim" name="fim" type="text" maxlength="160" placeholder="Ex.: Obrigado por avisar. Pode fechar esta página." autocomplete="off">
+              </div>
+              <fieldset class="unidades-campo" aria-describedby="unidades-dica unidades-erro" data-unidades-campo>
+                <legend class="campo__rotulo">Unidades com o canal no ar <span class="obrigatorio" aria-hidden="true">*</span></legend>
+                <div class="unidades-opcoes" data-unidades-opcoes></div>
+                <button class="btn btn--fantasma unidades-todas" type="button" data-marcar-todas>Marcar todas</button>
+                <p class="campo__dica" id="unidades-dica">Cada unidade tem o próprio link e QR Code, e você sabe de qual casa veio cada relato.</p>
+                <p class="campo__erro" id="unidades-erro" hidden>Marque pelo menos uma unidade.</p>
+                <div class="unidades-links" data-unidades-links hidden></div>
+              </fieldset>
+            </section>
+
+            <!-- 2 · Categorias -->
+            <section class="cartao passo" aria-labelledby="c2">
+              <div class="passo__topo">
+                <span class="passo__num" aria-hidden="true">2</span>
+                <div><h2 class="passo__titulo" id="c2">Categorias</h2><p class="passo__sub" data-sub-categorias>Sobre o que dá para relatar.</p></div>
+              </div>
+              <fieldset class="cat-grupo">
+                <legend class="campo__rotulo">De cliente</legend>
+                <div class="cat-opcoes" data-cat-cliente></div>
+              </fieldset>
+              <fieldset class="cat-grupo">
+                <legend class="campo__rotulo">De equipe e trabalho</legend>
+                <div class="cat-opcoes" data-cat-trabalho></div>
+              </fieldset>
+              <div class="campo">
+                <label for="nova-categoria">Categoria própria <span class="opcional-rotulo">(opcional)</span></label>
+                <div class="cat-nova">
+                  <input id="nova-categoria" type="text" maxlength="40" placeholder="Ex.: Problema no estacionamento" autocomplete="off" aria-describedby="nova-categoria-erro" data-nova-categoria>
+                  <button class="btn btn--secundario" type="button" data-adicionar-categoria><svg class="icone" aria-hidden="true"><use href="icones.svg#mais"/></svg>Adicionar</button>
+                </div>
+                <p class="campo__erro" id="nova-categoria-erro" hidden></p>
+                <div class="cat-opcoes" data-cat-proprias></div>
+              </div>
+              <p class="campo__dica">"Outro" fica sempre no fim da lista, para quem não achar a categoria certa.</p>
+              <p class="campo__erro" id="categorias-erro" hidden>Deixe pelo menos uma categoria além de "Outro".</p>
+            </section>
+
+            <!-- 3 · Identificação e campos -->
+            <section class="cartao passo" aria-labelledby="c3">
+              <div class="passo__topo">
+                <span class="passo__num" aria-hidden="true">3</span>
+                <div><h2 class="passo__titulo" id="c3">Identificação e campos</h2><p class="passo__sub">Como a pessoa envia e o que o formulário pergunta.</p></div>
+              </div>
+              <div class="chaves">
+                <label class="chave"><input type="checkbox" name="anonimo">
+                  <span class="chave__texto">Aceitar relato anônimo<small>Recomendado. Sem nome e sem contato, mais gente tem coragem de relatar.</small></span></label>
+                <label class="chave"><input type="checkbox" name="comNome">
+                  <span class="chave__texto">Aceitar relato com nome<small>Quem quiser se identifica, e o time pode falar com a pessoa.</small></span></label>
+                <label class="chave chave--sub"><input type="checkbox" name="pedirContato">
+                  <span class="chave__texto">Pedir WhatsApp ou e-mail de quem se identifica</span></label>
+                <p class="campo__erro" id="ident-erro" hidden>Deixe ligada pelo menos uma forma de enviar: anônimo ou com nome.</p>
+                <label class="chave"><input type="checkbox" name="perguntarOnde">
+                  <span class="chave__texto">Perguntar onde aconteceu<small>A pessoa escolhe a unidade. Pelo link de uma unidade, ela já vem marcada.</small></span></label>
+                <label class="chave"><input type="checkbox" name="perguntarQuando">
+                  <span class="chave__texto">Perguntar quando aconteceu<small>Data opcional para quem relata.</small></span></label>
+              </div>
+              <p class="campo__dica">Categoria, resumo, relato e protocolo fazem parte de todo canal e não podem ser tirados.</p>
+            </section>
+
+            <!-- 4 · Perguntas extras -->
+            <section class="cartao passo" aria-labelledby="c4">
+              <div class="passo__topo">
+                <span class="passo__num" aria-hidden="true">4</span>
+                <div><h2 class="passo__titulo" id="c4">Perguntas extras</h2><p class="passo__sub" data-sub-perguntas>Nenhuma pergunta extra. Elas aparecem depois do relato.</p></div>
+              </div>
+              <div class="perguntas" data-perguntas></div>
+              <button class="adicionar" type="button" data-adicionar><svg class="icone" aria-hidden="true"><use href="icones.svg#mais"/></svg>Adicionar pergunta</button>
+              <div class="sugestoes">
+                <span class="sugestoes__rotulo">Sugestões:</span>
+                <button class="sugestao" type="button" data-sugestao>Alguém mais viu o que aconteceu?</button>
+                <button class="sugestao" type="button" data-sugestao>Isso já aconteceu outras vezes?</button>
+                <button class="sugestao" type="button" data-sugestao>Você já falou com alguém sobre isso?</button>
+              </div>
+            </section>
+          </form>
+
+          <!-- Prévia ao vivo: o formulário como clientes e equipe veem. Nada é enviado. -->
+          <aside class="previa" aria-labelledby="previa-titulo">
+            <p class="previa__titulo" id="previa-titulo"><svg class="icone" aria-hidden="true"><use href="icones.svg#celular"/></svg>Como quem relata vê <span>Teste: escolha, digite e envie</span></p>
+            <div class="campo previa__unidade" data-previa-unidade-campo hidden>
+              <label for="previa-unidade">Ver pelo link da unidade</label>
+              <select id="previa-unidade" data-previa-unidade></select>
+            </div>
+            <div class="celular">
+              <div class="celular__tela"><div class="cli canal-previa" data-previa></div></div>
+            </div>
+            <p class="previa__nota">Só um teste: nada é enviado nem salvo.</p>
+          </aside>
+        </div>
+
+        <div class="barra-acoes">
+          <p class="barra-acoes__status" role="status" aria-live="polite" data-barra-status></p>
+          <button class="btn btn--perigo" type="button" data-descartar-rascunho hidden><svg class="icone" aria-hidden="true"><use href="icones.svg#lixeira"/></svg>Descartar rascunho</button>
+          <a class="btn btn--fantasma" href="denuncias.html" data-cancelar>Cancelar</a>
+          <button class="btn btn--secundario" type="button" data-salvar-rascunho>Salvar rascunho</button>
+          <button class="btn btn--primario" type="button" data-publicar>Publicar</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmação (publicar, descartar, sair sem salvar) -->
+  <dialog class="confirmar" aria-labelledby="c-titulo" aria-describedby="c-texto" data-confirmar>
+    <form method="dialog">
+      <span class="confirmar__icone" aria-hidden="true" data-c="icone"></span>
+      <h2 id="c-titulo" data-c="titulo"></h2>
+      <p id="c-texto" data-c="texto"></p>
+      <div class="confirmar__acoes">
+        <button class="btn btn--secundario" value="cancelar" data-c="cancelar">Cancelar</button>
+        <button class="btn btn--primario" value="ok" data-c="ok">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" role="status" aria-live="polite" data-toast data-oculto></p>
+</body>
+</html>

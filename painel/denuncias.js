@@ -51,7 +51,7 @@ if ($('[data-denuncias]')) iniciarDenuncias();
 
 function iniciarDenuncias() {
   const form = $('[data-den-filtros]');
-  const padrao = { q: '', situacao: 'abertas', prioridade: 'todas', categoria: 'todas', unidade: 'todas', ident: 'todas' };
+  const padrao = { q: '', situacao: 'abertas', prioridade: 'todas', categoria: 'todas', canal: 'todos', unidade: 'todas', ident: 'todas' };
   const params = new URLSearchParams(location.search);
   const estado = { ...padrao };
   Object.keys(padrao).forEach((k) => { if (params.get(k)) estado[k] = params.get(k); });
@@ -67,6 +67,10 @@ function iniciarDenuncias() {
   [...D.denunciaPrioridades].reverse().forEach((p) => form.prioridade.add(new Option(p, p)));
   D.denunciaCategorias.forEach((c) => form.categoria.add(new Option(c, c)));
   D.unidades.forEach((u) => form.unidade.add(new Option(u, u)));
+  // Canais de denúncia (2026-12-03): de qual canal veio cada relato
+  const canais = canaisLer();
+  const nomeCanal = (d) => canais.find((c) => c.id === canalDaDenuncia(d))?.nome || 'Canal removido';
+  canais.filter((c) => c.status !== 'rascunho').forEach((c) => form.canal.add(new Option(c.nome, c.id)));
   Object.keys(padrao).forEach((k) => { if (form[k]) form[k].value = estado[k]; });
 
   // =====================================================================
@@ -173,6 +177,7 @@ function iniciarDenuncias() {
       if (estado.prioridade !== 'todas' && d.prioridade !== estado.prioridade) return false;
       if (estado.categoria !== 'todas' && d.categoria !== estado.categoria) return false;
       if (estado.unidade !== 'todas' && d.unidade !== estado.unidade) return false;
+      if (estado.canal !== 'todos' && canalDaDenuncia(d) !== estado.canal) return false;
       if (estado.ident === 'anonima' && d.identificacao) return false;
       if (estado.ident === 'identificada' && !d.identificacao) return false;
       if (q && !`${d.id} ${d.resumo} ${d.relato} ${d.categoria}`.toLowerCase().includes(q)) return false;
@@ -284,6 +289,7 @@ function iniciarDenuncias() {
     campo('situacao').innerHTML = htmlSituacao(d.situacao);
     campo('resumo').textContent = d.resumo;
     campo('relato').textContent = d.relato;
+    campo('canal').textContent = nomeCanal(d);
     campo('categoria').textContent = d.categoria;
     campo('unidade').textContent = d.unidade || 'Não informada';
     campo('recebida').textContent = `${dataCurta(diaRelativo(d.criada))} (${quando(d.criada)})`;
@@ -390,22 +396,7 @@ function iniciarDenuncias() {
     avisar('Mensagem enviada. Quem denunciou vê ao consultar o protocolo.');
   });
 
-  // ----- Divulgar o canal -----
-  const divulgar = $('[data-divulgar-gaveta]');
-  const botaoDivulgar = $('[data-divulgar]');
-  botaoDivulgar.addEventListener('click', () => { divulgar.showModal(); $('#dv-titulo').focus(); });
-  $('[data-dv-fechar]', divulgar).addEventListener('click', () => divulgar.close());
-  divulgar.addEventListener('click', (e) => { if (e.target === divulgar) divulgar.close(); });
-  divulgar.addEventListener('close', () => botaoDivulgar.focus());
-  $('[data-dv-copiar]', divulgar).addEventListener('click', async () => {
-    const campoLink = $('[data-dv-link]', divulgar);
-    try { await navigator.clipboard.writeText(campoLink.value); avisar('Link do canal copiado'); }
-    catch { campoLink.select(); avisar('Selecione e copie o link (Ctrl+C)'); }
-  });
-  // QR Code do link do canal (gerado no navegador por qrcode.js)
-  const linkCanal = $('[data-dv-link]', divulgar).value;
-  $('[data-dv-qr]', divulgar).innerHTML = qrSvg(linkCanal, { rotulo: 'QR Code do canal de denúncias' });
-  $('[data-dv-baixar]', divulgar).addEventListener('click', () => { baixarQr(linkCanal, 'qrcode-canal-de-denuncias.png'); avisar('QR Code baixado'); });
+  // Divulgar: desde 2026-12-03 cada canal tem os seus links e QR Codes, na lista de Canais (canais.html)
 
   desenharTudo();
   if (params.get('abrir')) abrir(params.get('abrir'));

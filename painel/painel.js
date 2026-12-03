@@ -270,14 +270,16 @@ $$('[data-nav]').forEach((item) => {
   // Área Denúncia: some o menu de avaliação; entram Visão geral, Lista e o canal da equipe
   $$('[data-nav]', nav).forEach((item) => { if (!COMUNS.includes(item.dataset.nav)) item.remove(); });
   const p = new URLSearchParams(location.search);
-  const naLista = telaAtual === 'denuncias' && [...p.keys()].some((k) => k !== 'periodo' && k !== 'demo');
+  // Canais de denúncia (2026-12-03): a lista (canais.html) e o editor (canal-editar.html) ficam em "Canais"
+  const noEditor = ['canais', 'canal-editar'].includes(document.body.dataset.subtela);
+  const naLista = telaAtual === 'denuncias' && !noEditor && [...p.keys()].some((k) => !['periodo', 'demo'].includes(k));
   const atual = (sim) => (telaAtual === 'denuncias' && sim ? ' aria-current="page"' : '');
   nav.insertAdjacentHTML('afterbegin', `
     <div class="nav__grupo">
       <p class="nav__titulo">Denúncias</p>
-      <a class="nav__item" href="denuncias.html" data-nav-den="visao"${atual(!naLista)}>${icone('dashboard')}Visão geral</a>
+      <a class="nav__item" href="denuncias.html" data-nav-den="visao"${atual(!naLista && !noEditor)}>${icone('dashboard')}Visão geral</a>
       <a class="nav__item" href="denuncias.html?aba=lista" data-nav-den="lista"${atual(naLista)}>${icone('lista')}Lista de denúncias</a>
-      <a class="nav__item" href="canal.html" target="_blank" rel="noopener" data-nav-canal>${icone('link')}Canal da equipe<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+      <a class="nav__item" href="canais.html" data-nav-den="canais"${atual(noEditor)}>${icone('link')}Canais</a>
     </div>`);
   // Essencial: um convite discreto para os planos completos (a pesquisa NPS não está no plano)
   if (ESSENCIAL && perfilId === 'admin') {
@@ -881,7 +883,7 @@ const CHAVE_TOUR = 'opiina-demo-tour-visto';
 const PASSOS_TOUR = ESSENCIAL ? [
   { sel: '[data-nav-den="visao"]', titulo: 'Visão geral', texto: 'Quantas denúncias estão em aberto, as graves, as atrasadas e o que precisa de atenção primeiro.' },
   { sel: '[data-nav-den="lista"]', titulo: 'Lista de denúncias', texto: 'Cada relato com protocolo, prioridade, prazo e situação. Abra um para tratar e conversar com quem denunciou.' },
-  { sel: '[data-nav-canal]', titulo: 'Canal de denúncias', texto: 'A página que clientes e equipe abrem pelo link ou QR Code da unidade para relatar.' },
+  { sel: '[data-nav-den="canais"]', titulo: 'Canais', texto: 'Monte um canal para cada público (clientes, equipe…), publique e pegue o link e o QR Code de cada unidade.' },
   { nav: 'configuracoes', titulo: 'Configurações', texto: pode('configuracoes') ? 'Empresa, unidades e usuários.' : 'Seus dados: nome, e-mail, celular e senha.' },
   { nav: 'ajuda', titulo: 'Central de ajuda', texto: 'Tutoriais curtos das dúvidas mais comuns, com o caminho para cada tela.' },
   { nav: 'suporte', titulo: 'Suporte', texto: 'Não achou na ajuda? Abra um chamado e acompanhe por aqui.' },
@@ -946,9 +948,9 @@ function iniciarTour({ automatico }) {
       corpo = `
         <span class="tour__selo tour__selo--fim">${icone('ok')}</span>
         <h2 id="tour-titulo" tabindex="-1">Pronto!</h2>
-        <p id="tour-texto">${podeCriar ? 'Um bom começo é criar a primeira pesquisa da unidade.' : podeDivulgar ? 'Um bom começo é divulgar o canal: em Denúncias, toque em "Divulgar o canal" para pegar o link e o QR Code.' : 'Agora é só explorar.'}</p>
+        <p id="tour-texto">${podeCriar ? 'Um bom começo é criar a primeira pesquisa da unidade.' : podeDivulgar ? 'Um bom começo é divulgar os canais: em Canais, toque em "Links" para pegar o link e o QR Code de cada unidade.' : 'Agora é só explorar.'}</p>
         <div class="tour__acoes">${podeCriar ? '<button class="btn btn--secundario" type="button" data-tour-sair>Fechar</button><a class="btn btn--primario" href="pesquisa-nova.html" data-tour-sair>Criar a primeira pesquisa</a>'
-          : podeDivulgar ? '<button class="btn btn--secundario" type="button" data-tour-sair>Fechar</button><a class="btn btn--primario" href="denuncias.html" data-tour-sair>Ir para Denúncias</a>'
+          : podeDivulgar ? '<button class="btn btn--secundario" type="button" data-tour-sair>Fechar</button><a class="btn btn--primario" href="canais.html" data-tour-sair>Ir para Canais</a>'
           : '<button class="btn btn--primario" type="button" data-tour-sair>Fechar</button>'}</div>`;
     } else {
       const p = passos[atual];

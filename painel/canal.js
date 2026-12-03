@@ -8,17 +8,68 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const icone = (nome) => `<svg class="icone" aria-hidden="true"><use href="icones.svg#${nome}"/></svg>`;
 
 const form = $('[data-canal-form]');
-D.denunciaCategorias.forEach((c) => form.categoria.add(new Option(c, c)));
-D.unidades.forEach((u) => form.unidade.add(new Option(u, u)));
-form.quando.max = new Date().toISOString().slice(0, 10);
 
-// Anônimo ou identificado: os campos de nome e contato só aparecem no segundo
+// Configuração publicada em "Configurar o canal" (canal-config.js, 2026-12-03): textos, unidades, categorias,
+// identificação e perguntas extras. ?u=centro = link da unidade (ela já vem marcada).
+// Vários canais (2026-12-03): ?c=CN-1 escolhe o canal; sem ?c, abre o primeiro que está no ar
+const todosCanais = canaisLer();
+const pedidoC = new URLSearchParams(location.search).get('c');
+const cfg = todosCanais.find((c) => c.id === pedidoC) || todosCanais.find((c) => c.status === 'publicado') || canalNovo('CN-0');
+if (cfg.status !== 'publicado') {
+  // Rascunho ou arquivado: o link não recebe relatos (no app, a página diria o mesmo)
+  $('[data-canal]').innerHTML = `
+    <div class="cli__marca"><img src="../assets/icons/logo-opiina-64.png" alt="">${esc(D.empresa)}</div>
+    <div class="cli__fim canal__fim">
+      <h1 class="cli__titulo">${cfg.status === 'arquivado' ? 'Este canal foi encerrado' : 'Este canal ainda não está no ar'}</h1>
+      <p class="cli__desc">${cfg.status === 'arquivado' ? 'Ele não recebe mais relatos.' : 'Ele ainda não recebe relatos.'} Se precisar relatar algo, procure o link ou o QR Code mais recente da unidade.</p>
+    </div>`;
+  throw new Error('canal fora do ar');   // para o resto do script (protótipo)
+}
+const unidadeDoLink = cfg.unidades.find((u) => canalSlug(u) === new URLSearchParams(location.search).get('u')) || '';
+$('.canal__topo .cli__titulo').textContent = cfg.nome;
+document.title = `${cfg.nome} — ${D.empresa}`;
+const descTopo = $('.canal__topo .cli__desc');
+descTopo.textContent = cfg.abertura;
+descTopo.hidden = !cfg.abertura;
+if (unidadeDoLink) $('.cli__marca').append(` · ${unidadeDoLink}`);
+if (!cfg.anonimo) $('.canal__garantias li').remove();   // a 1ª garantia é "Você pode ficar anônimo"
+
+canalCategoriasDo(cfg).forEach((c) => form.categoria.add(new Option(c, c)));
+cfg.unidades.forEach((u) => form.unidade.add(new Option(u, u, false, u === unidadeDoLink)));
+form.quando.max = new Date().toISOString().slice(0, 10);
+form.unidade.closest('.campo').hidden = !cfg.perguntarOnde;
+form.quando.closest('.campo').hidden = !cfg.perguntarQuando;
+if (!cfg.perguntarOnde && !cfg.perguntarQuando) form.unidade.closest('.campos-2').hidden = true;
+
+// Anônimo ou identificado: os campos de nome e contato só aparecem no segundo.
+// Se o canal aceita só um dos dois, a escolha some e fica fixa.
 const dados = $('[data-canal-dados]');
+if (!cfg.anonimo || !cfg.comNome) {
+  form.ident.value = cfg.anonimo ? 'anonima' : 'identificada';
+  $('[data-canal-ident]').hidden = true;
+  dados.hidden = cfg.anonimo;
+}
+if (!cfg.pedirContato) form.contato.closest('.campo').hidden = true;
 form.addEventListener('change', (e) => {
   if (e.target.name !== 'ident') return;
   dados.hidden = form.ident.value !== 'identificada';
   if (!dados.hidden) form.nome.focus();
 });
+
+// Perguntas extras (texto livre ou escolha única), depois do relato
+const extras = $('[data-canal-extras]');
+extras.innerHTML = cfg.perguntas.map((q, i) => q.tipo === 'escolha'
+  ? `<fieldset class="campo canal__extra" data-extra="${i}" aria-describedby="ex-${i}-erro">
+      <legend class="campo__rotulo">${esc(q.titulo)}${q.obrigatoria ? ' <span class="obrigatorio" aria-hidden="true">*</span>' : ' <span class="opcional">(opcional)</span>'}</legend>
+      ${q.opcoes.map((o, j) => `<label class="cl-opcao"><input type="radio" name="ex-${i}" value="${esc(o)}"${j === 0 ? ` id="ex-${i}"` : ''}><span><strong>${esc(o)}</strong></span></label>`).join('')}
+      <p class="campo__erro" id="ex-${i}-erro" hidden>Escolha uma opção.</p>
+    </fieldset>`
+  : `<div class="campo canal__extra" data-extra="${i}">
+      <label for="ex-${i}">${esc(q.titulo)}${q.obrigatoria ? ' <span class="obrigatorio" aria-hidden="true">*</span>' : ' <span class="opcional">(opcional)</span>'}</label>
+      <textarea id="ex-${i}" name="ex-${i}" rows="3" aria-describedby="ex-${i}-erro"></textarea>
+      <p class="campo__erro" id="ex-${i}-erro" hidden>Responda esta pergunta.</p>
+    </div>`).join('');
+const respostaExtra = (i) => (cfg.perguntas[i].tipo === 'escolha' ? form[`ex-${i}`].value : form[`ex-${i}`].value.trim());
 
 function marcar(campo, erro) {
   if (erro) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
@@ -60,7 +111,15 @@ form.addEventListener('submit', (e) => {
     marcar(form.resumo, !form.resumo.value.trim()),
     marcar(form.relato, form.relato.value.trim().length < 20),
     identificada && marcar(form.nome, !form.nome.value.trim()),
-    identificada && marcar(form.contato, !(/^\S+@\S+\.\S+$/.test(contato) || contato.replace(/\D/g, '').length >= 10)),
+    identificada && cfg.pedirContato && marcar(form.contato, !(/^\S+@\S+\.\S+$/.test(contato) || contato.replace(/\D/g, '').length >= 10)),
+    // Perguntas extras obrigatórias
+    ...cfg.perguntas.map((q, i) => {
+      const falta = q.obrigatoria && !respostaExtra(i);
+      document.getElementById(`ex-${i}-erro`).hidden = !falta;
+      const alvo = document.getElementById(`ex-${i}`);
+      if (falta) alvo.setAttribute('aria-invalid', 'true'); else alvo.removeAttribute('aria-invalid');
+      return falta;
+    }),
   ];
   const aviso = $('[data-canal-erro]');
   const n = erros.filter(Boolean).length;
@@ -71,12 +130,14 @@ form.addEventListener('submit', (e) => {
   const numero = protocolo();
   const quando = form.quando.value ? new Date(`${form.quando.value}T12:00`).toLocaleDateString('pt-BR') : '';
   const lista = listaDoPainel();
+  // Respostas das perguntas extras entram no fim do relato (no app, viram campos próprios do caso)
+  const respostas = cfg.perguntas.map((q, i) => (respostaExtra(i) ? `${q.titulo}: ${respostaExtra(i)}` : '')).filter(Boolean);
   lista.unshift({
-    id: numero, categoria: form.categoria.value, unidade: form.unidade.value || null, criada: 0,
-    identificacao: identificada ? { nome: form.nome.value.trim(), contato } : null,
+    id: numero, canal: cfg.id, categoria: form.categoria.value, unidade: (cfg.perguntarOnde ? form.unidade.value : unidadeDoLink) || null, criada: 0,
+    identificacao: identificada ? { nome: form.nome.value.trim(), contato: cfg.pedirContato ? contato : '' } : null,
     situacao: 'Recebida', prioridade: 'Média',   // a prioridade é revista pelo time responsável
     resumo: form.resumo.value.trim(),
-    relato: `${form.relato.value.trim()}${quando ? `\n\nQuando aconteceu: ${quando}.` : ''}`,
+    relato: `${form.relato.value.trim()}${quando ? `\n\nQuando aconteceu: ${quando}.` : ''}${respostas.length ? `\n\n${respostas.join('\n')}` : ''}`,
     mensagens: [],
     historico: [{ dias: 0, texto: `Recebida pelo canal (${identificada ? 'identificada' : 'anônima'})` }],
   });
@@ -88,14 +149,14 @@ form.addEventListener('submit', (e) => {
     <div class="cli__fim canal__fim">
       <span class="cli__fim-icone" aria-hidden="true">${icone('ok')}</span>
       <h1 class="cli__titulo" tabindex="-1" data-fim>Denúncia enviada</h1>
-      <p class="cli__desc">${identificada ? 'O time responsável pode falar com você pelo contato que deixou.' : 'Ela foi enviada <strong>sem seu nome e sem contato</strong>.'}</p>
+      <p class="cli__desc">${identificada ? (cfg.pedirContato ? 'O time responsável pode falar com você pelo contato que deixou.' : 'Ela foi enviada com o seu nome.') : 'Ela foi enviada <strong>sem seu nome e sem contato</strong>.'}</p>
       <div class="canal__protocolo">
         <span>Protocolo</span>
         <strong data-protocolo>${numero}</strong>
         <button class="btn btn--secundario" type="button" data-copiar>${icone('link')}Copiar protocolo</button>
       </div>
       <p class="cli__desc">Guarde este número: com ele você acompanha a denúncia e responde ao time responsável nesta mesma página, em "Acompanhe pelo protocolo".</p>
-      <p class="cli__desc">Obrigado por avisar. Pode fechar esta página.</p>
+      ${cfg.fim ? `<p class="cli__desc">${esc(cfg.fim)}</p>` : ''}
     </div>`;
   // Só no protótipo: atalho para ver a denúncia chegando no painel (mesma aba)
   $('.pub__prototipo').innerHTML = 'Protótipo: a denúncia foi para <a href="denuncias.html">Painel › Denúncias</a> (só neste navegador).';
