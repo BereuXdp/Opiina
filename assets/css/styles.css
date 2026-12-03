@@ -963,3 +963,248 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
 .pagina-legal .cabecalho { display: flex; justify-content: space-between; align-items: center; }
 .pagina-legal .voltar-site { display: inline-flex !important; width: auto; padding: 0 12px; font-size: 14px; border: 0; background: none; }
 .legal__in h1 { display: block; }
+
+/* ==========================================================================
+   Site em 3 páginas (2026-12-03): home de entrada + landing da pesquisa NPS + landing do canal de denúncias.
+   Menu "Produtos" (no estilo da Hostinger), cartões de produto, rodapé em colunas e planos com
+   comparação (efeito chamariz para o Pro na pesquisa NPS; plano Essencial na landing do canal).
+   ========================================================================== */
+
+/* Menu "Produtos": botão + painel. Sem JS abre com o mouse ou com o foco; com JS, pelo botão (Esc fecha). */
+.nav__grupo { position: relative; }
+.nav__botao {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 12px 0 18px;
+  border: 1px solid rgba(28, 123, 255, .3); border-radius: 8px;
+  background: #fff;
+  font-size: 14px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap;
+  cursor: pointer;
+  transition: color .35s ease, border-color .35s ease;
+}
+.nav__botao svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.nav__botao:hover, .nav__grupo--aberto .nav__botao { border-color: var(--acento); color: var(--link); }
+.nav__grupo--aberto .nav__botao svg { transform: rotate(180deg); }
+.nav__sub {
+  position: absolute; top: 100%; left: 50%; z-index: 90;
+  width: 380px; padding-top: 10px;
+  transform: translateX(-50%);
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+}
+.nav__grupo:hover .nav__sub,
+.nav__grupo:not([data-js]):focus-within .nav__sub,
+.nav__grupo--aberto .nav__sub { opacity: 1; visibility: visible; transition: opacity .2s ease, visibility 0s; }
+.nav__painel {
+  display: grid; gap: 4px; padding: 8px;
+  border: 1px solid var(--linha); border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px -24px rgba(10, 26, 51, .35);
+}
+.nav .nav__produto {
+  display: flex; align-items: flex-start; gap: 12px;
+  min-height: 0; padding: 12px;
+  border: 0; border-radius: 10px;
+  background: transparent;
+  font-size: 14px; white-space: normal; text-align: left;
+  overflow: visible;
+}
+.nav .nav__produto::before { display: none; }
+.nav .nav__produto:hover { color: var(--texto); background: var(--bg-suave); box-shadow: none; }
+.nav .nav__produto[aria-current="page"] { background: var(--bg-suave); }
+.nav__produto-icone { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--grad); }
+.nav__produto-icone svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav__produto b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.nav__produto small { display: block; margin-top: 2px; color: var(--mudo); font-size: 13px; line-height: 1.45; }
+.nav__produto small strong { color: var(--texto); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .nav__sub, .nav__botao svg { transition: none; } }
+
+@media (max-width: 900px) {
+  /* No menu em tela cheia, os dois produtos viram itens comuns */
+  .nav__botao { display: none; }
+  .nav__grupo, .nav__sub, .nav__painel { display: contents; }
+  .nav__sub { visibility: inherit; }
+  .nav .nav__produto {
+    width: 100%; min-height: 56px; justify-content: center; align-items: center;
+    padding: 0 18px;
+    border: 1px solid rgba(28, 123, 255, .3); background: #fff;
+    text-align: center;
+  }
+  .nav__produto-icone, .nav__produto small { display: none; }
+  .nav__produto b { font-size: 19px; font-weight: 500; }
+}
+
+/* Home: os dois produtos lado a lado */
+.produtos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.produto {
+  display: flex; flex-direction: column;
+  padding: 36px;
+  border: 1px solid var(--linha); border-radius: 22px;
+  background: #fff;
+  transition: border-color var(--rapido), box-shadow var(--rapido);
+}
+.produto:hover { border-color: rgba(28, 123, 255, .5); box-shadow: 0 24px 60px -32px rgba(28, 123, 255, .55); }
+.produto__icone { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px; border-radius: 14px; background: var(--grad); }
+.produto__icone svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.produto__selo { align-self: flex-start; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: #F1E8FF; color: var(--ia); font-size: 13px; font-weight: 600; }
+.produto h3 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.03em; }
+.produto__para { margin: 8px 0 22px; color: var(--mudo); font-size: 16px; line-height: 1.55; }
+.produto .lista { flex: 1; margin-bottom: 26px; }
+.produto__preco { padding-top: 20px; border-top: 1px solid var(--linha); color: var(--mudo); font-size: 14px; }
+.produto__preco strong { display: block; margin-top: 2px; color: var(--texto); font-size: clamp(28px, 3vw, 34px); font-weight: 600; letter-spacing: -.04em; }
+.produto__preco strong small { margin-left: 4px; color: var(--mudo); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.produto .acoes { justify-content: flex-start; margin-top: 20px; }
+.produtos__nota { max-width: 720px; margin: 28px auto 0; color: var(--mudo); font-size: 16px; text-align: center; }
+.produtos__nota strong { color: var(--texto); }
+.produtos__nota a { color: var(--link); font-weight: 600; }
+.produtos__nota a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .produtos { grid-template-columns: 1fr; }
+  .produto { padding: 28px 24px; }
+}
+
+/* Planos: comparação que puxa para o Pro (efeito chamariz, 2026-12-03) */
+.plano__unidade { margin: -12px 0 18px; color: var(--mudo); font-size: 14px; }
+.plano__unidade strong { color: var(--texto); font-weight: 600; }
+.plano__unidade--destaque { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: #EAF2FF; color: var(--link); font-weight: 600; }
+.plano__unidade--destaque strong { color: var(--link); }
+.plano__comparar { margin: -8px 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--bg-suave); color: var(--texto); font-size: 14px; line-height: 1.5; }
+.plano__comparar a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.plano__garantido { margin-top: 10px; color: var(--mudo); font-size: 13px; text-align: center; }
+.btn--plano-contorno { border: 1px solid rgba(37, 99, 235, .45); background: #fff; color: var(--primario-hover); }
+.btn--plano-contorno:hover { border-color: var(--primario); background: #F3F7FF; }
+.plano--destaque .btn--plano { background: var(--grad); box-shadow: 0 10px 26px -10px rgba(28, 123, 255, .7); }
+.plano--destaque .btn--plano:hover { background: var(--grad-hover); }
+@media (min-width: 901px) {
+  .planos--chamariz { padding-block: 16px; }
+  .planos--chamariz .plano--destaque { margin-block: -16px; padding-block: 44px; }
+}
+
+/* Itens que o plano não tem (Essencial, na landing do canal) */
+.plano li.plano__nao { color: var(--mudo); text-decoration: line-through; text-decoration-color: rgba(81, 98, 127, .5); }
+.plano li.plano__nao::before { content: "×"; top: .1em; left: -1px; width: auto; height: auto; border-radius: 0; background: none; color: #8B97AD; font-size: 17px; font-weight: 600; line-height: 1.4; }
+
+/* Landing do canal: 4 planos (Essencial + os 3 completos) */
+.planos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.planos--4 .plano { padding: 24px 22px; }
+.planos--4 .plano__preco { font-size: clamp(28px, 2.5vw, 32px); }
+@media (min-width: 901px) and (max-width: 1099px) { .planos--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .planos--4 { grid-template-columns: 1fr; }
+  .planos--4 .plano--destaque { order: 0; }   /* aqui o Essencial vem primeiro */
+}
+
+/* Rodapé em colunas (as 3 páginas principais) */
+.rodape--colunas { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: 32px 48px; align-items: start; padding-top: 56px; }
+.rodape__marca .marca { color: var(--texto); }
+.rodape__marca p { max-width: 320px; margin-top: 10px; line-height: 1.55; }
+.rodape__colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.rodape__colunas h2 { margin-bottom: 6px; color: var(--texto); font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.rodape__colunas ul { display: grid; }
+.rodape__colunas a { display: inline-flex; align-items: center; min-height: 40px; }
+.rodape__colunas a:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+.rodape--colunas .rodape__base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--linha); }
+.rodape--colunas .rodape__credito { flex-basis: auto; }
+@media (max-width: 900px) {
+  .rodape--colunas { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; }
+}
+@media (max-width: 560px) {
+  .rodape__colunas { grid-template-columns: 1fr 1fr; }
+}
+
+/* ==========================================================================
+   2026-12-03 (cliente): planos mais compactos e mais fotos
+   ========================================================================== */
+
+/* Cards de planos compactos (landing NPS e landing do canal) */
+.planos--compacto { gap: 12px; }
+.planos--compacto:not(.planos--4) { max-width: 980px; margin-inline: auto; }
+.planos--compacto .plano { padding: 22px 22px 20px; border-radius: 18px; }
+.planos--compacto .ptag { margin-bottom: 10px; padding: 4px 10px; font-size: 12px; }
+.planos--compacto .plano h3 { font-size: 20px; }
+.planos--compacto .plano__desc { margin-top: 2px; font-size: 14px; }
+.planos--compacto .plano__preco { margin: 12px 0 14px; font-size: clamp(26px, 2.4vw, 30px); }
+.planos--compacto .plano__unidade { margin: -8px 0 12px; font-size: 13px; }
+.planos--compacto .plano__unidade--destaque { padding: 4px 10px; }
+.planos--compacto .plano ul { margin-bottom: 16px; }
+.planos--compacto .plano li { padding-block: 4px; font-size: 14px; }
+.planos--compacto .plano li::before { top: .95em; }
+.planos--compacto .plano li.plano__nao::before { top: 0; }
+.planos--compacto .plano__comparar { margin: -4px 0 12px; padding: 9px 12px; font-size: 13px; }
+.planos--compacto .btn--plano { min-height: 46px; font-size: 14px; }
+.planos--compacto .plano__garantido { margin-top: 8px; font-size: 12px; }
+@media (min-width: 901px) {
+  .planos--chamariz.planos--compacto { padding-block: 12px; }
+  .planos--chamariz.planos--compacto .plano--destaque { margin-block: -12px; padding-block: 34px; }
+}
+/* "Em todos os planos" mais enxuto, na mesma largura dos cards */
+.planos--compacto:not(.planos--4) { margin-top: 0; }
+.planos__inclui:has(+ .planos--compacto) { max-width: 980px; margin-inline: auto; padding: 18px 22px; }
+.planos__inclui:has(+ .planos--compacto) ul { gap: 8px 20px; }
+.planos__inclui:has(+ .planos--compacto) li { font-size: 14px; }
+.planos__implantacao:has(+ .planos__inclui + .planos--compacto) { max-width: 980px; }
+
+/* Fotos nos cartões de produto (home) */
+.produto { overflow: hidden; }
+.produto__foto { position: relative; margin: -36px -36px 30px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-suave); }
+.produto__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--suave); }
+.produto:hover .produto__foto img { transform: scale(1.04); }
+.produto__foto .produto__icone { position: absolute; left: 24px; bottom: -1px; margin: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 20px -8px rgba(10, 26, 51, .35); }
+@media (max-width: 900px) { .produto__foto { margin: -28px -24px 26px; } }
+@media (prefers-reduced-motion: reduce) { .produto__foto img { transition: none; } .produto:hover .produto__foto img { transform: none; } }
+
+/* Fotos em "Quem pode relatar" (landing do canal) */
+.nicho--foto { overflow: hidden; }
+.nicho__foto { margin: -28px -26px 22px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-suave); }
+.nicho__foto img { width: 100%; height: 100%; object-fit: cover; }
+.nicho--foto > svg { margin-top: -48px; position: relative; box-shadow: 0 8px 20px -8px rgba(28, 123, 255, .6); }
+
+/* Landing do canal (2026-12-03): seletor "Só o canal de denúncias | Canal + pesquisa NPS" (estilo Hostinger) */
+.planos-alternar {
+  display: flex; width: fit-content; max-width: 100%; margin: 0 auto 28px; padding: 5px;
+  border: 1px solid var(--linha); border-radius: 999px; background: #fff;
+  box-shadow: 0 10px 30px -18px rgba(28, 123, 255, .45);
+}
+.planos-alternar[hidden] { display: none; }
+.planos-alternar button {
+  min-height: 46px; padding: 0 22px;
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--mudo); font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+  cursor: pointer; transition: color .25s, background-color .25s;
+}
+.planos-alternar button:hover { color: var(--texto); }
+.planos-alternar button[aria-pressed="true"] { background: var(--grad); color: #fff; box-shadow: 0 8px 20px -10px rgba(28, 123, 255, .8); }
+.planos-painel[hidden] { display: none; }
+.planos-painel + .planos-painel { margin-top: 28px; }   /* sem JS, os dois aparecem um embaixo do outro */
+.planos-painel__intro { max-width: 640px; margin: 0 auto 22px; color: var(--mudo); font-size: 16px; line-height: 1.55; text-align: center; }
+.planos-painel__intro strong { color: var(--texto); }
+.planos-painel__mais { margin-top: 14px; text-align: center; }
+
+/* Essencial em cartão largo: compra à esquerda, o que vem no plano à direita */
+.plano-largo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; max-width: 980px; margin: 0 auto; padding: 0; overflow: hidden; }
+.plano-largo__compra { display: flex; flex-direction: column; padding: 34px 32px 28px; }
+.plano-largo__compra .plano__preco { margin: 16px 0 20px; }
+.plano-largo__compra .btn--plano { margin-top: auto; }
+.plano-largo__itens { padding: 34px 32px 28px; border-left: 1px solid var(--linha); background: var(--bg-suave); }
+.plano-largo__titulo { margin-bottom: 14px; color: var(--link); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.plano-largo__itens ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; margin: 0; }
+.plano-largo__itens li { padding: 0 0 0 28px; color: var(--texto); font-size: 15px; font-weight: 500; line-height: 1.45; }
+.plano-largo__itens li::before {
+  top: .1em; width: 18px; height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"), var(--grad);
+  background-size: 11px, 100%; background-position: center; background-repeat: no-repeat;
+}
+.plano-largo__nota { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--linha); color: var(--mudo); font-size: 14px; line-height: 1.55; }
+.link-texto { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-texto[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .plano-largo { grid-template-columns: 1fr; }
+  .plano-largo__itens { border-left: 0; border-top: 1px solid var(--linha); }
+}
+@media (max-width: 560px) {
+  .planos-alternar { width: 100%; }
+  .planos-alternar button { flex: 1; padding: 0 10px; font-size: 14px; white-space: normal; line-height: 1.2; }
+  .plano-largo__compra, .plano-largo__itens { padding: 26px 22px 22px; }
+  .plano-largo__itens ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .planos-alternar button { transition: none; } }

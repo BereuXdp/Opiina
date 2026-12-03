@@ -5,7 +5,7 @@ const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').m
 const raiz = document.documentElement;
 
 // ---------- Ao atualizar a página, volta sempre para o início (pedido do cliente, 2026-11-17) ----------
-// Só no "atualizar": quem chega por um link com âncora (ex.: login → index.html#planos) continua indo para a seção.
+// Só no "atualizar": quem chega por um link com âncora (ex.: login → pesquisa-nps.html#planos) continua indo para a seção.
 const foiAtualizada = performance.getEntriesByType('navigation')[0]?.type === 'reload';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (foiAtualizada) {
@@ -63,6 +63,29 @@ nav.addEventListener('click', (evento) => {
 telaPequena.addEventListener('change', (mq) => {
   if (!mq.matches && menuAberto()) definirMenu(false, { devolverFoco: false });
 });
+
+// ---------- Menu "Produtos" (computador, 2026-12-03) ----------
+// Sem JS o painel abre com o mouse ou com o foco (CSS). Aqui: o botão abre e fecha, Esc e clique fora fecham.
+// No celular o botão some e os produtos aparecem como itens comuns do menu em tela cheia.
+(() => {
+  const grupo = document.querySelector('[data-produtos]');
+  if (!grupo) return;
+  const botao = grupo.querySelector('[data-produtos-botao]');
+  grupo.dataset.js = '';
+  const definir = (aberto) => {
+    grupo.classList.toggle('nav__grupo--aberto', aberto);
+    botao.setAttribute('aria-expanded', String(aberto));
+  };
+  botao.addEventListener('click', () => definir(botao.getAttribute('aria-expanded') !== 'true'));
+  grupo.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || botao.getAttribute('aria-expanded') !== 'true') return;
+    evento.stopPropagation();
+    definir(false);
+    botao.focus();
+  });
+  grupo.addEventListener('focusout', (evento) => { if (!grupo.contains(evento.relatedTarget)) definir(false); });
+  document.addEventListener('click', (evento) => { if (!grupo.contains(evento.target)) definir(false); });
+})();
 
 // ---------- Animações de rolagem ----------
 // Com a Motion (motion.dev, versão JS): revelação com mola, progresso com mola, hero ligado ao scroll,
@@ -472,6 +495,37 @@ voltarTopo.addEventListener('click', (evento) => {
     else telaCheiaNoIphone();
   });
   video.addEventListener('ended', () => { video.controls = false; play.hidden = false; video.currentTime = 0; video.load(); });
+})();
+
+// ---------- Seletor de planos da landing do canal (2026-12-03) ----------
+// "Só o canal de denúncias" (padrão) mostra o Essencial; "Canal + pesquisa NPS" mostra Start/Pro/Redes.
+// Sem JS os dois painéis aparecem e o seletor fica escondido. Link para #plano-start/-pro/-redes já abre os completos.
+(() => {
+  const seletor = document.querySelector('[data-planos-alternar]');
+  if (!seletor) return;
+  seletor.hidden = false;
+  const botoes = [...seletor.querySelectorAll('[data-planos-ver]')];
+  const paineis = [...document.querySelectorAll('[data-planos-painel]')];
+  const mostrar = (qual, { foco = false } = {}) => {
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.planosVer === qual)));
+    paineis.forEach((p) => { p.hidden = p.dataset.planosPainel !== qual; });
+    if (foco) seletor.querySelector(`[data-planos-ver="${qual}"]`).focus();
+  };
+  document.querySelectorAll('[data-planos-ver]').forEach((b) => {
+    b.hidden = false;
+    // O link dentro do cartão do Essencial troca de painel e leva o foco para o seletor (o usuário vê a troca)
+    b.addEventListener('click', () => mostrar(b.dataset.planosVer, { foco: !seletor.contains(b) }));
+  });
+  const peloEndereco = () => {
+    const alvo = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const painel = alvo && paineis.find((p) => p.contains(alvo));
+    if (!painel || !painel.hidden) return;
+    mostrar(painel.dataset.planosPainel);
+    alvo.scrollIntoView({ block: 'center' });
+  };
+  mostrar('canal');
+  peloEndereco();
+  window.addEventListener('hashchange', peloEndereco);
 })();
 
 // ---------- Ano no rodapé ----------

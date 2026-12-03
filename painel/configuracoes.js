@@ -64,9 +64,13 @@ document.addEventListener('input', (e) => {
 function iniciarConfig() {
   const ehAdmin = pode('configuracoes');
   const veAtendentes = pode('atendentes');   // o Gestor: só os atendentes das unidades dele
-  const ABAS = ehAdmin ? ['empresa', 'unidades', 'atendentes', 'usuarios', 'integracoes', 'conta']
-    : veAtendentes ? ['atendentes', 'conta'] : ['conta'];
+  // Plano Essencial (2026-12-03): sem Atendentes (são da pesquisa NPS) nem Integrações (plataformas de avaliação)
+  const ABAS = (ehAdmin ? ['empresa', 'unidades', 'atendentes', 'usuarios', 'integracoes', 'conta']
+    : veAtendentes ? ['atendentes', 'conta'] : ['conta'])
+    .filter((aba) => !ESSENCIAL || !['atendentes', 'integracoes'].includes(aba));
   const nav = $('[data-cfg-nav]');
+  if (ESSENCIAL && nav) $$('a[data-aba-link]', nav).forEach((a) => { if (!ABAS.includes(a.dataset.abaLink)) a.remove(); });
+  if (ESSENCIAL && ehAdmin) $('[data-cfg-desc]').textContent = 'Dados da empresa, unidades e usuários.';
 
   if (!ehAdmin && veAtendentes) {
     // Gestor (pedido do cliente, 2026-10-14): Atendentes das unidades dele + Minha conta

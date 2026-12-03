@@ -2110,3 +2110,7 @@ a.fb-oc:hover { border-color: var(--acento); background: var(--selecionado); }
 .den-msg-form .btn { justify-self: start; }
 .den-msg-aguardar { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
 .den-msg-aguardar input { width: 18px; height: 18px; accent-color: var(--primario); }
+
+/* Plano Essencial (2026-12-03): convite para os planos completos no menu */
+.nav__item--plano > span { display: grid; gap: 1px; line-height: 1.25; }
+.nav__item--plano small { color: var(--mudo); font-size: 12px; font-weight: 500; }

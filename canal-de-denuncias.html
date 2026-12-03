@@ -58,18 +58,31 @@
       <span class="marca__nome">Opiina</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Seções" data-nav>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#recursos">Recursos</a>
-      <a href="#categorias">Categorias</a>
+    <!-- Menu do site (2026-12-03): igual nas 3 páginas, com "Produtos" no estilo da Hostinger -->
+    <nav class="nav" id="nav" aria-label="Principal" data-nav>
+      <div class="nav__grupo" data-produtos>
+        <button class="nav__botao" type="button" aria-expanded="false" aria-controls="nav-produtos" data-produtos-botao>Produtos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav__sub" id="nav-produtos">
+          <div class="nav__painel">
+            <a class="nav__produto" href="canal-de-denuncias.html" aria-current="page">
+              <span class="nav__produto-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span><b>Canal de denúncias</b><small>Clientes e equipe relatam o que viram de errado. A partir de <strong>R$ 97/mês</strong></small></span>
+            </a>
+            <a class="nav__produto" href="pesquisa-nps.html">
+              <span class="nav__produto-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H10L5.5 20v-3.5h-1A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+              <span><b>Pesquisa NPS</b><small>A nota e o comentário do cliente, com o canal incluso. A partir de <strong>R$ 147/mês</strong></small></span>
+            </a>
+          </div>
+        </div>
+      </div>
       <a href="#planos">Planos</a>
+      <a href="index.html#clientes">Clientes</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="contadores.html">Seja parceiro</a>
       <a class="nav__entrar" href="/login">Já tenho conta</a>
-      <a class="nav__voltar" href="index.html">← Voltar ao site do Opiina</a>
     </nav>
 
     <div class="cabecalho__acoes">
-      <a class="voltar-site" href="index.html" title="Voltar ao site do Opiina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Voltar ao site</a>
       <a class="btn btn--contorno cabecalho__entrar" href="/login">Já tenho conta</a>
     </div>
     <button class="menu-botao" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu" data-menu-botao>
@@ -98,7 +111,7 @@
                 <a class="btn btn--solido btn--grande surgir s-botao" style="--d:.72s" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20conhecer%20o%20canal%20de%20den%C3%BAncias." target="_blank" rel="noopener">Pedir uma demonstração</a>
                 <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="#planos">Ver planos</a>
               </div>
-              <p class="fino surgir s-suave" style="--d:.9s"><strong>Ajuda a cumprir a Lei 14.457/2022 e a NR-1.</strong> Em todos os planos, com 7 dias grátis. · <a href="#como-funciona">Ver como funciona</a></p>
+              <p class="fino surgir s-suave" style="--d:.9s"><strong>Ajuda a cumprir a Lei 14.457/2022 e a NR-1.</strong> A partir de R$ 97/mês, com 7 dias grátis. · <a href="#como-funciona">Ver como funciona</a></p>
             </div>
 
             <!-- Ilustração do caminho de uma denúncia (não é tela do produto) -->
@@ -136,7 +149,7 @@
           </li>
           <li class="fato surgir s-fato" style="--d:1.15s">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            7 dias grátis com implantação feita por nós
+            A partir de R$ 97/mês, com 7 dias grátis
           </li>
         </ul>
       </div>
@@ -171,13 +184,25 @@
         <h2 class="revelar" id="quem-titulo">Um canal pro cliente <em>e pra equipe</em></h2>
         <p class="sub revelar">As duas pontas da casa veem coisas que o dono não vê. O mesmo canal recebe os dois.</p>
         <ul class="publicos">
-          <li class="nicho revelar">
+          <li class="nicho nicho--foto revelar">
+            <figure class="nicho__foto">
+              <img src="assets/img/balcao-atendimento-1024.jpg"
+                   srcset="assets/img/balcao-atendimento-640.jpg 640w, assets/img/balcao-atendimento-1024.jpg 1024w, assets/img/balcao-atendimento-1448.jpg 1448w"
+                   sizes="(min-width: 900px) 440px, 100vw" width="1448" height="815" loading="lazy"
+                   alt="Cliente conversando com uma atendente no balcão de um restaurante.">
+            </figure>
             <svg aria-hidden="true"><use href="#d-cliente"/></svg>
             <h3>O cliente</h3>
             <p class="nicho__quem">Foi mal atendido, viu falta de higiene, foi cobrado errado ou presenciou uma conduta errada da equipe.</p>
             <p class="nicho__uso">Lê o QR Code na mesa ou no balcão e relata pelo celular, na hora.</p>
           </li>
-          <li class="nicho revelar" style="--d:.08s">
+          <li class="nicho nicho--foto revelar" style="--d:.08s">
+            <figure class="nicho__foto">
+              <img src="assets/img/unidade-equipe-1024.jpg"
+                   srcset="assets/img/unidade-equipe-640.jpg 640w, assets/img/unidade-equipe-1024.jpg 1024w, assets/img/unidade-equipe-1255.jpg 1255w"
+                   sizes="(min-width: 900px) 440px, 100vw" width="1255" height="941" loading="lazy"
+                   alt="Gestora de restaurante conversando com um atendente e uma cozinheira no salão.">
+            </figure>
             <svg aria-hidden="true"><use href="#d-equipe"/></svg>
             <h3>A equipe</h3>
             <p class="nicho__quem">Passou ou presenciou uma situação de assédio, discriminação ou risco.</p>
@@ -244,37 +269,81 @@
       </div>
     </section>
 
-    <!-- Planos (mesmos preços da home) -->
+    <!-- Planos (cliente, 2026-12-03): o Essencial (R$ 97, 1 unidade, 3 usuários, só o canal, 7 dias grátis e garantia,
+         SEM implantação) aparece só nesta página. Ao lado, os 3 planos completos, para quem quiser incluir as outras
+         funções. Itens riscados no Essencial (como na Hostinger) e a troca "por mais R$ 50" puxam para o Start. -->
     <section class="sec sec--suave" id="planos" aria-labelledby="planos-titulo">
       <div class="sec__in">
         <span class="tag revelar">Planos</span>
-        <h2 class="revelar" id="planos-titulo">O canal vem em <em>todos os planos</em></h2>
-        <p class="sub revelar">Todos os planos têm todas as funções do Opiina, e o canal de denúncias é uma delas. Muda só quantas unidades e quantos usuários você precisa. 7 dias grátis pra testar.</p>
-        <p class="planos__implantacao revelar"><strong>Implantação inclusa:</strong> a gente configura o canal na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor.</p>
-        <ul class="planos-mini">
-          <li class="plano-mini revelar">
-            <span class="ptag">Ideal para começar</span>
-            <h3>Start</h3>
-            <p class="plano__desc">1 unidade · 3 usuários · todas as funções</p>
-            <p class="plano-mini__preco">R$ 147,00<small>/mês</small></p>
-            <a class="btn btn--plano plano-mini__btn" href="/onboarding?plan=start">Começar com o Start</a>
-          </li>
-          <li class="plano-mini plano-mini--destaque revelar" style="--d:.1s">
-            <span class="ptag ptag--pop">Mais popular</span>
-            <h3>Pro</h3>
-            <p class="plano__desc">Até 3 unidades · 10 usuários · todas as funções</p>
-            <p class="plano-mini__preco">R$ 297,00<small>/mês</small></p>
-            <a class="btn btn--plano plano-mini__btn" href="/onboarding?plan=pro">Começar com o Pro</a>
-          </li>
-          <li class="plano-mini revelar" style="--d:.2s">
-            <span class="ptag ptag--rede">Para redes e franquias</span>
-            <h3>Redes</h3>
-            <p class="plano__desc">Unidades e usuários ilimitados · todas as funções</p>
-            <p class="plano-mini__preco">R$ 697,00<small>/mês</small></p>
-            <a class="btn btn--plano plano-mini__btn" href="/onboarding?plan=redes">Começar com o Redes</a>
-          </li>
-        </ul>
-        <a class="link-seta revelar" href="index.html#planos">Ver tudo o que vem nos planos</a>
+        <h2 class="revelar" id="planos-titulo">Um plano feito <em>pro canal de denúncias</em></h2>
+        <p class="sub revelar">Comece só com o canal, por R$ 97 por mês, ou leve o canal junto com a pesquisa NPS. Todos começam com 7 dias grátis, sem fidelidade e sem multa.</p>
+        <!-- 2026-12-03 (cliente): seletor no topo dos planos, como na Hostinger. "Só o canal de denúncias" (padrão)
+             mostra o Essencial; "Canal + pesquisa NPS" troca para Start/Pro/Redes. Sem JS, os dois aparecem.
+             O JS (main.js) também troca sozinho quando o endereço aponta para #plano-start/-pro/-redes. -->
+        <div class="planos-alternar revelar" role="group" aria-label="Escolha o que você precisa" data-planos-alternar hidden>
+          <button type="button" aria-pressed="true" aria-controls="planos-canal" data-planos-ver="canal">Só o canal de denúncias</button>
+          <button type="button" aria-pressed="false" aria-controls="planos-completos" data-planos-ver="completos">Canal + pesquisa NPS</button>
+        </div>
+
+        <div class="planos-painel" id="planos-canal" data-planos-painel="canal">
+          <article class="plano plano--destaque plano-largo revelar" id="plano-essencial" aria-labelledby="plano-essencial-nome">
+            <div class="plano-largo__compra">
+              <span class="ptag ptag--pop">Plano do canal de denúncias</span>
+              <h3 id="plano-essencial-nome">Essencial</h3>
+              <p class="plano__desc">Tudo o que o canal faz, para uma unidade.</p>
+              <p class="plano__preco">R$ 97,00<small>/mês</small></p>
+              <a class="btn btn--plano" href="/onboarding?plan=essencial">Começar com o Essencial</a>
+              <p class="plano__garantido">7 dias grátis · sem fidelidade</p>
+            </div>
+            <div class="plano-largo__itens">
+              <p class="plano-largo__titulo">O que vem no Essencial</p>
+              <ul>
+                <li><strong>1</strong> unidade e <strong>3</strong> usuários</li>
+                <li>Link e QR Code do canal</li>
+                <li>Para clientes e equipe</li>
+                <li>Relato anônimo ou com nome</li>
+                <li>Protocolo para cada relato</li>
+                <li>Situação e prioridade até a conclusão</li>
+                <li>20 categorias, de cliente e de equipe</li>
+                <li>Painel com a visão geral das denúncias</li>
+              </ul>
+              <p class="plano-largo__nota">A configuração do canal fica com você. Quer a pesquisa NPS e a implantação feita por nós? <button type="button" class="link-texto" data-planos-ver="completos" hidden>Veja os planos com pesquisa NPS</button></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="planos-painel" id="planos-completos" data-planos-painel="completos">
+          <p class="planos-painel__intro">O mesmo canal de denúncias, mais a pesquisa NPS, todas as outras funções do Opiina e a <strong>implantação feita por nós</strong>.</p>
+          <div class="planos planos--chamariz planos--compacto">
+            <article class="plano revelar" id="plano-start" aria-labelledby="plano-start-nome">
+              <span class="ptag">Ideal para começar</span>
+              <h3 id="plano-start-nome">Start</h3>
+              <p class="plano__desc">Para uma casa.</p>
+              <p class="plano__preco">R$ 147,00<small>/mês</small></p>
+              <ul><li><strong>1</strong> unidade · <strong>3</strong> usuários</li><li>Canal de denúncias</li><li>Pesquisa NPS e todas as funções</li><li>Implantação feita por nós</li></ul>
+              <a class="btn btn--plano btn--plano-contorno" href="/onboarding?plan=start">Começar com o Start</a>
+            </article>
+            <article class="plano plano--destaque revelar" style="--d:.08s" id="plano-pro" aria-labelledby="plano-pro-nome">
+              <span class="ptag ptag--pop">Mais popular</span>
+              <h3 id="plano-pro-nome">Pro</h3>
+              <p class="plano__desc">Para quem tem até 3 casas.</p>
+              <p class="plano__preco">R$ 297,00<small>/mês</small></p>
+              <ul><li>Até <strong>3</strong> unidades · <strong>10</strong> usuários</li><li>Canal de denúncias</li><li>Pesquisa NPS e todas as funções</li><li>Implantação feita por nós</li></ul>
+              <a class="btn btn--plano" href="/onboarding?plan=pro">Começar com o Pro</a>
+            </article>
+            <article class="plano revelar" style="--d:.16s" id="plano-redes" aria-labelledby="plano-redes-nome">
+              <span class="ptag ptag--rede">Para redes e franquias</span>
+              <h3 id="plano-redes-nome">Redes</h3>
+              <p class="plano__desc">Para a rede toda, sem limite.</p>
+              <p class="plano__preco">R$ 697,00<small>/mês</small></p>
+              <ul><li>Unidades e usuários <strong>ilimitados</strong></li><li>Canal de denúncias</li><li>Pesquisa NPS e todas as funções</li><li>Implantação feita por nós</li></ul>
+              <a class="btn btn--plano btn--plano-contorno" href="/onboarding?plan=redes">Começar com o Redes</a>
+            </article>
+          </div>
+          <p class="planos-painel__mais"><a class="link-seta" href="pesquisa-nps.html#planos">Ver tudo o que vem nesses planos</a></p>
+        </div>
+        <p class="planos__garantia revelar"><strong>Garantia de 7 dias em todos os planos:</strong> pediu em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro.</p>
+        <p class="fino planos__ajuda revelar">Dúvida sobre qual plano escolher? <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20ajuda%20para%20escolher%20o%20plano%20do%20canal%20de%20den%C3%BAncias." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
       </div>
     </section>
 
@@ -286,12 +355,13 @@
         <div class="faq revelar">
           <details><summary>Quem pode fazer uma denúncia?</summary><p>Clientes e equipe. Cada unidade tem um link e um QR Code próprios, que você divulga onde fizer sentido: na mesa, no balcão, no mural ou no grupo da equipe.</p></details>
           <details><summary>Minha empresa precisa ter um canal de denúncias?</summary><p>Empresas com CIPA precisam ter um canal para denúncias de assédio (Lei 14.457/2022), e a NR-1 passou a cobrar a gestão dos riscos psicossociais. O Opiina ajuda a cumprir essa parte com um canal pronto, com protocolo e registro de cada caso. As regras internas e o treinamento da equipe continuam com a empresa.</p></details>
-          <details><summary>Vocês ajudam a configurar?</summary><p>Sim. A implantação vem em todos os planos: a gente configura o canal na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor.</p></details>
+          <details><summary>Vocês ajudam a configurar?</summary><p>Nos planos Start, Pro e Redes, sim: a gente configura o canal e a pesquisa na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor. O Essencial não inclui a implantação.</p></details>
           <details><summary>Quem relata precisa se identificar?</summary><p>Não. Quem relata escolhe se quer se identificar ou ficar anônimo.</p></details>
           <details><summary>Como sei que a denúncia foi registrada?</summary><p>Cada relato ganha um protocolo, um número próprio, e entra no painel do Opiina.</p></details>
           <details><summary>Como a gestão acompanha os casos?</summary><p>No painel, cada denúncia tem categoria, unidade, prioridade e situação: recebida, em análise, em investigação, aguardando informações ou concluída.</p></details>
           <details><summary>É a mesma coisa que a pesquisa de satisfação?</summary><p>Não. O canal de denúncias tem link e QR Code separados da pesquisa NPS. Um relato não se mistura com as notas.</p></details>
-          <details><summary>Em qual plano está o canal?</summary><p>Em todos. Os planos do Opiina têm todas as funções; muda só o número de unidades e de usuários. Os planos começam em R$ 147 por mês, com 7 dias grátis.</p></details>
+          <details><summary>Em qual plano está o canal?</summary><p>Em todos. O Essencial, de R$ 97 por mês, tem só o canal de denúncias, para 1 unidade e 3 usuários. Os planos Start, Pro e Redes, a partir de R$ 147, trazem o canal, a pesquisa NPS, todas as outras funções do Opiina e a implantação feita por nós.</p></details>
+          <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, sem multa e sem fidelidade. Todos os planos começam com 7 dias grátis, e se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro.</p></details>
           <details><summary>Posso ver funcionando antes?</summary><p>Pode. Peça uma demonstração pelo <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20conhecer%20o%20canal%20de%20den%C3%BAncias." target="_blank" rel="noopener">WhatsApp</a> e a gente mostra o canal e o painel.</p></details>
         </div>
         <p class="fino faq__ajuda duvidas__ajuda revelar">Ficou com alguma dúvida? <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20canal%20de%20den%C3%BAncias%20do%20Opiina." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
@@ -303,7 +373,7 @@
       <div class="sec__in">
         <div class="cta revelar">
           <h2 id="cta-titulo">Dê a quem viu algo errado <em>um lugar pra falar.</em></h2>
-          <p class="sub">Link e QR Code por unidade, protocolo para cada relato e acompanhamento no painel. Em todos os planos, a partir de R$ 147,00 por mês, com implantação feita por nós.</p>
+          <p class="sub">Link e QR Code por unidade, protocolo para cada relato e acompanhamento no painel. A partir de R$ 97,00 por mês, com 7 dias grátis e sem fidelidade.</p>
           <div class="acoes">
             <a class="btn btn--solido btn--grande" href="#planos">Ver planos</a>
             <a class="btn btn--contorno btn--grande" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20conhecer%20o%20canal%20de%20den%C3%BAncias." target="_blank" rel="noopener">Pedir uma demonstração</a>
@@ -313,23 +383,32 @@
     </section>
   </main>
 
-  <footer class="rodape">
-    <a class="marca marca--pequena" href="index.html" aria-label="Opiina — página inicial">
-      <img class="marca__icone" src="assets/icons/logo-opiina-256.png" alt="" width="256" height="256">
-      <span>© <span data-ano>2026</span> Opiina</span>
-    </a>
-    <nav class="rodape__nav" aria-label="Rodapé">
-      <a href="index.html">Início</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#recursos">Recursos</a>
-      <a href="#categorias">Categorias</a>
-      <a href="#planos">Planos</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a href="https://wa.me/5585997604444" target="_blank" rel="noopener">WhatsApp (85) 99760-4444</a>
-      <a href="painel/suporte.html">Suporte</a>
-      <a href="/login">Já tenho conta</a>
+  <footer class="rodape rodape--colunas">
+    <div class="rodape__marca">
+      <a class="marca" href="index.html" aria-label="Opiina — página inicial">
+        <img class="marca__icone" src="assets/icons/logo-opiina-256.png" alt="" width="256" height="256">
+        <span class="marca__nome">Opiina</span>
+      </a>
+      <p>Canal de denúncias e pesquisa NPS para ouvir clientes e equipe e resolver antes que cresça.</p>
+    </div>
+    <nav class="rodape__colunas" aria-label="Rodapé">
+      <div>
+        <h2>Produtos</h2>
+        <ul><li><a href="canal-de-denuncias.html">Canal de denúncias</a></li><li><a href="pesquisa-nps.html">Pesquisa NPS</a></li><li><a href="#planos">Planos</a></li></ul>
+      </div>
+      <div>
+        <h2>Opiina</h2>
+        <ul><li><a href="index.html#clientes">Clientes</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="contadores.html">Para contadores</a></li></ul>
+      </div>
+      <div>
+        <h2>Atendimento</h2>
+        <ul><li><a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20canal%20de%20den%C3%BAncias%20do%20Opiina." target="_blank" rel="noopener">WhatsApp (85) 99760-4444</a></li><li><a href="painel/suporte.html">Suporte</a></li><li><a href="/login">Já tenho conta</a></li></ul>
+      </div>
     </nav>
-    <p class="rodape__credito"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="assets/img/devmais-logo-dark.svg" alt="Dev+" height="20"></a> Desenvolvido por <a href="https://devmais.com">Dev+</a> · <a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>
+    <div class="rodape__base">
+      <span>© <span data-ano>2026</span> Opiina</span>
+      <p class="rodape__credito"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="assets/img/devmais-logo-dark.svg" alt="Dev+" height="20"></a> Desenvolvido por <a href="https://devmais.com">Dev+</a> · <a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>
+    </div>
   </footer>
 
   <a class="voltar-topo" href="#inicio" aria-label="Voltar ao início" data-voltar-topo>

@@ -16,7 +16,21 @@ const perfilId = (() => {
   } catch { return 'admin'; }
 })();
 const perfil = D.perfis[perfilId];
-const pode = (tela) => perfil.telas.includes(tela);
+// Plano da conta (cliente, 2026-12-03): o Essencial (R$ 97) tem só o canal de denúncias; os planos completos
+// (Start, Pro, Redes) têm tudo. Na demonstração: seletor "Plano da conta" no rodapé do menu ou ?plano=essencial.
+const CHAVE_PLANO = 'opiina-demo-plano';
+const ESSENCIAL = (() => {
+  try {
+    const daUrl = new URLSearchParams(location.search).get('plano');
+    if (daUrl === 'essencial' || daUrl === 'completo') sessionStorage.setItem(CHAVE_PLANO, daUrl);
+    return sessionStorage.getItem(CHAVE_PLANO) === 'essencial';
+  } catch { return false; }
+})();
+const TELAS_ESSENCIAL = ['denuncias', 'configuracoes'];   // + Central de ajuda e Suporte, que são de todos
+const doPlano = (tela) => !ESSENCIAL || TELAS_ESSENCIAL.includes(tela);
+const pode = (tela) => perfil.telas.includes(tela) && doPlano(tela);
+// No Essencial a entrada do painel é a visão geral de Denúncias (o Dashboard é da pesquisa NPS)
+if (ESSENCIAL && document.body.dataset.tela === 'dashboard' && perfil.telas.includes('denuncias')) location.replace('denuncias.html');
 // EU = nome original do usuário de exemplo: é a "identidade" (responsável nas ocorrências, "(você)").
 // O nome mostrado pode ter sido trocado em Minha conta (guardado com as Configurações).
 const EU = D.usuarios.find((x) => x.perfil === perfilId).nome;
@@ -238,16 +252,18 @@ $$('[data-nav]').forEach((item) => {
   const COMUNS = ['configuracoes', 'ajuda', 'suporte'];
   const TELAS_COMUNS = ['configuracoes', 'integracoes', 'ajuda'];
   let area = 'avaliacao';
-  if (telaAtual === 'denuncias') area = 'denuncia';
+  if (telaAtual === 'denuncias' || ESSENCIAL) area = 'denuncia';   // Essencial: só a área de Denúncia, sem seletor
   else if (TELAS_COMUNS.includes(telaAtual)) { try { area = sessionStorage.getItem(CHAVE_AREA) || 'avaliacao'; } catch { /* padrão */ } }
   try { sessionStorage.setItem(CHAVE_AREA, area); } catch { /* ignora */ }
 
-  nav.insertAdjacentHTML('beforebegin', `
-    <div class="area" role="group" aria-label="Área do painel">
-      <a class="area__opcao" href="index.html" data-area="avaliacao"${area === 'avaliacao' ? ' aria-current="true"' : ''}>${icone('estrela')}Avaliação</a>
-      <a class="area__opcao" href="denuncias.html" data-area="denuncia"${area === 'denuncia' ? ' aria-current="true"' : ''}>${icone('denuncias')}Denúncia</a>
-    </div>`);
-  $$('.area__opcao').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem(CHAVE_AREA, a.dataset.area); } catch { /* ignora */ } }));
+  if (!ESSENCIAL) {
+    nav.insertAdjacentHTML('beforebegin', `
+      <div class="area" role="group" aria-label="Área do painel">
+        <a class="area__opcao" href="index.html" data-area="avaliacao"${area === 'avaliacao' ? ' aria-current="true"' : ''}>${icone('estrela')}Avaliação</a>
+        <a class="area__opcao" href="denuncias.html" data-area="denuncia"${area === 'denuncia' ? ' aria-current="true"' : ''}>${icone('denuncias')}Denúncia</a>
+      </div>`);
+    $$('.area__opcao').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem(CHAVE_AREA, a.dataset.area); } catch { /* ignora */ } }));
+  }
 
   if (area === 'avaliacao') { itemDen.remove(); return; }
 
@@ -261,8 +277,16 @@ $$('[data-nav]').forEach((item) => {
       <p class="nav__titulo">Denúncias</p>
       <a class="nav__item" href="denuncias.html" data-nav-den="visao"${atual(!naLista)}>${icone('dashboard')}Visão geral</a>
       <a class="nav__item" href="denuncias.html?aba=lista" data-nav-den="lista"${atual(naLista)}>${icone('lista')}Lista de denúncias</a>
-      <a class="nav__item" href="canal.html" target="_blank" rel="noopener">${icone('link')}Canal da equipe<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+      <a class="nav__item" href="canal.html" target="_blank" rel="noopener" data-nav-canal>${icone('link')}Canal da equipe<span class="visualmente-oculto"> (abre em nova aba)</span></a>
     </div>`);
+  // Essencial: um convite discreto para os planos completos (a pesquisa NPS não está no plano)
+  if (ESSENCIAL && perfilId === 'admin') {
+    $('.nav__grupo', nav).insertAdjacentHTML('afterend', `
+      <div class="nav__grupo">
+        <p class="nav__titulo">Mais no Opiina</p>
+        <a class="nav__item nav__item--plano" href="../pesquisa-nps.html#planos" data-ver-completos>${icone('estrela')}<span>Pesquisa NPS<small>Nos planos completos</small></span></a>
+      </div>`);
+  }
 })();
 $$('.nav__grupo').forEach((grupo) => { if (!$('.nav__item', grupo)) grupo.remove(); });
 // Prêmios ainda em desenvolvimento (decisão do cliente): selo no item do menu
@@ -281,7 +305,13 @@ if (conta) {
     <div class="ver-como">
       <label for="ver-como">Ver como <span>(demonstração)</span></label>
       <select id="ver-como">${Object.entries(D.perfis).map(([id, p]) => `<option value="${id}"${id === perfilId ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select>
+      <label for="ver-plano" class="ver-como__segundo">Plano da conta <span>(demonstração)</span></label>
+      <select id="ver-plano"><option value="completo"${ESSENCIAL ? '' : ' selected'}>Completo (Start, Pro, Redes)</option><option value="essencial"${ESSENCIAL ? ' selected' : ''}>Essencial (só denúncias)</option></select>
     </div>`);
+  $('#ver-plano').addEventListener('change', (e) => {
+    try { sessionStorage.setItem(CHAVE_PLANO, e.target.value); } catch { /* ignora */ }
+    location.href = e.target.value === 'essencial' ? 'denuncias.html' : 'index.html';
+  });
   // Modo escuro: chave no rodapé do menu. Sem escolha guardada, segue o tema do sistema.
   $('.ver-como').insertAdjacentHTML('beforebegin', `
     <button class="tema" type="button" aria-pressed="false" data-tema-botao>
@@ -317,19 +347,34 @@ if (conta) {
 const semAcesso = telaAtual && telaAtual !== 'configuracoes' && telaAtual !== 'integracoes' && D.perfis.admin.telas.includes(telaAtual) && !pode(telaAtual);
 if (semAcesso) {
   const nome = D.areas.find((a) => a.id === telaAtual)?.nome || 'esta tela';
+  // Fora do plano (Essencial) é diferente de fora do perfil: a tela existe para a pessoa, mas o plano não tem
+  const foraDoPlano = !doPlano(telaAtual) && perfil.telas.includes(telaAtual);
+  const inicio = ESSENCIAL
+    ? (pode('denuncias') ? '<a class="btn btn--secundario" href="denuncias.html">Ir para Denúncias</a>' : '<a class="btn btn--secundario" href="configuracoes.html?aba=conta">Ir para Minha conta</a>')
+    : '<a class="btn btn--primario" href="index.html">Ir para o Dashboard</a>';
   // Troca o elemento inteiro (não só o conteúdo): ele leva junto as marcas data-* que iniciam a tela
   const conteudo = document.createElement('div');
   conteudo.className = 'principal__conteudo';
   $('.principal__conteudo').replaceWith(conteudo);
-  conteudo.innerHTML = `
+  conteudo.innerHTML = foraDoPlano ? `
+    <section class="cartao breve">
+      <span class="breve__icone" aria-hidden="true">${icone('estrela')}</span>
+      <h1 class="cabeca__titulo">${esc(nome)} não está no seu plano</h1>
+      <p>O plano <strong>Essencial</strong> tem só o canal de denúncias. A pesquisa NPS, os feedbacks com quadro de tarefas, a IA, o ranking e as avaliações do Google, iFood e Tripadvisor vêm nos planos Start, Pro e Redes, com implantação feita por nós.</p>
+      ${perfilId === 'admin'
+        ? `<div class="breve__acoes">${inicio}<a class="btn btn--primario" href="../pesquisa-nps.html#planos" data-ver-completos>Ver os planos completos</a></div>`
+        : `<p>Para mudar de plano, fale com quem administra a conta.</p>${inicio}`}
+    </section>` : `
     <section class="cartao breve">
       <span class="breve__icone" aria-hidden="true">${icone('cadeado')}</span>
       <h1 class="cabeca__titulo">Sem acesso a ${esc(nome)}</h1>
       <p>O perfil <strong>${esc(perfil.nome)}</strong> não inclui esta área. Se você precisa dela, peça a um administrador para mudar seu perfil.</p>
-      <a class="btn btn--primario" href="index.html">Ir para o Dashboard</a>
+      ${inicio.replace('btn--secundario', 'btn--primario')}
     </section>`;
-  document.title = `Sem acesso — Opiina`;
+  document.title = `${foraDoPlano ? 'Fora do seu plano' : 'Sem acesso'} — Opiina`;
 }
+// Ajuda: tutoriais de recursos que não estão no Essencial (conectar Google/iFood, franquias)
+if (ESSENCIAL) $$('[data-so-completo]').forEach((el) => el.remove());
 
 function atualizarSeloVencidas() {
   const selo = $('[data-selo-vencidas]');
@@ -640,11 +685,15 @@ function iniciarDashboard() {
 // Base: o teste de 2026-10-26 (retirado em 2026-11-16), recuperado do histórico.
 const CHAVE_TESTE = 'opiina-demo-teste';
 const AVISO_VESPERA = 'opiina-demo-aviso-vespera';
-const PLANOS_TESTE = [
-  { id: 'start', nome: 'Start', preco: 'R$ 147,00', desc: '1 unidade · 3 usuários' },
-  { id: 'pro', nome: 'Pro', preco: 'R$ 297,00', desc: 'Até 3 unidades · 10 usuários', destaque: true },
-  { id: 'redes', nome: 'Redes', preco: 'R$ 697,00', desc: 'Unidades e usuários ilimitados' },
+const PLANOS_COMPLETOS = [
+  { id: 'start', nome: 'Start', preco: 'R$ 147,00', desc: '1 unidade · 3 usuários · todas as funções' },
+  { id: 'pro', nome: 'Pro', preco: 'R$ 297,00', desc: 'Até 3 unidades · 10 usuários · todas as funções', destaque: true },
+  { id: 'redes', nome: 'Redes', preco: 'R$ 697,00', desc: 'Unidades e usuários ilimitados · todas as funções' },
 ];
+// Conta no Essencial: o pagamento já vem com o Essencial marcado, e os completos ficam como opção
+const PLANOS_TESTE = ESSENCIAL
+  ? [{ id: 'essencial', nome: 'Essencial', preco: 'R$ 97,00', desc: '1 unidade · 3 usuários · só o canal de denúncias' }, ...PLANOS_COMPLETOS]
+  : PLANOS_COMPLETOS;
 const OPCOES_TESTE = [
   ['1', 'Dia 1 de 7'], ['3', 'Dia 3 de 7'], ['5', 'Dia 5 de 7'], ['6', 'Dia 6 de 7'], ['7', 'Dia 7 (véspera do bloqueio)'],
   ['bloqueado', 'Depois do dia 7 (bloqueado)'], ['assinante', 'Plano já pago'],
@@ -668,26 +717,30 @@ $('#sim-teste')?.addEventListener('change', (e) => {
   location.reload();
 });
 
-function cartoesPlanos() {
+function cartoesPlanos(lista = PLANOS_TESTE, marcado = ESSENCIAL ? 'essencial' : 'pro') {
   return `<fieldset class="teste-planos">
     <legend class="visualmente-oculto">Escolha o plano</legend>
-    ${PLANOS_TESTE.map((p) => `
+    ${lista.map((p) => `
       <label class="teste-plano${p.destaque ? ' teste-plano--destaque' : ''}">
-        <input type="radio" name="plano-teste" value="${p.id}"${p.destaque ? ' checked' : ''}>
+        <input type="radio" name="plano-teste" value="${p.id}"${p.id === marcado ? ' checked' : ''}>
         <span class="teste-plano__nome">${p.nome}${p.destaque ? ' <em>Mais popular</em>' : ''}</span>
         <span class="teste-plano__preco">${p.preco}<small>/mês</small></span>
-        <span class="teste-plano__desc">${p.desc} · todas as funções</span>
+        <span class="teste-plano__desc">${p.desc}</span>
       </label>`).join('')}
   </fieldset>`;
 }
 const recadoAdmin = () => `<p class="teste-recado">${icone('pessoa')}<span>Quem faz o pagamento é a pessoa que administra a conta: <strong>${esc(ADMIN_DA_CONTA)}</strong>. Avise para a equipe não ficar sem o painel.</span></p>`;
 
 // Pagar: no app, abre o Checkout da Stripe e volta em pagamento-concluido.html. Aqui, aviso + simulação.
-function ligarPagamento(caixa) {
+// Trocar do Essencial para um plano completo usa o mesmo caminho, com outro texto no botão.
+function ligarPagamento(caixa, { troca = false } = {}) {
   const botao = $('[data-teste-pagar]', caixa);
   if (!botao) return;
   const escolhido = () => PLANOS_TESTE.find((x) => x.id === $('input[name="plano-teste"]:checked', caixa).value);
-  const atualizar = () => { const p = escolhido(); botao.textContent = `Pagar o ${p.nome} · ${p.preco}/mês`; };
+  const atualizar = () => {
+    const p = escolhido();
+    botao.textContent = troca || (ESSENCIAL && p.id !== 'essencial') ? `Mudar para o ${p.nome} · ${p.preco}/mês` : `Pagar o ${p.nome} · ${p.preco}/mês`;
+  };
   caixa.addEventListener('change', atualizar);
   atualizar();
   botao.addEventListener('click', () => {
@@ -697,7 +750,10 @@ function ligarPagamento(caixa) {
     nota.innerHTML = `Protótipo: no app, este botão leva à página de pagamento da <strong>Stripe</strong>.
       <button type="button" class="teste-simular" data-teste-simular>Simular pagamento aprovado</button>`;
     $('[data-teste-simular]', nota).addEventListener('click', () => {
-      try { sessionStorage.setItem(CHAVE_TESTE, 'assinante'); } catch { /* ignora */ }
+      try {
+        sessionStorage.setItem(CHAVE_TESTE, 'assinante');
+        sessionStorage.setItem(CHAVE_PLANO, p.id === 'essencial' ? 'essencial' : 'completo');
+      } catch { /* ignora */ }
       location.href = `../pagamento-concluido.html?plan=${p.id}`;
     });
   });
@@ -728,6 +784,14 @@ function abrirAvisoTeste(tipo) {
       corpo: cartoesPlanos(),
       acoes: '<button class="btn btn--secundario" type="button" data-teste-fechar>Agora não</button><button class="btn btn--primario" type="button" data-teste-pagar>Pagar</button>',
     },
+    // Essencial → plano completo (menu "Pesquisa NPS" e telas fora do plano)
+    completos: {
+      icone: 'estrela', classe: 'confirmar__icone',
+      titulo: 'Leve o Opiina completo',
+      texto: 'Seu plano é o <strong>Essencial</strong>, só com o canal de denúncias. Nos planos completos você tem também a pesquisa NPS, os feedbacks com quadro de tarefas, a IA, o ranking, as avaliações do Google, iFood e Tripadvisor e a implantação feita por nós. O canal e as denúncias continuam como estão.',
+      corpo: cartoesPlanos(PLANOS_COMPLETOS, 'pro'),
+      acoes: '<button class="btn btn--secundario" type="button" data-teste-fechar>Agora não</button><button class="btn btn--primario" type="button" data-teste-pagar>Mudar de plano</button>',
+    },
   };
   const c = conteudos[tipo];
   dlg.innerHTML = `
@@ -739,7 +803,7 @@ function abrirAvisoTeste(tipo) {
     <div class="confirmar__acoes">${c.acoes}</div>`;
   $$('[data-teste-fechar]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
   $('[data-teste-ver-planos]', dlg)?.addEventListener('click', () => abrirAvisoTeste('planos'));
-  ligarPagamento(dlg);
+  ligarPagamento(dlg, { troca: tipo === 'completos' });
   if (!dlg.open) dlg.showModal();
   ($('[data-teste-fechar]', dlg) || $('h2', dlg)).focus();
 }
@@ -792,6 +856,14 @@ function faixaTeste() {
   $('[data-teste-escolher]')?.addEventListener('click', () => abrirAvisoTeste('planos'));
 }
 
+// Essencial: "Pesquisa NPS" no menu e "Ver os planos completos" abrem a troca de plano (sem JS, vão ao site)
+document.addEventListener('click', (e) => {
+  if (!ESSENCIAL || !e.target.closest('[data-ver-completos]')) return;
+  e.preventDefault();
+  if (lateral?.hasAttribute('data-aberto')) menuAberto(false);
+  abrirAvisoTeste('completos');
+});
+
 if ($('.principal') && $('.nav')) {
   faixaTeste();
   if (estadoTeste === 'bloqueado') bloquearPainel();
@@ -805,7 +877,15 @@ if ($('.principal') && $('.nav')) {
 // Cada passo destaca um item do menu com uma explicação curta. Só entram as telas que o perfil enxerga.
 // No celular (menu em gaveta), os passos aparecem centralizados, sem destaque.
 const CHAVE_TOUR = 'opiina-demo-tour-visto';
-const PASSOS_TOUR = [
+// Essencial (2026-12-03): o tour passa pela área de Denúncias, que é tudo o que o plano tem
+const PASSOS_TOUR = ESSENCIAL ? [
+  { sel: '[data-nav-den="visao"]', titulo: 'Visão geral', texto: 'Quantas denúncias estão em aberto, as graves, as atrasadas e o que precisa de atenção primeiro.' },
+  { sel: '[data-nav-den="lista"]', titulo: 'Lista de denúncias', texto: 'Cada relato com protocolo, prioridade, prazo e situação. Abra um para tratar e conversar com quem denunciou.' },
+  { sel: '[data-nav-canal]', titulo: 'Canal de denúncias', texto: 'A página que clientes e equipe abrem pelo link ou QR Code da unidade para relatar.' },
+  { nav: 'configuracoes', titulo: 'Configurações', texto: pode('configuracoes') ? 'Empresa, unidades e usuários.' : 'Seus dados: nome, e-mail, celular e senha.' },
+  { nav: 'ajuda', titulo: 'Central de ajuda', texto: 'Tutoriais curtos das dúvidas mais comuns, com o caminho para cada tela.' },
+  { nav: 'suporte', titulo: 'Suporte', texto: 'Não achou na ajuda? Abra um chamado e acompanhe por aqui.' },
+] : [
   { nav: 'dashboard', titulo: 'Dashboard', texto: 'O resumo do NPS, das respostas e do que precisa de atenção hoje.' },
   { nav: 'feedbacks', titulo: 'Feedbacks', texto: 'Todas as respostas das pesquisas. O que pede ação ganha responsável e prazo, em lista ou Kanban.' },
   { nav: 'avaliacoes', titulo: 'Avaliações', texto: 'O que os clientes dizem no Google, iFood e Tripadvisor, num lugar só.' },
@@ -819,7 +899,8 @@ const PASSOS_TOUR = [
 ];
 
 function iniciarTour({ automatico }) {
-  const passos = PASSOS_TOUR.filter((p) => $(`.nav [data-nav="${p.nav}"]`));
+  const alvoDoPasso = (p) => $(p.sel ? `.nav ${p.sel}` : `.nav [data-nav="${p.nav}"]`);
+  const passos = PASSOS_TOUR.filter(alvoDoPasso);
   let atual = -1;   // -1 = boas-vindas; passos.length = fim
   const focoAntes = document.activeElement;
   document.body.insertAdjacentHTML('beforeend', `
@@ -836,7 +917,7 @@ function iniciarTour({ automatico }) {
 
   function posicionar() {
     const passo = passos[atual];
-    const alvo = passo && $(`.nav [data-nav="${passo.nav}"]`);
+    const alvo = passo && alvoDoPasso(passo);
     const r = alvo?.getBoundingClientRect();
     const visivel = r && r.width > 0 && r.height > 0 && !telaMovel.matches;
     tela.classList.toggle('tour--centro', !visivel);
@@ -861,11 +942,14 @@ function iniciarTour({ automatico }) {
         <div class="tour__acoes"><button class="btn btn--secundario" type="button" data-tour-sair>Agora não</button><button class="btn btn--primario" type="button" data-tour-prox>Começar o tour</button></div>`;
     } else if (atual === total) {
       const podeCriar = pode('pesquisas');
+      const podeDivulgar = ESSENCIAL && pode('denuncias');
       corpo = `
         <span class="tour__selo tour__selo--fim">${icone('ok')}</span>
         <h2 id="tour-titulo" tabindex="-1">Pronto!</h2>
-        <p id="tour-texto">${podeCriar ? 'Um bom começo é criar a primeira pesquisa da unidade.' : 'Agora é só explorar.'}</p>
-        <div class="tour__acoes">${podeCriar ? '<button class="btn btn--secundario" type="button" data-tour-sair>Fechar</button><a class="btn btn--primario" href="pesquisa-nova.html" data-tour-sair>Criar a primeira pesquisa</a>' : '<button class="btn btn--primario" type="button" data-tour-sair>Fechar</button>'}</div>`;
+        <p id="tour-texto">${podeCriar ? 'Um bom começo é criar a primeira pesquisa da unidade.' : podeDivulgar ? 'Um bom começo é divulgar o canal: em Denúncias, toque em "Divulgar o canal" para pegar o link e o QR Code.' : 'Agora é só explorar.'}</p>
+        <div class="tour__acoes">${podeCriar ? '<button class="btn btn--secundario" type="button" data-tour-sair>Fechar</button><a class="btn btn--primario" href="pesquisa-nova.html" data-tour-sair>Criar a primeira pesquisa</a>'
+          : podeDivulgar ? '<button class="btn btn--secundario" type="button" data-tour-sair>Fechar</button><a class="btn btn--primario" href="denuncias.html" data-tour-sair>Ir para Denúncias</a>'
+          : '<button class="btn btn--primario" type="button" data-tour-sair>Fechar</button>'}</div>`;
     } else {
       const p = passos[atual];
       corpo = `
