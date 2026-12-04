@@ -1243,3 +1243,18 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
   .ajuda-figuras .ajuda-figura img { max-width: 340px; }
 }
 .ajuda-figura--estreita { max-width: 460px; }
+/* Ajuda: seções recolhíveis (2026-12-04) */
+.ajuda-controles { display: flex; justify-content: flex-end; margin: 14px 0 6px; }
+.ajuda-controles[hidden] { display: none; }
+.ajuda-alternar { min-height: 44px; padding: 0 18px; border: 1px solid rgba(28, 123, 255, .35); border-radius: 999px; background: #fff; color: var(--link); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ajuda-alternar:hover { background: #EAF2FF; }
+.ajuda-secao { border-bottom: 1px solid var(--linha); }
+.ajuda-secao > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 22px 0 18px; list-style: none; cursor: pointer; }
+.ajuda-secao > summary::-webkit-details-marker { display: none; }
+.legal__in .ajuda-secao > summary h2 { margin: 0; }
+.ajuda-secao > summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--linha); border-radius: 50%; color: var(--link); font-size: 22px; font-weight: 500; line-height: 1; transition: transform .25s ease; }
+.ajuda-secao[open] > summary::after { transform: rotate(45deg); }
+.ajuda-secao > summary:hover h2 { color: var(--link); }
+.ajuda-secao > summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+.ajuda-secao__corpo { padding-bottom: 18px; }
+@media (prefers-reduced-motion: reduce) { .ajuda-secao > summary::after { transition: none; } }
