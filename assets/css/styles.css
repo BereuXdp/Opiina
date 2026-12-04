@@ -1232,3 +1232,14 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
 @media (max-width: 560px) {
   .ajuda-lista > div { grid-template-columns: 1fr; gap: 6px; }
 }
+.ajuda-nota { margin: -14px 0 24px; font-size: 14px; }
+.ajuda-figura { margin: 18px 0 24px; }
+.ajuda-figura img { display: block; width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 14px; background: var(--bg-suave); box-shadow: 0 14px 34px -18px rgba(20, 60, 140, .35); }
+.ajuda-figura figcaption { margin-top: 8px; color: var(--mudo); font-size: 14px; line-height: 1.5; }
+.ajuda-figuras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; margin: 18px 0 24px; }
+.ajuda-figuras .ajuda-figura { margin: 0; }
+@media (max-width: 560px) {
+  .ajuda-figuras { grid-template-columns: 1fr; }
+  .ajuda-figuras .ajuda-figura img { max-width: 340px; }
+}
+.ajuda-figura--estreita { max-width: 460px; }

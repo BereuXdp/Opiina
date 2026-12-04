@@ -17,7 +17,8 @@
 <body class="pagina-legal">
   <!-- Central de ajuda pública (pedido do cliente, 2026-12-04): como o sistema funciona por dentro, para visitantes.
        Só fatos confirmados. Decisões do cliente: sem prazos por prioridade (ainda proposta), escala 0 a 5 (igual ao site),
-       20 categorias sim, frequência de atualização das avaliações não. -->
+       20 categorias sim, frequência de atualização das avaliações não.
+       Imagens (2026-12-04): capturas do protótipo por tools/capturas-ajuda-site.mjs, recortadas sem prazos, desfechos, filtros e exportação. -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="cabecalho">
@@ -35,6 +36,7 @@
       <span class="tag">Central de ajuda</span>
       <h1>Como o Opiina funciona</h1>
       <p class="legal__data">O que acontece com cada relato, cada resposta da pesquisa e cada avaliação dentro do sistema.</p>
+      <p class="ajuda-nota">As imagens são telas do painel do Opiina com dados de exemplo.</p>
 
       <nav class="ajuda-indice" aria-label="Nesta página">
         <p>Nesta página</p>
@@ -55,6 +57,11 @@
         <li><strong>Protocolo:</strong> todo relato enviado recebe um número de protocolo (por exemplo, <code>DEN20261014-4F2</code>). É com ele que a pessoa acompanha o relato.</li>
         <li><strong>No painel:</strong> o relato chega na hora para quem cuida das denúncias na empresa, que analisa, muda a situação e acompanha até a conclusão.</li>
       </ul>
+      <div class="ajuda-figuras">
+        <figure class="ajuda-figura"><img src="assets/img/ajuda/canal-formulario.webp" width="936" height="1900" alt="Formulário do canal de denúncias no celular: garantias de anonimato, aviso de emergência e campos do relato" loading="lazy" decoding="async"><figcaption>O que a pessoa vê ao abrir o link ou o QR Code.</figcaption></figure>
+        <figure class="ajuda-figura"><img src="assets/img/ajuda/canal-protocolo.webp" width="936" height="1291" alt="Tela de denúncia enviada, com o número de protocolo e o botão Copiar protocolo" loading="lazy" decoding="async"><figcaption>Depois de enviar: o protocolo para acompanhar.</figcaption></figure>
+      </div>
+
       <p class="ajuda-aviso" role="note"><strong>Em caso de perigo, não espere o canal.</strong> Se alguém está em perigo agora, ligue 190 (Polícia) ou 192 (SAMU). O canal não é atendido em tempo real.</p>
       <p>O canal ajuda a cumprir a Lei 14.457/2022 e a NR-1. A lei também pede regras internas e treinamento, que ficam com a empresa.</p>
 
@@ -69,6 +76,8 @@
         <div><dt><span class="ajuda-selo ajuda-selo--vazado">Arquivada</span></dt><dd>O caso foi encerrado sem seguir adiante.</dd></div>
       </dl>
       <p>As quatro primeiras contam como <strong>em aberto</strong>.</p>
+      <figure class="ajuda-figura"><img src="assets/img/ajuda/denuncias-lista.webp" width="1952" height="1142" alt="Lista de denúncias no painel, com a contagem por situação e cada denúncia com prioridade, unidade, situação e identificação" loading="lazy" decoding="async"><figcaption>No painel: quantas denúncias há em cada situação e a lista com prioridade e situação.</figcaption></figure>
+
 
       <h2 id="prioridades">3. Prioridades</h2>
       <p>Quem cuida das denúncias marca a gravidade de cada uma, para saber o que olhar primeiro:</p>
@@ -78,6 +87,8 @@
         <li><strong>Média:</strong> segue o andamento normal.</li>
         <li><strong>Baixa:</strong> pode esperar as mais graves.</li>
       </ul>
+      <figure class="ajuda-figura ajuda-figura--estreita"><img src="assets/img/ajuda/denuncias-detalhe.webp" width="960" height="1195" alt="Detalhe de uma denúncia anônima de prioridade Crítica: relato, canal, categoria, unidade, data e identificação" loading="lazy" decoding="async"><figcaption>O detalhe de uma denúncia anônima. Situação e prioridade são mudadas aqui.</figcaption></figure>
+
 
       <h2 id="categorias">4. Categorias</h2>
       <p>Ao relatar, a pessoa escolhe o assunto. São 20 categorias.</p>
@@ -92,6 +103,11 @@
 
       <h2 id="nps">5. Pesquisa NPS e a nota</h2>
       <p>Cada unidade tem o próprio link e QR Code da pesquisa. Imprima o QR Code para a mesa ou o balcão, ou mande o link por mensagem. O cliente responde pelo celular, sem baixar aplicativo, e a resposta cai direto no painel.</p>
+      <div class="ajuda-figuras">
+        <figure class="ajuda-figura"><img src="assets/img/ajuda/pesquisa-qr.webp" width="840" height="1172" alt="Janela com o QR Code e o link da pesquisa de uma unidade, com os botões Copiar link e Baixar QR Code" loading="lazy" decoding="async"><figcaption>Cada unidade tem o próprio QR Code e link.</figcaption></figure>
+        <figure class="ajuda-figura"><img src="assets/img/ajuda/pesquisa-cliente.webp" width="936" height="904" alt="Pesquisa no celular: pergunta de 0 a 5 com a nota 5 marcada e uma pergunta com estrelas" loading="lazy" decoding="async"><figcaption>O que o cliente responde, pelo celular.</figcaption></figure>
+      </div>
+
       <h3>Como a nota é lida</h3>
       <p>A pergunta vai de 0 a 5:</p>
       <dl class="ajuda-lista">
@@ -108,9 +124,13 @@
         <li>O ranking mostra como cada unidade e cada atendente estão indo.</li>
         <li>Quem respondeu e quis se cadastrar entra no cadastro de clientes.</li>
       </ul>
+      <figure class="ajuda-figura"><img src="assets/img/ajuda/feedbacks.webp" width="1476" height="1007" alt="Lista de respostas no painel, cada uma com a nota, o comentário, a unidade, o atendente e os assuntos" loading="lazy" decoding="async"><figcaption>As respostas chegam com a nota, o comentário e os assuntos.</figcaption></figure>
+
 
       <h2 id="avaliacoes">6. Avaliações do Google, iFood e Tripadvisor</h2>
       <p>Além da pesquisa, o painel reúne as avaliações que a casa recebe no Google, no iFood e no Tripadvisor, para você ver tudo num lugar só.</p>
+      <figure class="ajuda-figura"><img src="assets/img/ajuda/avaliacoes-lista.webp" width="1952" height="1181" alt="Avaliações do iFood, do Google e do Tripadvisor no painel, com nota, comentário, unidade e link para a plataforma" loading="lazy" decoding="async"><figcaption>Avaliações das três plataformas, juntas no painel.</figcaption></figure>
+
 
       <h2>Ainda com dúvida?</h2>
       <p>Fale com a gente pelo WhatsApp <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pela%20central%20de%20ajuda%20do%20Opiina%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">(85) 99760-4444</a>. Se você já é cliente, a central de ajuda dentro do painel tem tutoriais passo a passo.</p>
