@@ -497,7 +497,8 @@ voltarTopo.addEventListener('click', (evento) => {
   video.addEventListener('ended', () => { video.controls = false; play.hidden = false; video.currentTime = 0; video.load(); });
 })();
 
-// ---------- Seletor de planos da landing do canal (2026-12-03) ----------
+// ---------- Seletor de planos das landings do canal (2026-12-03) e da NPS (2026-12-07) ----------
+// O painel inicial é o do botão que vem com aria-pressed="true".
 // "Só o canal de denúncias" (padrão) mostra o Essencial; "Canal + pesquisa NPS" mostra Start/Pro/Redes.
 // Sem JS os dois painéis aparecem e o seletor fica escondido. Link para #plano-start/-pro/-redes já abre os completos.
 (() => {
@@ -523,7 +524,7 @@ voltarTopo.addEventListener('click', (evento) => {
     mostrar(painel.dataset.planosPainel);
     alvo.scrollIntoView({ block: 'center' });
   };
-  mostrar('canal');
+  mostrar((botoes.find((b) => b.getAttribute('aria-pressed') === 'true') || botoes[0]).dataset.planosVer);
   peloEndereco();
   window.addEventListener('hashchange', peloEndereco);
 })();
