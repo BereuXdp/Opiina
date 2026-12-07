@@ -1317,3 +1317,55 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
   .dores, .demo-form__linha { grid-template-columns: 1fr; }
   .demo-form { padding: 20px 16px; }
 }
+
+/* ---------- Topo em duas colunas + ilustração "caminho" (vindo de contadores.css em 2026-12-07; usado em contadores, canal de denúncias e pesquisa NPS) ---------- */
+.hero--parceria { padding-inline: var(--sx); }
+.hero--parceria .hero__copy {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 56px;
+  max-width: 1200px;
+  text-align: left;
+}
+.parceria-hero__texto { display: flex; flex-direction: column; align-items: flex-start; }
+.hero--parceria h1 { align-items: flex-start; font-size: clamp(36px, 4.8vw, 70px); }
+.hero--parceria .linha { padding-inline: 0; }
+.hero--parceria .linha--menor { margin-top: .2em; font-size: .5em; letter-spacing: -.03em; color: var(--texto); }
+.hero--parceria .lede { max-width: 600px; font-size: clamp(17px, 1.5vw, 20px); }
+.hero--parceria .acoes { justify-content: flex-start; }
+
+/* Ilustração: caminho da indicação */
+.caminho {
+  position: relative;
+  display: grid; gap: 30px;
+  padding: 30px 28px;
+  border: 1px solid var(--linha);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .85);
+  box-shadow: 0 40px 80px -50px rgba(20, 60, 140, .55);
+  text-align: left;
+}
+.caminho__etapa { position: relative; display: grid; grid-template-columns: 52px 1fr; align-items: start; gap: 16px; }
+.caminho__etapa > div { padding-top: 4px; }
+/* Linha tracejada ligando os ícones */
+.caminho__etapa:not(:last-child)::after {
+  content: ""; position: absolute; left: 25px; top: 56px; height: calc(100% - 26px); width: 2px;
+  background: repeating-linear-gradient(to bottom, rgba(28, 123, 255, .45) 0 5px, transparent 5px 10px);
+}
+.caminho__icone { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #EAF2FF; }
+.caminho__icone svg { width: 26px; height: 26px; fill: none; stroke: var(--link); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.caminho__etapa small { display: block; color: var(--mudo); font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.caminho__etapa b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.caminho__nichos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.caminho__nichos i { padding: 4px 10px; border: 1px solid var(--linha); border-radius: 999px; background: var(--bg-suave); color: var(--mudo); font-size: 13px; font-style: normal; font-weight: 500; }
+.caminho__etapa--fim { margin: -10px -12px; padding: 10px 12px; border-radius: 16px; background: var(--bg-suave); }
+.caminho__etapa--fim .caminho__icone { background: var(--grad); box-shadow: 0 10px 24px -10px rgba(28, 123, 255, .8); }
+.caminho__etapa--fim .caminho__icone svg { stroke: #fff; }
+
+@media (max-width: 1099px) {
+  .hero--parceria .hero__copy { grid-template-columns: 1fr; gap: 40px; max-width: 680px; }
+  .com-motion .topo:has(.hero--parceria), .com-motion .topo:has(.hero--parceria) .topo__fixo { height: auto; }
+  .com-motion .topo:has(.hero--parceria) .topo__fixo { position: relative; }
+}
+@media (max-width: 560px) {
+  .hero--parceria .linha--menor { font-size: .62em; }
+  .caminho { padding: 24px 20px; }
+}
