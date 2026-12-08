@@ -11,7 +11,7 @@ const TIPOS = [
   { valor: 'estrelas', nome: 'Estrelas (1 a 5)', icone: 'estrela' },
   { valor: 'escolha', nome: 'Escolha única', icone: 'escolha' },
 ];
-// Escala da pergunta 1. A de 0 a 5 é PROPOSTA (a confirmar com a equipe do app): mesma proporção da de 0 a 10.
+// Escala da pergunta 1: 0 a 10 (cliente, 2026-12-08). A de 0 a 5 fica só para pesquisas antigas.
 const ESCALAS = {
   10: { detrator: 6, dica: '9 e 10 = promotores · 7 e 8 = passivos · 0 a 6 = detratores (abrem ocorrência automaticamente).' },
   5: { detrator: 3, dica: '5 = promotor · 4 = passivo · 0 a 3 = detratores (abrem ocorrência automaticamente).' },
@@ -263,7 +263,7 @@ function iniciarEditor() {
   estado.unidades = unidadesDe(estado);
   delete estado.unidade;
   if (!ehRascunho) estado.id = proximoId();
-  estado.escala = 5;   // escala única: 0 a 5 (a pedido do cliente); nova versão de uma pesquisa 0–10 também passa a 0–5
+  estado.escala = 10;   // escala de 0 a 10 (cliente, 2026-12-08)
   estado.nps = estado.nps !== false;
   const notaDetrator = () => ESCALAS[estado.escala].detrator;
   let inicio = 2;   // número da 1ª pergunta extra: 2 com a nota, 1 sem ela
@@ -818,7 +818,7 @@ function iniciarEditor() {
         <span class="revisar">
           ${linha('Nome', esc(estado.nome.trim()))}
           ${linha(estado.unidades.length > 1 ? 'Unidades' : 'Unidade', `${esc(estado.unidades.join(', '))}${estado.unidades.length > 1 ? ` (${estado.unidades.length} links, um por unidade)` : ''}`)}
-          ${linha('Perguntas', `${contarPerguntas(estado)}${estado.nps ? ', com nota de 0 a 5' : ', sem nota de recomendação'}`)}
+          ${linha('Perguntas', `${contarPerguntas(estado)}${estado.nps ? ', com nota de 0 a 10' : ', sem nota de recomendação'}`)}
           ${linha('Atendente', estado.atendente ? 'Pergunta "Quem te atendeu?"' : 'Não pergunta')}
           ${linha('Contato do cliente', estado.identificacao ? (estado.identificacaoObrigatoria ? 'Pede, obrigatório' : 'Pede, opcional') : 'Não pede')}
         </span>${ehNovaVersao && origem.status === 'publicada' ? ' A versão anterior será arquivada (as respostas dela continuam guardadas).' : ''}`,

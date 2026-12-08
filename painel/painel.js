@@ -52,10 +52,10 @@ const numero = (n) => n.toLocaleString('pt-BR');
 const iniciais = (nome) => nome.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 const slug = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '-');
 
-// Escala única de 0 a 5 (decisão do cliente): 5 promotor, 4 passivo, 0–3 detrator
+// Escala de 0 a 10 (cliente, 2026-12-08): 9–10 promotor, 7–8 passivo, 0–6 detrator
 function categoria(nota) {
-  if (nota <= 3) return 'detrator';
-  if (nota <= 4) return 'passivo';
+  if (nota <= 6) return 'detrator';
+  if (nota <= 8) return 'passivo';
   return 'promotor';
 }
 
@@ -223,6 +223,9 @@ document.addEventListener('keydown', (e) => {
 });
 telaMovel.addEventListener('change', () => { if (!telaMovel.matches && lateral.hasAttribute('data-aberto')) menuAberto(false); });
 
+// Planos (2026-12-07): item no menu, antes da Central de ajuda; só o administrador vê
+$('[data-nav="ajuda"]')?.insertAdjacentHTML('beforebegin', `<a class="nav__item" href="planos.html" data-nav="planos">${icone('premios')}Planos</a>`);
+
 // Item ativo: pela página (data-tela no body) ou, na tela "em breve", pelo ?tela=
 const telaAtual = document.body.dataset.tela === 'breve'
   ? new URLSearchParams(location.search).get('tela')
@@ -238,6 +241,7 @@ $$('[data-nav]').forEach((item) => {
 // Suporte também é de todos: abre a página pública de chamados já com os dados da conta.
 $$('[data-nav]').forEach((item) => {
   if (item.dataset.nav === 'suporte' || item.dataset.nav === 'ajuda') return;   // Ajuda e Suporte: todos os perfis
+  if (item.dataset.nav === 'planos') { if (perfilId !== 'admin') item.remove(); return; }   // Planos: só o administrador
   if (item.dataset.nav === 'configuracoes' && !pode('configuracoes')) item.href = `configuracoes.html?aba=${pode('atendentes') ? 'atendentes' : 'conta'}`;
   else if (!pode(item.dataset.nav)) item.remove();
 });
@@ -249,8 +253,8 @@ $$('[data-nav]').forEach((item) => {
   if (!nav) return;
   if (!itemDen) return;
   const CHAVE_AREA = 'opiina-demo-area';
-  const COMUNS = ['configuracoes', 'ajuda', 'suporte'];
-  const TELAS_COMUNS = ['configuracoes', 'integracoes', 'ajuda'];
+  const COMUNS = ['configuracoes', 'planos', 'ajuda', 'suporte'];
+  const TELAS_COMUNS = ['configuracoes', 'integracoes', 'planos', 'ajuda'];
   let area = 'avaliacao';
   if (telaAtual === 'denuncias' || ESSENCIAL) area = 'denuncia';   // Essencial: só a área de Denúncia, sem seletor
   else if (TELAS_COMUNS.includes(telaAtual)) { try { area = sessionStorage.getItem(CHAVE_AREA) || 'avaliacao'; } catch { /* padrão */ } }
@@ -477,7 +481,7 @@ function iniciarDashboard() {
     $('[data-kpi="nps-nota"]').innerHTML = variacao === 0
       ? 'Estável nas últimas 4 semanas'
       : `<strong class="${variacao > 0 ? 'sobe' : 'desce'}">${variacao > 0 ? '▲ +' : '▼ '}${variacao}</strong> nas últimas 4 semanas`;
-    $('[data-kpi="respostas-nota"]').textContent = `${pct.promotores}% deram nota 5`;
+    $('[data-kpi="respostas-nota"]').textContent = `${pct.promotores}% deram nota 9 ou 10`;
     // Cartões de ocorrências: só para perfis que veem Ocorrências (o Marketing não vê)
     if (verOcorrencias) {
       kpi('abertas', ocs.length);
@@ -569,9 +573,9 @@ function iniciarDashboard() {
 
   // ----- Distribuição: as 3 faixas são criadas uma vez e só mudam de largura -----
   const faixas = [
-    { chave: 'promotores', nome: 'Promotores', faixa: '5', cor: 'var(--promotor)' },
-    { chave: 'passivos', nome: 'Passivos', faixa: '4', cor: 'var(--passivo)' },
-    { chave: 'detratores', nome: 'Detratores', faixa: '0–3', cor: 'var(--detrator)' },
+    { chave: 'promotores', nome: 'Promotores', faixa: '9–10', cor: 'var(--promotor)' },
+    { chave: 'passivos', nome: 'Passivos', faixa: '7–8', cor: 'var(--passivo)' },
+    { chave: 'detratores', nome: 'Detratores', faixa: '0–6', cor: 'var(--detrator)' },
   ];
   const barraNps = $('[data-dist-barra]');
   barraNps.innerHTML = faixas.map((f) => `<span style="background:${f.cor}"></span>`).join('');
@@ -680,35 +684,44 @@ function iniciarDashboard() {
   desenhar();
 }
 
-// ---------- Teste grátis de 7 dias e bloqueio (cliente, 2026-11-23) ----------
-// Dia 1 = dia do cadastro; dia 7 = último dia grátis. No dia 7 (véspera do bloqueio), um aviso avisa que,
-// sem pagamento, o painel será bloqueado no dia seguinte. Depois do dia 7, sem pagamento, uma tela cobre o painel
-// e só sai pagando (ou saindo da conta). Quem paga é o Administrador. Na demonstração, o dia é escolhido no menu.
-// Base: o teste de 2026-10-26 (retirado em 2026-11-16), recuperado do histórico.
+// ---------- Teste grátis de 7 dias com cartão (cliente, 2026-12-07; substitui o de 2026-11-23) ----------
+// O cliente escolhe o plano no site, cria a conta e cadastra o cartão na Stripe (assinatura com trial_period_days: 7).
+// Dia 1 = cadastro; dias 1 a 7 grátis; no 8º dia a Stripe cobra sozinha e o painel segue liberado.
+// No dia 6 (penúltimo dia), um aviso conta quando e quanto vai ser cobrado, com "Trocar de plano" e "Cancelar o teste".
+// O painel só trava se a cobrança falhar (cartão recusado): aí pede para atualizar o cartão ou escolher outro plano.
+// Quem cuida da assinatura é o Administrador. No app, trocar plano, cartão e cancelar = portal do cliente da Stripe.
 const CHAVE_TESTE = 'opiina-demo-teste';
+const CHAVE_PLANO_TESTE = 'opiina-demo-plano-teste';
 const AVISO_VESPERA = 'opiina-demo-aviso-vespera';
+const CARTAO_FINAL = '4242';   // cartão de exemplo
 const PLANOS_COMPLETOS = [
   { id: 'start', nome: 'Start', preco: 'R$ 147,00', desc: '1 unidade · 3 usuários · todas as funções' },
   { id: 'pro', nome: 'Pro', preco: 'R$ 297,00', desc: 'Até 3 unidades · 10 usuários · todas as funções', destaque: true },
   { id: 'redes', nome: 'Redes', preco: 'R$ 697,00', desc: 'Unidades e usuários ilimitados · todas as funções' },
 ];
-// Conta no Essencial: o pagamento já vem com o Essencial marcado, e os completos ficam como opção
-const PLANOS_TESTE = ESSENCIAL
-  ? [{ id: 'essencial', nome: 'Essencial', preco: 'R$ 97,00', desc: '1 unidade · 3 usuários · só o canal de denúncias' }, ...PLANOS_COMPLETOS]
-  : PLANOS_COMPLETOS;
+const PLANO_ESSENCIAL = { id: 'essencial', nome: 'Essencial', preco: 'R$ 97,00', desc: '1 unidade · 3 usuários · só o canal de denúncias' };
+// Conta no Essencial: os cartões trazem o Essencial e os completos
+const PLANOS_TESTE = ESSENCIAL ? [PLANO_ESSENCIAL, ...PLANOS_COMPLETOS] : PLANOS_COMPLETOS;
 const OPCOES_TESTE = [
-  ['1', 'Dia 1 de 7'], ['3', 'Dia 3 de 7'], ['5', 'Dia 5 de 7'], ['6', 'Dia 6 de 7'], ['7', 'Dia 7 (véspera do bloqueio)'],
-  ['bloqueado', 'Depois do dia 7 (bloqueado)'], ['assinante', 'Plano já pago'],
+  ['1', 'Dia 1 de 7'], ['3', 'Dia 3 de 7'], ['5', 'Dia 5 de 7'], ['6', 'Dia 6 de 7 (penúltimo dia)'], ['7', 'Dia 7 (último dia grátis)'],
+  ['falhou', 'Cobrança recusada (bloqueado)'], ['assinante', 'Plano já pago'],
 ];
 const estadoTeste = (() => {
   try { const v = sessionStorage.getItem(CHAVE_TESTE); if (OPCOES_TESTE.some(([id]) => id === v)) return v; } catch { /* usa o padrão */ }
   return '3';
 })();
-const diaTeste = Number(estadoTeste) || null;   // null = bloqueado ou assinante
+const diaTeste = Number(estadoTeste) || null;   // null = cobrança recusada ou assinante
+// Plano escolhido no cadastro (no protótipo: Essencial na conta Essencial, Pro nas outras; dá para trocar)
+const planoConta = (() => {
+  let id = null;
+  try { id = sessionStorage.getItem(CHAVE_PLANO_TESTE); } catch { /* usa o padrão */ }
+  return PLANOS_TESTE.find((p) => p.id === id) || PLANOS_TESTE.find((p) => p.id === (ESSENCIAL ? 'essencial' : 'pro'));
+})();
 const ADMIN_DA_CONTA = D.usuarios.find((u) => u.perfil === 'admin').nome;
 const souAdmin = perfilId === 'admin';
 const dataDia = (deslocamento) => dataCurta(diaRelativo(deslocamento));
 const fimDoTeste = diaTeste ? 7 - diaTeste : -1;   // último dia grátis, em dias a partir de hoje
+const dataCobranca = dataDia(fimDoTeste + 1);       // 8º dia: primeira cobrança
 
 // Seletor da demonstração, junto do "Ver como"
 $('.ver-como')?.insertAdjacentHTML('beforeend', `
@@ -719,44 +732,57 @@ $('#sim-teste')?.addEventListener('change', (e) => {
   location.reload();
 });
 
-function cartoesPlanos(lista = PLANOS_TESTE, marcado = ESSENCIAL ? 'essencial' : 'pro') {
+function cartoesPlanos(lista = PLANOS_TESTE, marcado = planoConta.id) {
   return `<fieldset class="teste-planos">
     <legend class="visualmente-oculto">Escolha o plano</legend>
     ${lista.map((p) => `
       <label class="teste-plano${p.destaque ? ' teste-plano--destaque' : ''}">
         <input type="radio" name="plano-teste" value="${p.id}"${p.id === marcado ? ' checked' : ''}>
-        <span class="teste-plano__nome">${p.nome}${p.destaque ? ' <em>Mais popular</em>' : ''}</span>
+        <span class="teste-plano__nome">${p.nome}${p.destaque ? ' <em>Mais popular</em>' : ''}${p.id === planoConta.id ? ' <span class="teste-plano__atual">seu plano</span>' : ''}</span>
         <span class="teste-plano__preco">${p.preco}<small>/mês</small></span>
         <span class="teste-plano__desc">${p.desc}</span>
       </label>`).join('')}
   </fieldset>`;
 }
-const recadoAdmin = () => `<p class="teste-recado">${icone('pessoa')}<span>Quem faz o pagamento é a pessoa que administra a conta: <strong>${esc(ADMIN_DA_CONTA)}</strong>. Avise para a equipe não ficar sem o painel.</span></p>`;
+const recadoAdmin = () => `<p class="teste-recado">${icone('pessoa')}<span>Quem cuida da assinatura é a pessoa que administra a conta: <strong>${esc(ADMIN_DA_CONTA)}</strong>.</span></p>`;
+const resumoCobranca = () => `<strong>${planoConta.preco} do plano ${planoConta.nome}</strong> no cartão final ${CARTAO_FINAL}`;
 
-// Pagar: no app, abre o Checkout da Stripe e volta em pagamento-concluido.html. Aqui, aviso + simulação.
-// Trocar do Essencial para um plano completo usa o mesmo caminho, com outro texto no botão.
-function ligarPagamento(caixa, { troca = false } = {}) {
+// Botão principal das janelas com cartões de plano.
+// modo 'teste': durante o teste, troca o plano da primeira cobrança (no app, portal do cliente da Stripe).
+// modo 'recusado': painel travado; atualiza o cartão e paga (no app, portal/Checkout da Stripe).
+// modo 'completos': conta Essencial passando para um plano completo.
+function ligarPagamento(caixa, modo) {
   const botao = $('[data-teste-pagar]', caixa);
   if (!botao) return;
   const escolhido = () => PLANOS_TESTE.find((x) => x.id === $('input[name="plano-teste"]:checked', caixa).value);
   const atualizar = () => {
     const p = escolhido();
-    botao.textContent = troca || (ESSENCIAL && p.id !== 'essencial') ? `Mudar para o ${p.nome} · ${p.preco}/mês` : `Pagar o ${p.nome} · ${p.preco}/mês`;
+    if (modo === 'teste') botao.textContent = p.id === planoConta.id ? `Continuar com o ${p.nome}` : `Mudar para o ${p.nome} · ${p.preco}/mês`;
+    else if (modo === 'recusado') botao.textContent = `Atualizar o cartão e pagar · ${p.preco}`;
+    else botao.textContent = `Mudar para o ${p.nome} · ${p.preco}/mês`;
   };
   caixa.addEventListener('change', atualizar);
   atualizar();
   botao.addEventListener('click', () => {
     const p = escolhido();
+    if (modo === 'teste' && p.id === planoConta.id) { caixa.close?.(); return; }
     const nota = $('[data-teste-nota]', caixa);
     nota.hidden = false;
-    nota.innerHTML = `Protótipo: no app, este botão leva à página de pagamento da <strong>Stripe</strong>.
-      <button type="button" class="teste-simular" data-teste-simular>Simular pagamento aprovado</button>`;
+    if (modo === 'teste') {
+      nota.innerHTML = `Protótipo: no app, a troca é feita no portal do cliente da <strong>Stripe</strong>, sem cobrança agora. A primeira cobrança, em ${dataCobranca}, já sai com o plano novo.
+        <button type="button" class="teste-simular" data-teste-simular>Simular a troca</button>`;
+    } else {
+      nota.innerHTML = `Protótipo: no app, este botão leva à página segura da <strong>Stripe</strong>.
+        <button type="button" class="teste-simular" data-teste-simular>Simular pagamento aprovado</button>`;
+    }
     $('[data-teste-simular]', nota).addEventListener('click', () => {
       try {
-        sessionStorage.setItem(CHAVE_TESTE, 'assinante');
+        sessionStorage.setItem(CHAVE_PLANO_TESTE, p.id);
         sessionStorage.setItem(CHAVE_PLANO, p.id === 'essencial' ? 'essencial' : 'completo');
+        if (modo !== 'teste') sessionStorage.setItem(CHAVE_TESTE, 'assinante');
       } catch { /* ignora */ }
-      location.href = `../pagamento-concluido.html?plan=${p.id}`;
+      if (modo === 'teste') location.reload();
+      else location.href = `../pagamento-concluido.html?plan=${p.id}`;
     });
   });
 }
@@ -768,23 +794,33 @@ function abrirAvisoTeste(tipo) {
     document.body.insertAdjacentHTML('beforeend', '<dialog class="confirmar teste-janela" aria-labelledby="teste-titulo" aria-describedby="teste-texto" data-teste-janela></dialog>');
     dlg = $('[data-teste-janela]');
   }
-  const amanha = dataDia(fimDoTeste + 1);
   const conteudos = {
+    // Dia 6: o teste acaba amanhã; a cobrança é automática no dia seguinte
     vespera: {
-      icone: 'alerta', classe: 'confirmar__icone teste-icone--alerta',
-      titulo: 'Amanhã o painel será bloqueado',
-      texto: `Seu teste grátis de 7 dias termina <strong>hoje</strong>. Se o pagamento não for feito, o painel fica <strong>bloqueado a partir de amanhã (${amanha})</strong>.`,
+      icone: 'relogio', classe: 'confirmar__icone teste-icone--alerta',
+      titulo: 'Seu teste grátis acaba amanhã',
+      texto: `Os 7 dias grátis vão até <strong>amanhã (${dataDia(1)})</strong>. Em <strong>${dataCobranca}</strong> cobramos ${resumoCobranca()}. Para continuar, não precisa fazer nada.`,
       corpo: souAdmin ? '' : recadoAdmin(),
       acoes: souAdmin
-        ? '<button class="btn btn--secundario" type="button" data-teste-fechar>Agora não</button><button class="btn btn--primario" type="button" data-teste-ver-planos>Fazer o pagamento</button>'
+        ? `<button class="btn btn--secundario" type="button" data-teste-cancelar>Cancelar o teste</button><button class="btn btn--secundario" type="button" data-teste-ver-planos>Trocar de plano</button><button class="btn btn--primario" type="button" data-teste-fechar>Continuar com o ${planoConta.nome}</button>`
         : '<button class="btn btn--primario" type="button" data-teste-fechar>Entendi</button>',
     },
+    // Faixa › "Gerenciar assinatura" e "Trocar de plano"
     planos: {
       icone: 'premios', classe: 'confirmar__icone',
-      titulo: 'Escolha seu plano',
-      texto: diaTeste ? `Seu teste grátis vai até <strong>${dataDia(fimDoTeste)}</strong>. O pagamento é feito na página segura da Stripe.` : 'O pagamento é feito na página segura da Stripe.',
+      titulo: 'Sua assinatura',
+      texto: diaTeste
+        ? `Teste grátis até <strong>${dataDia(fimDoTeste)}</strong>. A primeira cobrança, em <strong>${dataCobranca}</strong>, é de ${resumoCobranca()}. Quer outro plano? Escolha abaixo.`
+        : `Seu plano é o <strong>${planoConta.nome}</strong>, cobrado no cartão final ${CARTAO_FINAL}.`,
       corpo: cartoesPlanos(),
-      acoes: '<button class="btn btn--secundario" type="button" data-teste-fechar>Agora não</button><button class="btn btn--primario" type="button" data-teste-pagar>Pagar</button>',
+      acoes: `${diaTeste ? '<button class="btn btn--secundario" type="button" data-teste-cancelar>Cancelar o teste</button>' : ''}<button class="btn btn--secundario" type="button" data-teste-fechar>Fechar</button><button class="btn btn--primario" type="button" data-teste-pagar>Continuar</button>`,
+    },
+    cancelar: {
+      icone: 'alerta', classe: 'confirmar__icone confirmar__icone--perigo',
+      titulo: 'Cancelar o teste grátis?',
+      texto: `Cancelando agora, <strong>nada é cobrado</strong>. O painel continua liberado até o fim do teste (${dataDia(fimDoTeste)}) e depois fica bloqueado. Dá para voltar a assinar quando quiser.`,
+      corpo: '',
+      acoes: '<button class="btn btn--secundario" type="button" data-teste-fechar>Voltar</button><button class="btn btn--perigo" type="button" data-teste-confirmar-cancelar>Cancelar o teste</button>',
     },
     // Essencial → plano completo (menu "Pesquisa NPS" e telas fora do plano)
     completos: {
@@ -805,20 +841,26 @@ function abrirAvisoTeste(tipo) {
     <div class="confirmar__acoes">${c.acoes}</div>`;
   $$('[data-teste-fechar]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
   $('[data-teste-ver-planos]', dlg)?.addEventListener('click', () => abrirAvisoTeste('planos'));
-  ligarPagamento(dlg, { troca: tipo === 'completos' });
+  $('[data-teste-cancelar]', dlg)?.addEventListener('click', () => abrirAvisoTeste('cancelar'));
+  $('[data-teste-confirmar-cancelar]', dlg)?.addEventListener('click', () => {
+    const nota = $('[data-teste-nota]', dlg);
+    nota.hidden = false;
+    nota.textContent = `Protótipo: no app, o cancelamento é feito no portal do cliente da Stripe. Nada é cobrado, e o painel fica liberado até ${dataDia(fimDoTeste)}.`;
+  });
+  if (tipo !== 'vespera') ligarPagamento(dlg, tipo === 'completos' ? 'completos' : 'teste');
   if (!dlg.open) dlg.showModal();
   ($('[data-teste-fechar]', dlg) || $('h2', dlg)).focus();
 }
 
-// Depois do dia 7, sem pagamento: cobre o painel inteiro. Não fecha; só sai pagando ou saindo da conta.
+// Cobrança recusada: cobre o painel inteiro. Não fecha; só sai atualizando o cartão (pagando) ou saindo da conta.
 function bloquearPainel() {
   document.body.insertAdjacentHTML('beforeend', `
     <div class="inativa" role="dialog" aria-modal="true" aria-labelledby="inativa-titulo" data-inativa>
       <div class="inativa__cartao">
         <span class="confirmar__icone confirmar__icone--perigo" aria-hidden="true">${icone('cadeado')}</span>
         <h1 id="inativa-titulo" tabindex="-1">Painel bloqueado</h1>
-        <p>Seu teste grátis de 7 dias terminou em <strong>${dataDia(-1)}</strong>.
-          ${souAdmin ? 'Para continuar usando o Opiina, faça o pagamento do plano.' : `Para liberar o painel, quem administra a conta (<strong>${esc(ADMIN_DA_CONTA)}</strong>) precisa fazer o pagamento do plano.`}</p>
+        <p>Não conseguimos cobrar ${resumoCobranca()} em <strong>${dataDia(-1)}</strong>, depois dos 7 dias grátis.
+          ${souAdmin ? 'Para liberar o painel, atualize o cartão ou escolha outro plano.' : `Para liberar o painel, quem administra a conta (<strong>${esc(ADMIN_DA_CONTA)}</strong>) precisa atualizar o cartão.`}</p>
         ${souAdmin ? cartoesPlanos() : ''}
         <p class="teste-nota" data-teste-nota hidden></p>
         <div class="confirmar__acoes">
@@ -839,7 +881,7 @@ function bloquearPainel() {
     try { sessionStorage.setItem(CHAVE_TESTE, '3'); } catch { /* ignora */ }
     location.reload();
   });
-  ligarPagamento(tela);
+  ligarPagamento(tela, 'recusado');
   $('h1', tela).focus();
 }
 
@@ -849,11 +891,14 @@ function faixaTeste() {
   if (!principal || !diaTeste) return;
   const urgente = diaTeste >= 6;
   const quando = diaTeste === 7 ? 'hoje é o último dia' : `faltam ${8 - diaTeste} dias`;
+  const detalhe = souAdmin
+    ? `(até ${dataDia(fimDoTeste)}) · primeira cobrança em ${dataCobranca}: ${planoConta.nome}, ${planoConta.preco}, cartão final ${CARTAO_FINAL}`
+    : `(dia ${diaTeste} de 7, até ${dataDia(fimDoTeste)})`;
   principal.insertAdjacentHTML('afterbegin', `
     <div class="teste-faixa${urgente ? ' teste-faixa--urgente' : ''}">
       ${icone('relogio')}
-      <p><strong>Teste grátis: ${quando}</strong> <span>(dia ${diaTeste} de 7, até ${dataDia(fimDoTeste)})</span></p>
-      ${souAdmin ? '<button class="btn btn--primario teste-faixa__botao" type="button" data-teste-escolher>Fazer o pagamento</button>' : `<span class="teste-faixa__admin">Quem paga é ${esc(ADMIN_DA_CONTA)}</span>`}
+      <p><strong>Teste grátis: ${quando}</strong> <span>${detalhe}</span></p>
+      ${souAdmin ? (telaAtual === 'planos' ? '' : '<a class="btn btn--secundario teste-faixa__botao" href="planos.html">Ver planos e assinar</a>') : `<span class="teste-faixa__admin">Assinatura com ${esc(ADMIN_DA_CONTA)}</span>`}
     </div>`);
   $('[data-teste-escolher]')?.addEventListener('click', () => abrirAvisoTeste('planos'));
 }
@@ -868,11 +913,112 @@ document.addEventListener('click', (e) => {
 
 if ($('.principal') && $('.nav')) {
   faixaTeste();
-  if (estadoTeste === 'bloqueado') bloquearPainel();
-  else if (diaTeste === 7) {
+  if (estadoTeste === 'falhou') bloquearPainel();
+  else if (diaTeste === 6) {
     try { if (!sessionStorage.getItem(AVISO_VESPERA)) { sessionStorage.setItem(AVISO_VESPERA, '1'); abrirAvisoTeste('vespera'); } } catch { abrirAvisoTeste('vespera'); }
   }
 }
+
+// ---------- Tela Planos (cliente, 2026-12-07: "a área dos planos onde a pessoa pode comprar direto") ----------
+// Só o administrador. Durante o teste: assinar agora (encerra o teste e cobra hoje), em qualquer plano.
+// Já assinante: ver o plano atual e mudar de plano. No app, tudo isso passa pela Stripe
+// (Checkout/assinatura com trial_end: 'now' para assinar já; portal do cliente para trocar de plano).
+const ITENS_PLANO = {
+  essencial: ['1 unidade e 3 usuários', 'Só o canal de denúncias', 'Sem implantação'],
+  start: ['1 unidade e 3 usuários', 'Todas as funções do Opiina', 'Implantação feita por nós'],
+  pro: ['Até 3 unidades e 10 usuários', 'Todas as funções do Opiina', 'Implantação feita por nós'],
+  redes: ['Unidades e usuários ilimitados', 'Todas as funções do Opiina', 'Implantação feita por nós'],
+};
+const TODOS_PLANOS = ESSENCIAL ? [PLANO_ESSENCIAL, ...PLANOS_COMPLETOS] : [...PLANOS_COMPLETOS, PLANO_ESSENCIAL];   // o plano da conta vem antes
+
+function confirmarCompra(p) {
+  let dlg = $('[data-compra-janela]');
+  if (!dlg) {
+    document.body.insertAdjacentHTML('beforeend', '<dialog class="confirmar teste-janela" aria-labelledby="compra-titulo" aria-describedby="compra-texto" data-compra-janela></dialog>');
+    dlg = $('[data-compra-janela]');
+  }
+  const assinar = Boolean(diaTeste);
+  const texto = assinar
+    ? `O teste grátis termina hoje e cobramos <strong>${p.preco}</strong> no cartão final ${CARTAO_FINAL}. As próximas cobranças vêm todo mês, nesta mesma data. Sem fidelidade: cancele quando quiser.`
+    : `Seu plano passa de <strong>${planoConta.nome}</strong> para <strong>${p.nome}</strong> (${p.preco}/mês), no cartão final ${CARTAO_FINAL}. A Stripe acerta a diferença na próxima cobrança.`;
+  dlg.innerHTML = `
+    <span class="confirmar__icone" aria-hidden="true">${icone('premios')}</span>
+    <h2 id="compra-titulo" tabindex="-1">${assinar ? `Assinar o ${p.nome} agora?` : `Mudar para o ${p.nome}?`}</h2>
+    <p id="compra-texto">${texto}</p>
+    <p class="teste-nota" data-teste-nota hidden></p>
+    <div class="confirmar__acoes">
+      <button class="btn btn--secundario" type="button" data-compra-voltar>Voltar</button>
+      <button class="btn btn--primario" type="button" data-compra-ok>${assinar ? `Assinar e pagar ${p.preco}` : `Mudar para o ${p.nome}`}</button>
+    </div>`;
+  $('[data-compra-voltar]', dlg).addEventListener('click', () => dlg.close());
+  $('[data-compra-ok]', dlg).addEventListener('click', () => {
+    const nota = $('[data-teste-nota]', dlg);
+    nota.hidden = false;
+    nota.innerHTML = `Protótipo: no app, ${assinar ? 'a cobrança é feita na página segura da <strong>Stripe</strong>' : 'a troca é feita pela <strong>Stripe</strong>'}.
+      <button type="button" class="teste-simular" data-teste-simular>${assinar ? 'Simular pagamento aprovado' : 'Simular a troca'}</button>`;
+    $('[data-teste-simular]', nota).addEventListener('click', () => {
+      try {
+        sessionStorage.setItem(CHAVE_PLANO_TESTE, p.id);
+        sessionStorage.setItem(CHAVE_PLANO, p.id === 'essencial' ? 'essencial' : 'completo');
+        sessionStorage.setItem(CHAVE_TESTE, 'assinante');
+      } catch { /* ignora */ }
+      if (assinar) location.href = `../pagamento-concluido.html?plan=${p.id}`;
+      else location.reload();
+    });
+  });
+  dlg.showModal();
+  $('[data-compra-voltar]', dlg).focus();
+}
+
+(function telaPlanos() {
+  const raiz = $('[data-planos-tela]');
+  if (!raiz) return;
+  if (!souAdmin) {
+    raiz.innerHTML = `
+      <section class="cartao breve">
+        <span class="breve__icone" aria-hidden="true">${icone('cadeado')}</span>
+        <h1 class="cabeca__titulo">Sem acesso a Planos</h1>
+        <p>Quem cuida da assinatura é a pessoa que administra a conta: <strong>${esc(ADMIN_DA_CONTA)}</strong>.</p>
+        <a class="btn btn--primario" href="${ESSENCIAL ? 'denuncias.html' : 'index.html'}">Voltar ao início</a>
+      </section>`;
+    document.title = 'Sem acesso — Opiina';
+    return;
+  }
+  const situacao = diaTeste
+    ? `<p><strong>Você está no teste grátis do ${planoConta.nome}</strong>, até ${dataDia(fimDoTeste)}.</p>
+       <p class="planos-conta__detalhe">Se não fizer nada, a primeira cobrança é em ${dataCobranca}: ${planoConta.preco} no cartão final ${CARTAO_FINAL}. Quer começar já? Assine agora abaixo.</p>
+       <button type="button" class="teste-simular" data-planos-cancelar>Cancelar o teste</button>`
+    : `<p><strong>Seu plano: ${planoConta.nome}</strong> · ${planoConta.preco}/mês</p>
+       <p class="planos-conta__detalhe">Cobrado todo mês no cartão final ${CARTAO_FINAL}, pela Stripe.</p>`;
+  raiz.insertAdjacentHTML('beforeend', `
+    <section class="cartao planos-conta" aria-label="Sua assinatura">
+      <span class="planos-conta__icone" aria-hidden="true">${icone(diaTeste ? 'relogio' : 'ok')}</span>
+      <div>${situacao}</div>
+    </section>
+    <div class="planos-grade">
+      ${TODOS_PLANOS.map((p) => {
+        const atual = p.id === planoConta.id;
+        const botao = diaTeste
+          ? `<button class="btn ${atual ? 'btn--primario' : 'btn--secundario'} planos-card__botao" type="button" data-comprar="${p.id}">Assinar agora · ${p.preco}</button>`
+          : atual
+            ? '<p class="planos-card__atual">Seu plano atual</p>'
+            : `<button class="btn btn--secundario planos-card__botao" type="button" data-comprar="${p.id}">Mudar para o ${p.nome}</button>`;
+        return `
+          <article class="cartao planos-card${atual ? ' planos-card--atual' : ''}${p.destaque ? ' planos-card--destaque' : ''}" aria-labelledby="pl-${p.id}">
+            <div class="planos-card__topo">
+              <h2 id="pl-${p.id}">${p.nome}</h2>
+              ${atual ? '<span class="planos-card__selo">Seu plano</span>' : p.destaque ? '<span class="planos-card__selo planos-card__selo--pop">Mais popular</span>' : ''}
+            </div>
+            <p class="planos-card__preco">${p.preco}<small>/mês</small></p>
+            <ul>${ITENS_PLANO[p.id].map((i) => `<li>${i}</li>`).join('')}</ul>
+            ${botao}
+          </article>`;
+      }).join('')}
+    </div>
+    <p class="planos-rodape">Pagamento na página segura da Stripe. Sem fidelidade: cancele quando quiser. Se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro.</p>`);
+  $$('[data-comprar]', raiz).forEach((b) => b.addEventListener('click', () => confirmarCompra(TODOS_PLANOS.find((p) => p.id === b.dataset.comprar))));
+  $('[data-planos-cancelar]', raiz)?.addEventListener('click', () => abrirAvisoTeste('cancelar'));
+})();
 
 // ---------- Tour da primeira entrada (pedido do cliente, 2026-11-05) ----------
 // Aparece sozinho só na primeira entrada (guardado no navegador). Não há botão para rever (decisão do cliente, 2026-11-05).
@@ -1003,7 +1149,7 @@ function iniciarTour({ automatico }) {
   if (!$('.principal') || !$('.nav')) return;
   let visto = false;
   try { visto = Boolean(localStorage.getItem(CHAVE_TOUR)); } catch { /* sem armazenamento: não abre */ visto = true; }
-  if (visto || estadoTeste === 'bloqueado') return;
+  if (visto || estadoTeste === 'falhou') return;
   const aviso = $('[data-teste-janela]');
   if (aviso?.open) aviso.addEventListener('close', () => iniciarTour({ automatico: true }), { once: true });
   else iniciarTour({ automatico: true });

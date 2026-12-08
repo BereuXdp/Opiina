@@ -169,7 +169,7 @@
 
 /* ---------- Escolha do plano (radios nativos em forma de cartão) ---------- */
 .planos-escolha { display: grid; gap: 14px 10px; padding-top: 10px; }   /* espaço para o selo sobre a borda */
-@media (min-width: 560px) { .planos-escolha { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 560px) { .planos-escolha { grid-template-columns: repeat(2, 1fr); } }   /* 4 planos desde 2026-12-07 (com o Essencial) */
 
 .plano-opcao {
   position: relative;

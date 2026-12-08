@@ -10,7 +10,10 @@
   <meta property="og:description" content="Indique o Opiina às empresas que você atende, do nicho que for, e receba uma comissão por cada cliente que assinar.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Opiina">
-  <meta property="og:image" content="https://opiina.com/logo-opiina.png">
+  <meta property="og:image" content="https://opiina.com/assets/img/compartilhar/contadores.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/logo-opiina-64.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +26,9 @@
   <script src="assets/js/parceiros.js" defer></script>
   <script src="assets/js/contadores.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
+  <!-- faq-schema -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quem pode ser parceiro?","acceptedAnswer":{"@type":"Answer","text":"Contadores e escritórios de contabilidade, de qualquer nicho. O que importa é ter clientes que atendem o público."}},{"@type":"Question","name":"Serve pra que tipo de negócio?","acceptedAnswer":{"@type":"Answer","text":"Pra quem atende o público: alimentação, varejo e shoppings, saúde e beleza e serviços em geral. Funciona numa unidade só ou na rede toda."}},{"@type":"Question","name":"Quanto eu ganho por indicação?","acceptedAnswer":{"@type":"Answer","text":"Uma comissão única por cliente indicado que assinar: um percentual da primeira mensalidade do plano escolhido. O percentual é combinado na conversa pelo WhatsApp."}},{"@type":"Question","name":"Como a indicação é registrada?","acceptedAnswer":{"@type":"Answer","text":"Na conversa pelo WhatsApp, a gente combina com você como identificar os clientes que você indicar."}},{"@type":"Question","name":"Como recebo a comissão?","acceptedAnswer":{"@type":"Answer","text":"Depois que o cliente indicado paga o plano. A forma de pagamento é combinada com você na conversa."}},{"@type":"Question","name":"Como meu cliente começa a usar?","acceptedAnswer":{"@type":"Answer","text":"Ele pede o teste de 7 dias grátis pelo site e a gente cria a conta, configura tudo e libera o painel, sem cobrança nesses dias. Se preferir, já assina direto, com pagamento numa página segura da Stripe."}},{"@type":"Question","name":"O que o Opiina faz, em uma frase?","acceptedAnswer":{"@type":"Answer","text":"Dá à empresa um canal de denúncias para clientes e equipe e uma pesquisa NPS, com tudo organizado num painel, numa unidade ou na rede toda."}}]}</script>
+  <!-- /faq-schema -->
 </head>
 <body>
   <!-- Landing page para contadores (pedido do cliente, 2026-11-19).
@@ -230,8 +236,8 @@
           </li>
           <li class="ganho revelar" style="--d:.08s">
             <svg aria-hidden="true"><use href="#c-kanban"/></svg>
-            <h3>Ocorrências no Kanban</h3>
-            <p>Cada reclamação vira um card. A equipe trata, o dono acompanha. Sem planilha, sem conversa perdida.</p>
+            <h3>Quadro de tarefas</h3>
+            <p>Cada reclamação vira um cartão. A equipe trata, o dono acompanha. Sem planilha, sem conversa perdida.</p>
           </li>
           <li class="ganho revelar" style="--d:.16s">
             <svg aria-hidden="true"><use href="#c-rede"/></svg>
@@ -241,7 +247,7 @@
           <li class="ganho revelar" style="--d:.24s">
             <svg aria-hidden="true"><use href="#c-denuncia"/></svg>
             <h3>Canal de denúncias</h3>
-            <p>Um link por unidade pra clientes e equipe relatarem o que viram, anônimo ou com nome. Canal alinhado às obrigações trabalhistas.</p>
+            <p>Um link por unidade pra clientes e equipe relatarem o que viram, anônimo ou com nome. Ajuda a cumprir a Lei 14.457/2022 e a NR-1.</p>
           </li>
         </ul>
         <a class="link-seta revelar" href="pesquisa-nps.html#beneficios">Ver o Opiina em detalhe</a>
@@ -313,7 +319,7 @@
           <details><summary>Quanto eu ganho por indicação?</summary><p>Uma comissão única por cliente indicado que assinar: um percentual da primeira mensalidade do plano escolhido. O percentual é combinado na conversa pelo WhatsApp.</p></details>
           <details><summary>Como a indicação é registrada?</summary><p>Na conversa pelo WhatsApp, a gente combina com você como identificar os clientes que você indicar.</p></details>
           <details><summary>Como recebo a comissão?</summary><p>Depois que o cliente indicado paga o plano. A forma de pagamento é combinada com você na conversa.</p></details>
-          <details><summary>Como meu cliente começa a usar?</summary><p>Ele escolhe o plano, cria a conta e usa o Opiina por 7 dias grátis. Para continuar, faz o pagamento pelo painel, numa página segura da Stripe.</p></details>
+          <details><summary>Como meu cliente começa a usar?</summary><p>Ele pede o teste de 7 dias grátis pelo site e a gente cria a conta, configura tudo e libera o painel, sem cobrança nesses dias. Se preferir, já assina direto, com pagamento numa página segura da Stripe.</p></details>
           <details><summary>O que o Opiina faz, em uma frase?</summary><p>Dá à empresa um canal de denúncias para clientes e equipe e uma pesquisa NPS, com tudo organizado num painel, numa unidade ou na rede toda.</p></details>
         </div>
       </div>
@@ -337,7 +343,8 @@
   <footer class="rodape">
     <a class="marca marca--pequena" href="index.html" aria-label="Opiina — página inicial">
       <img class="marca__icone" src="assets/icons/logo-opiina-256.png" alt="" width="256" height="256">
-      <span>© <span data-ano>2026</span> Opiina</span>
+      <span>© <span data-ano>2026</span> Opiina · <a href="termos-de-uso.html">Termos de uso</a> · <a href="politica-de-privacidade.html">Privacidade</a></span>
+      <p class="rodape__empresa">AIO Suporte Consultoria e Locação de Equipamentos de Tecnologia Ltda. · CNPJ 38.237.312/0001-96 · Rua 2 de Outubro, 23, Parquelândia, Fortaleza/CE, CEP 60455-040</p>
     </a>
     <nav class="rodape__nav" aria-label="Rodapé">
       <a href="index.html">Início</a>

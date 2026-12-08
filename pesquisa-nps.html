@@ -10,7 +10,10 @@
   <meta property="og:description" content="Saiba o que o cliente achou ainda na mesa: pesquisa NPS por link e QR Code, reclamações num quadro de tarefas e canal de denúncias incluso.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Opiina">
-  <meta property="og:image" content="https://opiina.com/logo-opiina.png">
+  <meta property="og:image" content="https://opiina.com/assets/img/compartilhar/nps.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/logo-opiina-64.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +23,10 @@
   <script src="https://cdn.jsdelivr.net/npm/motion@11.13.5/dist/motion.js" integrity="sha384-BG8qTQ2lHxZvmqmFjpdCovyBi1i7jBhaPXWloglhSI67vEAcYXTxhQWvCjvdYrnU" crossorigin="anonymous" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
+  <script src="assets/js/barra-acao.js" defer></script>
+  <!-- faq-schema -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que a pesquisa NPS do Opiina faz?","acceptedAnswer":{"@type":"Answer","text":"Mostra o que o cliente achou da visita (a nota e o comentário) e organiza o que precisa ser resolvido num quadro de tarefas, com responsável e prazo. Os planos também trazem o canal de denúncias, a IA que organiza os comentários e o ranking de unidades."}},{"@type":"Question","name":"O que é NPS?","acceptedAnswer":{"@type":"Answer","text":"É uma nota que mostra o quanto o cliente recomendaria a sua casa. No Opiina a pergunta vai de 0 a 10: quem dá 9 ou 10 é promotor, 7 ou 8 é neutro e de 0 a 6 é detrator. O NPS é a porcentagem de promotores menos a de detratores."}},{"@type":"Question","name":"Como a pesquisa chega no cliente?","acceptedAnswer":{"@type":"Answer","text":"Cada unidade tem o próprio link e QR Code. Imprima o QR Code para a mesa ou o balcão, ou mande o link por mensagem. O cliente responde pelo celular, sem baixar aplicativo, e a resposta cai direto no painel."}},{"@type":"Question","name":"Posso ver o Opiina antes de testar?","acceptedAnswer":{"@type":"Answer","text":"Sim. Toque em Pedir uma demonstração e fale com a gente pelo WhatsApp: em cerca de 20 minutos mostramos o painel funcionando e tiramos suas dúvidas."}},{"@type":"Question","name":"Preciso instalar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. O painel abre no navegador, no endereço da sua empresa (sua-marca.opiina.com), no computador ou no celular."}},{"@type":"Question","name":"Vocês ajudam a configurar?","acceptedAnswer":{"@type":"Answer","text":"Sim, a implantação vem em todos os planos: a gente configura a pesquisa e o canal de denúncias na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor."}},{"@type":"Question","name":"O canal de denúncias vem junto?","acceptedAnswer":{"@type":"Answer","text":"Sim. Os planos Start, Pro e Redes trazem o canal de denúncias para clientes e equipe, que ajuda a cumprir a Lei 14.457/2022 e a NR-1. Conhecer o canal de denúncias."}},{"@type":"Question","name":"Como funciona o pagamento?","acceptedAnswer":{"@type":"Answer","text":"Para testar, toque em \"Testar 7 dias grátis\" e mande seus dados pelo WhatsApp: a gente libera o painel por 7 dias, sem cobrança. Para assinar, toque em \"Assinar agora\", crie a conta e pague numa página segura da Stripe; a mensalidade é cobrada no cartão todo mês. Dá para trocar de plano ou cancelar quando quiser."}},{"@type":"Question","name":"Posso cancelar?","acceptedAnswer":{"@type":"Answer","text":"Sim, quando quiser, sem multa e sem fidelidade. O acesso continua até o fim do mês já pago. Cancelando nos 7 dias grátis, nada é cobrado. E se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro."}},{"@type":"Question","name":"Serve pra uma casa só ou pra rede?","acceptedAnswer":{"@type":"Answer","text":"Os dois. O Start é para 1 unidade, o Pro para até 3 e o Redes não tem limite de unidades nem de usuários. Todos têm as mesmas funções."}},{"@type":"Question","name":"Preciso treinar a equipe toda?","acceptedAnswer":{"@type":"Answer","text":"Não. O fluxo é o de sempre: pergunta, vê a nota, trata a reclamação. E o painel tem uma central de ajuda com tutoriais passo a passo."}}]}</script>
+  <!-- /faq-schema -->
 </head>
 <body>
   <!-- Logo original do Opiina, reutilizado via <use> -->
@@ -106,9 +113,9 @@
               <p class="lede surgir s-suave" style="--d:.6s">Cada unidade ganha um link e um QR Code para a pesquisa. A nota e o comentário do cliente chegam num painel só, a IA organiza os assuntos e cada reclamação vai para alguém resolver.</p>
               <div class="acoes">
                 <a class="btn btn--solido btn--grande surgir s-botao" style="--d:.72s" href="index.html#demonstracao">Pedir uma demonstração</a>
-                <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="#planos">Ver planos</a>
+                <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="index.html?plano=pesquisa&amp;teste=1#demonstracao">Testar 7 dias grátis</a>
               </div>
-              <p class="fino surgir s-suave" style="--d:.9s"><strong>Todos os planos têm todas as funções.</strong> A partir de R$ 147/mês. · <a href="#demo">Ver como funciona</a></p>
+              <p class="fino surgir s-suave" style="--d:.9s"><strong>Todos os planos têm todas as funções.</strong> A partir de R$ 147/mês. · <a href="#planos">Ver planos</a></p>
             </div>
 
             <!-- Ilustração do caminho de uma resposta (não é tela do produto) -->
@@ -129,7 +136,9 @@
               </li>
               <li class="caminho__etapa caminho__etapa--fim">
                 <span class="caminho__icone"><svg aria-hidden="true"><use href="#n-tarefa"/></svg></span>
-                <div><small>Equipe</small><b>Alguém resolve a reclamação</b></div>
+                <div><small>Equipe</small><b>Alguém resolve a reclamação</b>
+                  <span class="caminho__nichos" aria-label="Junto com isso"><i>Alerta no WhatsApp</i><i>Satisfeito vai ao Google</i></span>
+                </div>
               </li>
             </ol>
           </div>
@@ -141,8 +150,8 @@
             Planos a partir de R$ 147/mês
           </li>
           <li class="fato surgir s-fato" style="--d:1.05s">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.5 4h13L20 10.5M4 10.5h16M4 10.5V20h16v-9.5M9.5 20v-5h5v5"/></svg>
-            Uma unidade ou a rede toda
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4"/></svg>
+            7 dias grátis, sem fidelidade
           </li>
           <li class="fato surgir s-fato" style="--d:1.15s">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4"/></svg>
@@ -160,7 +169,7 @@
       <div class="demo__texto">
         <span class="tag revelar">Na prática</span>
         <h2 class="revelar" id="demo-titulo">Uma pergunta, <em>uma nota</em>, um comentário</h2>
-        <p class="sub revelar">Imprima o QR Code na mesa ou mande o link por mensagem. O cliente dá uma nota de 0 a 5, deixa um comentário — e a resposta volta pro painel. Veja o Opiina funcionando:</p>
+        <p class="sub revelar">Imprima o QR Code na mesa ou mande o link por mensagem. O cliente dá uma nota de 0 a 10, deixa um comentário — e a resposta volta pro painel. Veja o Opiina funcionando:</p>
       </div>
       <div class="demo__visual revelar">
         <div class="demo__video" data-video>
@@ -196,7 +205,7 @@
           <h3 class="vitrine__titulo" id="vh-1"><i aria-hidden="true">1</i>Pesquisa rápida, por link ou QR Code</h3>
           <div class="vitrine__painel" id="vp-1">
             <p class="vitrine__texto">Cada unidade tem o próprio link e QR Code. O cliente responde pelo celular, sem baixar aplicativo, e a resposta volta direto pro painel.</p>
-            <figure class="vitrine__tela"><img src="assets/img/painel/beneficio-pesquisa.webp" width="1476" height="1140" loading="lazy" alt="Editor de pesquisa do painel: nome, unidades e, ao lado, a prévia no celular com a pergunta de 0 a 5."></figure>
+            <figure class="vitrine__tela"><img src="assets/img/painel/beneficio-pesquisa.webp" width="1476" height="1140" loading="lazy" alt="Editor de pesquisa do painel: nome, unidades e, ao lado, a prévia no celular com a pergunta de recomendação."></figure>
           </div>
         </div>
         <div class="vitrine__item">
@@ -210,7 +219,7 @@
           <h3 class="vitrine__titulo" id="vh-3"><i aria-hidden="true">3</i>Ocorrências num quadro de tarefas</h3>
           <div class="vitrine__painel" id="vp-3">
             <p class="vitrine__texto">Cada reclamação vira um cartão no quadro (o Kanban), com responsável e prazo. A equipe trata, você acompanha.</p>
-            <figure class="vitrine__tela"><img src="assets/img/painel/beneficio-kanban.webp" width="1476" height="1020" loading="lazy" alt="Kanban do painel com colunas por etapa (nova, visualizada, em andamento), cada card com a reclamação, a unidade, o prazo e o responsável."></figure>
+            <figure class="vitrine__tela"><img src="assets/img/painel/beneficio-kanban.webp" width="1476" height="1020" loading="lazy" alt="Kanban do painel com colunas por etapa (nova, visualizada, em andamento), cada cartão com a reclamação, a unidade, o prazo e o responsável."></figure>
           </div>
         </div>
         <div class="vitrine__item vitrine__item--ia">
@@ -230,7 +239,7 @@
         <div class="vitrine__item">
           <h3 class="vitrine__titulo" id="vh-6"><i aria-hidden="true">6</i>Denúncia em canal próprio</h3>
           <div class="vitrine__painel" id="vp-6">
-            <p class="vitrine__texto">Cada unidade tem um link só pra isso, fora do NPS, para clientes e equipe. Canal alinhado às obrigações trabalhistas.</p>
+            <p class="vitrine__texto">Cada unidade tem um link só pra isso, fora do NPS, para clientes e equipe. Ajuda a cumprir a Lei 14.457/2022 e a NR-1.</p>
             <figure class="vitrine__tela"><img src="assets/img/painel/beneficio-denuncias.webp" width="1476" height="1140" loading="lazy" alt="Tela de denúncias do painel: totais por situação e a lista de relatos com prioridade, categoria, unidade, situação e identificação."></figure>
           </div>
         </div>
@@ -246,8 +255,8 @@
       <h2 class="revelar" id="como-titulo">Em três passos, <em>sem complicação</em></h2>
       <ol class="passos">
         <li class="passo revelar"><b aria-hidden="true">01</b><h3>Pergunte</h3><p>Imprima o QR Code na mesa ou mande o link por mensagem. O cliente responde pelo celular, sem baixar aplicativo.</p></li>
-        <li class="passo revelar"><b aria-hidden="true">02</b><h3>Veja o que importa</h3><p>A nota e o comentário chegam no mesmo lugar. Você enxerga onde a casa está ganhando ou perdendo.</p></li>
-        <li class="passo revelar"><b aria-hidden="true">03</b><h3>Resolva no quadro de tarefas</h3><p>Cada reclamação vira um cartão com responsável e prazo. A equipe trata e você acompanha até resolver.</p></li>
+        <li class="passo revelar"><b aria-hidden="true">02</b><h3>Veja o que importa</h3><p>A nota e o comentário chegam no mesmo lugar. Nota baixa ou reclamação? Você recebe um alerta no WhatsApp na hora.</p></li>
+        <li class="passo revelar"><b aria-hidden="true">03</b><h3>Resolva e ganhe avaliações</h3><p>Cada reclamação vira um cartão com responsável e prazo, até resolver. E quem deu nota alta é convidado a avaliar a casa no Google.</p></li>
       </ol>
     </div>
   </section>
@@ -316,10 +325,25 @@
     </div>
   </section>
 
+  <!-- Resultados (2026-12-08): o que o painel acompanha. Sem números: só entram números reais de cliente, com nome da casa. -->
+  <section class="sec" id="resultados" aria-labelledby="resultados-titulo">
+    <div class="sec__in">
+      <span class="tag revelar">Resultados</span>
+      <h2 class="revelar" id="resultados-titulo">O que você passa a <em>acompanhar</em></h2>
+      <p class="sub revelar">Os números que mostram se o atendimento está melhorando, no painel, por unidade.</p>
+      <ul class="resultados revelar">
+        <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg></span><h3>Nota de avaliação</h3><p>A nota de cada unidade e de cada atendente, mês a mês, para ver se está subindo.</p></li>
+        <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6Z"/><path d="M9 11.5h6M9 8.5h6"/></svg></span><h3>Mais avaliações</h3><p>Quem deu nota alta é convidado a avaliar a casa no Google.</p></li>
+        <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>Ocorrências resolvidas</h3><p>Cada reclamação tem responsável, e você vê quantas já foram resolvidas.</p></li>
+        <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Tempo de resposta</h3><p>O ranking mostra quanto tempo cada unidade leva para agir em cada reclamação.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Depoimentos (2026-11-23): textos escritos pela equipe e publicados com a autorização dos clientes, segundo o
        próprio Opiina. Assinados pela casa e pela função, sem nome de pessoa; sem números nem resultados (regra 2).
        Trocar por frases dos próprios clientes quando vierem. -->
-  <section class="sec" id="depoimentos" aria-labelledby="depoimentos-titulo">
+  <section class="sec sec--suave" id="depoimentos" aria-labelledby="depoimentos-titulo">
     <div class="sec__in">
       <span class="tag revelar">Depoimentos</span>
       <h2 class="revelar" id="depoimentos-titulo">O que dizem <em>nossos clientes</em></h2>
@@ -342,7 +366,7 @@
           </div>
         </li>
         <li class="depoimento" aria-roledescription="slide" aria-label="3 de 6">
-          <blockquote class="depoimento__frase"><p>Reclamação ficava perdida no WhatsApp. Agora cada uma vira um card, alguém fica responsável e eu acompanho até resolver.</p></blockquote>
+          <blockquote class="depoimento__frase"><p>Reclamação ficava perdida no WhatsApp. Agora cada uma vira um cartão, alguém fica responsável e eu acompanho até resolver.</p></blockquote>
           <div class="depoimento__autor">
             <img src="assets/img/clientes/ordos-burger.jpg" width="150" height="150" loading="lazy" alt="">
             <span><strong>Ordo's Burger</strong><small>Gerência</small></span>
@@ -392,7 +416,7 @@
     <div class="sec__in">
       <span class="tag revelar">Planos</span>
       <h2 class="revelar" id="planos-titulo">Planos pra sua <em>operação</em></h2>
-      <p class="sub revelar">Start, Pro e Redes têm todas as funções. Muda só quantas unidades e quantos usuários você precisa. Quer só o canal de denúncias? Tem o Essencial. Todos começam com 7 dias grátis, sem fidelidade e sem multa.</p>
+      <p class="sub revelar">Start, Pro e Redes têm todas as funções. Muda só quantas unidades e quantos usuários você precisa. Quer só o canal de denúncias? Tem o Essencial. Todos têm 7 dias grátis, sem cobrança. Sem fidelidade e sem multa.</p>
       <!-- 2026-12-07 (cliente: "lá na LP da NPS em planos não tem botão"): o mesmo seletor da landing do canal.
            Aqui o padrão é "Pesquisa NPS + canal" (Start/Pro/Redes); "Só o canal de denúncias" mostra o Essencial.
            Muda a regra de 2026-12-03 "Essencial só na landing do canal" (decisão do cliente). Sem JS, os dois aparecem. -->
@@ -409,7 +433,7 @@
            mostra a troca ("por mais R$ 150…"). O Redes (R$ 697) serve de âncora de preço. -->
       <div class="planos__inclui revelar">
         <p class="planos__inclui-titulo">Em todos os planos</p>
-        <ul><li>Pesquisa por link e QR Code</li><li>Painel com a nota e os comentários</li><li>Quadro de tarefas (Kanban)</li><li>IA que organiza os comentários</li><li>Ranking de unidades e atendentes</li><li>Canal de denúncias para clientes e equipe</li><li>Avaliações do Google, iFood e Tripadvisor</li><li>Cadastro dos clientes que responderam</li><li>Central de ajuda e suporte</li></ul>
+        <ul><li>Pesquisa por link e QR Code</li><li>Painel com a nota e os comentários</li><li>Alerta no WhatsApp de nota baixa ou reclamação</li><li>Convite para o cliente satisfeito avaliar no Google</li><li>Quadro de tarefas (Kanban)</li><li>IA que organiza os comentários</li><li>Ranking de unidades e atendentes</li><li>Canal de denúncias para clientes e equipe</li><li>Avaliações do Google, iFood e Tripadvisor</li><li>Cadastro dos clientes que responderam</li><li>Central de ajuda e suporte</li></ul>
       </div>
       <div class="planos planos--chamariz planos--compacto">
         <article class="plano revelar" id="plano-start" aria-labelledby="plano-start-nome">
@@ -420,7 +444,8 @@
           <p class="plano__unidade"><strong>R$ 147</strong> por unidade</p>
           <ul><li><strong>1</strong> unidade · <strong>3</strong> usuários</li><li>Todas as funções do Opiina</li></ul>
           <p class="plano__comparar">+ R$ 150/mês: o <a href="#plano-pro">Pro</a> tem 3 unidades e 10 usuários.</p>
-          <a class="btn btn--plano btn--plano-contorno" href="index.html?plano=start#demonstracao">Quero o Start</a>
+          <a class="btn btn--plano btn--plano-contorno" href="index.html?plano=start&amp;teste=1#demonstracao">Testar 7 dias grátis</a>
+          <a class="btn btn--plano btn--plano-claro" href="/onboarding?plan=start&amp;modo=assinar">Assinar agora</a>
         </article>
         <article class="plano plano--destaque revelar" style="--d:.1s" id="plano-pro" aria-labelledby="plano-pro-nome">
           <span class="ptag ptag--pop">Mais popular</span>
@@ -429,7 +454,8 @@
           <p class="plano__preco">R$ 297,00<small>/mês</small></p>
           <p class="plano__unidade plano__unidade--destaque">Com 3 unidades, sai a <strong>R$ 99</strong> cada</p>
           <ul><li>Até <strong>3</strong> unidades · <strong>10</strong> usuários</li><li>Todas as funções do Opiina</li></ul>
-          <a class="btn btn--plano" href="index.html?plano=pro#demonstracao">Quero o Pro</a>
+          <a class="btn btn--plano" href="index.html?plano=pro&amp;teste=1#demonstracao">Testar 7 dias grátis</a>
+          <a class="btn btn--plano btn--plano-claro" href="/onboarding?plan=pro&amp;modo=assinar">Assinar agora</a>
           <p class="plano__garantido">7 dias grátis · sem fidelidade</p>
         </article>
         <article class="plano revelar" style="--d:.2s" id="plano-redes" aria-labelledby="plano-redes-nome">
@@ -438,7 +464,8 @@
           <p class="plano__desc">Para a rede toda, sem limite.</p>
           <p class="plano__preco">R$ 697,00<small>/mês</small></p>
                     <ul><li>Unidades e usuários <strong>ilimitados</strong></li><li>Todas as funções do Opiina</li></ul>
-          <a class="btn btn--plano btn--plano-contorno" href="index.html?plano=redes#demonstracao">Quero o Redes</a>
+          <a class="btn btn--plano btn--plano-contorno" href="index.html?plano=redes&amp;teste=1#demonstracao">Testar 7 dias grátis</a>
+          <a class="btn btn--plano btn--plano-claro" href="/onboarding?plan=redes&amp;modo=assinar">Assinar agora</a>
         </article>
       </div>
       </div>
@@ -450,7 +477,8 @@
             <h3 id="plano-essencial-nome">Essencial</h3>
             <p class="plano__desc">Tudo o que o canal faz, para uma unidade.</p>
             <p class="plano__preco">R$ 97,00<small>/mês</small></p>
-            <a class="btn btn--plano" href="index.html?plano=essencial#demonstracao">Quero o Essencial</a>
+            <a class="btn btn--plano" href="index.html?plano=essencial&amp;teste=1#demonstracao">Testar 7 dias grátis</a>
+          <a class="btn btn--plano btn--plano-claro" href="/onboarding?plan=essencial&amp;modo=assinar">Assinar agora</a>
             <p class="plano__garantido">7 dias grátis · sem fidelidade</p>
           </div>
           <div class="plano-largo__itens">
@@ -469,6 +497,12 @@
           </div>
         </article>
       </div>
+      <p class="planos__teste revelar">Nada é cobrado nos 7 dias grátis. Toque em "Testar 7 dias grátis", mande seus dados pelo WhatsApp e a gente cria a sua conta, configura tudo e libera o painel. Quer pular o teste? Use "Assinar agora".</p>
+      <div class="pag-seguro revelar">
+        <p class="pag-seguro__linha"><span class="pag-seguro__ssl"><svg class="pag-seguro__cadeado" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><strong>Compra segura</strong> · conexão SSL</span></span><span class="pag-seguro__sep" aria-hidden="true"></span><span>Pagamento pela</span><img class="pag-seguro__stripe" src="assets/img/pagamento/stripe.webp" width="2000" height="926" alt="Stripe" loading="lazy" decoding="async"></p>
+        <ul class="pag-seguro__bandeiras" aria-label="Cartões de crédito aceitos"><li><svg viewBox="0 0 48 32" role="img" aria-label="Visa"><rect x=".5" y=".5" width="47" height="31" rx="5" fill="#fff" stroke="#D5DEEC"/><text x="24" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="900" font-style="italic" fill="#1A1F71" letter-spacing=".5">VISA</text></svg></li><li><svg viewBox="0 0 48 32" role="img" aria-label="Mastercard"><rect x=".5" y=".5" width="47" height="31" rx="5" fill="#fff" stroke="#D5DEEC"/><circle cx="20" cy="16" r="8" fill="#EB001B"/><circle cx="28" cy="16" r="8" fill="#F79E1B"/><path d="M24 9.07a8 8 0 0 1 0 13.86 8 8 0 0 1 0-13.86Z" fill="#FF5F00"/></svg></li><li><svg viewBox="0 0 48 32" role="img" aria-label="Elo"><rect x=".5" y=".5" width="47" height="31" rx="5" fill="#fff" stroke="#D5DEEC"/><text x="24" y="21.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="900" fill="#111">elo</text></svg></li><li><svg viewBox="0 0 48 32" role="img" aria-label="American Express"><rect x=".5" y=".5" width="47" height="31" rx="5" fill="#fff" stroke="#D5DEEC"/><rect x="4" y="7" width="40" height="18" rx="3" fill="#006FCF"/><text x="24" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="900" fill="#fff" letter-spacing=".5">AMEX</text></svg></li></ul>
+        <p class="pag-seguro__nota">O Opiina não vê nem guarda os dados do seu cartão.</p>
+      </div>
       <p class="planos__garantia revelar"><strong>Garantia de 7 dias:</strong> pediu em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro.</p>
       <p class="fino planos__ajuda revelar">Não sabe qual plano escolher? <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20ajuda%20para%20escolher%20o%20plano." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
     </div>
@@ -482,14 +516,14 @@
       <h2 class="revelar" id="duvidas-titulo">Perguntas <em>frequentes</em></h2>
       <div class="faq revelar">
         <details><summary>O que a pesquisa NPS do Opiina faz?</summary><p>Mostra o que o cliente achou da visita (a nota e o comentário) e organiza o que precisa ser resolvido num quadro de tarefas, com responsável e prazo. Os planos também trazem o canal de denúncias, a IA que organiza os comentários e o ranking de unidades.</p></details>
-        <details><summary>O que é NPS?</summary><p>É uma nota que mostra o quanto o cliente recomendaria a sua casa. No Opiina a pergunta vai de 0 a 5: quem dá 5 é promotor, 4 é neutro e de 0 a 3 é detrator. O NPS é a porcentagem de promotores menos a de detratores.</p></details>
+        <details><summary>O que é NPS?</summary><p>É uma nota que mostra o quanto o cliente recomendaria a sua casa. No Opiina a pergunta vai de 0 a 10: quem dá 9 ou 10 é promotor, 7 ou 8 é neutro e de 0 a 6 é detrator. O NPS é a porcentagem de promotores menos a de detratores.</p></details>
         <details><summary>Como a pesquisa chega no cliente?</summary><p>Cada unidade tem o próprio link e QR Code. Imprima o QR Code para a mesa ou o balcão, ou mande o link por mensagem. O cliente responde pelo celular, sem baixar aplicativo, e a resposta cai direto no painel.</p></details>
         <details><summary>Posso ver o Opiina antes de testar?</summary><p>Sim. Toque em <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20ver%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir uma demonstração</a> e fale com a gente pelo WhatsApp: em cerca de 20 minutos mostramos o painel funcionando e tiramos suas dúvidas.</p></details>
         <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O painel abre no navegador, no endereço da sua empresa (sua-marca.opiina.com), no computador ou no celular.</p></details>
         <details><summary>Vocês ajudam a configurar?</summary><p>Sim, a implantação vem em todos os planos: a gente configura a pesquisa e o canal de denúncias na sua conta e faz um treinamento de cerca de 20 minutos, por vídeo, com o gestor.</p></details>
         <details><summary>O canal de denúncias vem junto?</summary><p>Sim. Os planos Start, Pro e Redes trazem o canal de denúncias para clientes e equipe, que ajuda a cumprir a Lei 14.457/2022 e a NR-1. <a href="canal-de-denuncias.html">Conhecer o canal de denúncias</a>.</p></details>
-        <details><summary>Como funciona o pagamento?</summary><p>Você escolhe o plano, cria a conta e usa o Opiina por 7 dias grátis. Para continuar depois disso, o pagamento é feito pelo próprio painel, numa página segura da Stripe.</p></details>
-        <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, sem multa e sem fidelidade. O acesso continua até o fim do mês já pago. Nos 7 dias grátis você não paga nada, e se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro. Se não fizer o pagamento depois do 7º dia grátis, o painel fica bloqueado.</p></details>
+        <details><summary>Como funciona o pagamento?</summary><p>Para testar, toque em "Testar 7 dias grátis" e mande seus dados pelo WhatsApp: a gente libera o painel por 7 dias, sem cobrança. Para assinar, toque em "Assinar agora", crie a conta e pague numa página segura da Stripe; a mensalidade é cobrada no cartão todo mês. Dá para trocar de plano ou cancelar quando quiser.</p></details>
+        <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, sem multa e sem fidelidade. O acesso continua até o fim do mês já pago. Cancelando nos 7 dias grátis, nada é cobrado. E se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro.</p></details>
         <details><summary>Serve pra uma casa só ou pra rede?</summary><p>Os dois. O Start é para 1 unidade, o Pro para até 3 e o Redes não tem limite de unidades nem de usuários. Todos têm as mesmas funções.</p></details>
         <details><summary>Preciso treinar a equipe toda?</summary><p>Não. O fluxo é o de sempre: pergunta, vê a nota, trata a reclamação. E o painel tem uma central de ajuda com tutoriais passo a passo.</p></details>
       </div>
@@ -535,10 +569,19 @@
       </div>
     </nav>
     <div class="rodape__base">
-    <span>© <span data-ano>2026</span> Opiina</span>
+    <span>© <span data-ano>2026</span> Opiina · <a href="termos-de-uso.html">Termos de uso</a> · <a href="politica-de-privacidade.html">Privacidade</a></span>
+      <p class="rodape__empresa">AIO Suporte Consultoria e Locação de Equipamentos de Tecnologia Ltda. · CNPJ 38.237.312/0001-96 · Rua 2 de Outubro, 23, Parquelândia, Fortaleza/CE, CEP 60455-040</p>
     <p class="rodape__credito"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="assets/img/devmais-logo-dark.svg" alt="Dev+" height="20"></a> Desenvolvido por <a href="https://devmais.com">Dev+</a> · <a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>
     </div>
   </footer>
+
+
+  <!-- Barra de ação no celular (2026-12-08): aparece fora do topo, dos planos, do formulário e do CTA final -->
+  <div class="barra-acao" data-barra-acao inert>
+    <a class="btn btn--solido barra-acao__teste" href="index.html?plano=pesquisa&amp;teste=1#demonstracao">Testar 7 dias grátis</a>
+    <a class="btn btn--contorno barra-acao__zap" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20saber%20mais%20da%20pesquisa%20NPS." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.3 1.6 1.9 3.3 3.6 3.8l1.1-1 1.6.8c-.2.9-.9 1.5-1.8 1.4-2.8-.3-5.3-2.8-5.6-5.6-.1-.9.5-1.6 1.4-1.8l.8 1.6Z"/></svg>WhatsApp</a>
+  </div>
+
 
   <!-- Voltar ao início: sem JS é um link comum para o hero; com JS aparece só depois que o hero sai da tela -->
   <a class="voltar-topo" href="#inicio" aria-label="Voltar ao início" data-voltar-topo>

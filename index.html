@@ -12,7 +12,10 @@
   <meta property="og:description" content="Saiba o que o cliente achou antes de ele ir embora e resolva antes de virar reclamação no Google.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Opiina">
-  <meta property="og:image" content="https://opiina.com/logo-opiina.png">
+  <meta property="og:image" content="https://opiina.com/assets/img/compartilhar/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/logo-opiina-64.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +25,11 @@
   <script src="https://cdn.jsdelivr.net/npm/motion@11.13.5/dist/motion.js" integrity="sha384-BG8qTQ2lHxZvmqmFjpdCovyBi1i7jBhaPXWloglhSI67vEAcYXTxhQWvCjvdYrnU" crossorigin="anonymous" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
+  <script src="assets/js/barra-acao.js" defer></script>
   <script src="assets/js/demonstracao.js" defer></script>
+  <!-- faq-schema -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que o Opiina faz?","acceptedAnswer":{"@type":"Answer","text":"Mostra o que o cliente achou da visita. Ele responde pelo QR Code da mesa, a nota e o comentário chegam no painel e o que pede ação vira uma tarefa com responsável. O Opiina também traz um canal de denúncias para clientes e equipe relatarem o que viram de errado."}},{"@type":"Question","name":"Como eu contrato?","acceptedAnswer":{"@type":"Answer","text":"De dois jeitos. Escolha o plano na página da pesquisa NPS ou do canal de denúncias e toque em \"Testar 7 dias grátis\" (a gente libera o teste pelo WhatsApp) ou em \"Assinar agora\". Ou peça uma demonstração: em cerca de 20 minutos, pelo WhatsApp, mostramos o painel e indicamos o plano."}},{"@type":"Question","name":"Qual produto eu escolho?","acceptedAnswer":{"@type":"Answer","text":"Para saber o que o cliente achou e organizar as reclamações, a pesquisa de satisfação, que já traz o canal de denúncias. Se você precisa só de um lugar para clientes e equipe relatarem o que viram de errado, por exemplo para ajudar a cumprir a Lei 14.457/2022 e a NR-1, o canal de denúncias. Na dúvida, a gente indica na demonstração."}},{"@type":"Question","name":"Posso ter os dois?","acceptedAnswer":{"@type":"Answer","text":"Pode. Os planos Start, Pro e Redes têm a pesquisa NPS, o canal de denúncias e todas as outras funções do Opiina. Muda só quantas unidades e quantos usuários você precisa."}},{"@type":"Question","name":"Tem teste grátis?","acceptedAnswer":{"@type":"Answer","text":"Tem. Todos os planos têm 7 dias grátis. Toque em \"Testar 7 dias grátis\" no plano, mande seus dados pelo WhatsApp e a gente cria a sua conta, configura tudo e libera o painel. Nada é cobrado nesses dias."}},{"@type":"Question","name":"Posso cancelar?","acceptedAnswer":{"@type":"Answer","text":"Sim, quando quiser, sem multa e sem fidelidade. O acesso continua até o fim do mês já pago. Se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro. Cancelando nos 7 dias grátis, nada é cobrado."}},{"@type":"Question","name":"Preciso instalar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. O painel abre no navegador, no endereço da sua empresa (sua-marca.opiina.com), no computador ou no celular."}}]}</script>
+  <!-- /faq-schema -->
 </head>
 <body>
   <!-- Foco em restaurantes e venda por demonstração (cliente, 2026-12-07, depois da análise do Falaê):
@@ -99,9 +106,9 @@
             <p class="lede surgir s-suave" style="--d:.6s">O cliente responde pelo QR Code da mesa, sem baixar aplicativo. A reclamação chega no painel com alguém responsável por resolver, antes de virar uma estrela no Google. Para restaurantes e redes.</p>
             <div class="acoes">
               <a class="btn btn--solido btn--grande surgir s-botao" style="--d:.72s" href="#demonstracao">Pedir uma demonstração</a>
-              <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="#como-funciona">Ver como funciona</a>
+              <a class="btn btn--contorno btn--grande surgir s-lado" style="--d:.82s" href="index.html?teste=1#demonstracao">Testar 7 dias grátis</a>
             </div>
-            <p class="fino surgir s-suave" style="--d:.9s"><strong>Demonstração de 20 minutos pelo WhatsApp.</strong> Implantação feita por nós e sem fidelidade.</p>
+            <p class="fino surgir s-suave" style="--d:.9s"><strong>Demonstração de 20 minutos pelo WhatsApp.</strong> Implantação feita por nós e sem fidelidade. · <a href="#como-funciona">Ver como funciona</a></p>
           </div>
         </section>
 
@@ -116,7 +123,7 @@
           </li>
           <li class="fato surgir s-fato" style="--d:1.15s">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4"/></svg>
-            Planos a partir de R$ 147/mês, sem fidelidade
+            7 dias grátis e planos a partir de R$ 147/mês
           </li>
         </ul>
       </div>
@@ -144,8 +151,8 @@
         <h2 class="revelar" id="como-titulo">Do QR Code na mesa <em>à reclamação resolvida.</em></h2>
         <ol class="passos-home">
           <li class="revelar"><span class="passos-home__n">01</span><strong>O cliente responde em segundos</strong><span>Pelo QR Code da mesa ou do balcão, no celular, sem baixar aplicativo. Cada unidade tem o seu.</span></li>
-          <li class="revelar" style="--d:.06s"><span class="passos-home__n">02</span><strong>A nota e o comentário chegam no painel</strong><span>A IA organiza os comentários e o ranking mostra como vai cada unidade e cada atendente.</span></li>
-          <li class="revelar" style="--d:.12s"><span class="passos-home__n">03</span><strong>Alguém fica responsável por resolver</strong><span>O que pede ação vai para o quadro de tarefas, com responsável, até ser resolvido.</span></li>
+          <li class="revelar" style="--d:.06s"><span class="passos-home__n">02</span><strong>A nota e o comentário chegam no painel</strong><span>Nota baixa ou reclamação? O gestor recebe um alerta no WhatsApp. A IA organiza os comentários e o ranking mostra como vai cada unidade e cada atendente.</span></li>
+          <li class="revelar" style="--d:.12s"><span class="passos-home__n">03</span><strong>Alguém resolve, e o satisfeito vai ao Google</strong><span>O que pede ação vai para o quadro de tarefas, com responsável, até ser resolvido. Quem deu nota alta é convidado a avaliar a casa no Google.</span></li>
         </ol>
         <p class="fino passos-home__mais revelar">Quer ver isso funcionando na sua casa? <a href="#demonstracao">Peça uma demonstração</a></p>
       </div>
@@ -228,9 +235,24 @@
       </div>
     </section>
 
+    <!-- Resultados (2026-12-08): o que o painel acompanha. Sem números: só entram números reais de cliente, com nome da casa. -->
+    <section class="sec" id="resultados" aria-labelledby="resultados-titulo">
+      <div class="sec__in">
+        <span class="tag revelar">Resultados</span>
+        <h2 class="revelar" id="resultados-titulo">O que você passa a <em>acompanhar</em></h2>
+        <p class="sub revelar">Os números que mostram se o atendimento está melhorando, no painel, por unidade.</p>
+        <ul class="resultados revelar">
+          <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg></span><h3>Nota de avaliação</h3><p>A nota de cada unidade e de cada atendente, mês a mês, para ver se está subindo.</p></li>
+          <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6Z"/><path d="M9 11.5h6M9 8.5h6"/></svg></span><h3>Mais avaliações</h3><p>Quem deu nota alta é convidado a avaliar a casa no Google.</p></li>
+          <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>Ocorrências resolvidas</h3><p>Cada reclamação tem responsável, e você vê quantas já foram resolvidas.</p></li>
+          <li class="resultado"><span class="resultado__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Tempo de resposta</h3><p>O ranking mostra quanto tempo cada unidade leva para agir em cada reclamação.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Depoimentos (2026-11-23): textos escritos pela equipe e publicados com a autorização dos clientes, segundo o
          próprio Opiina. Assinados pela casa e pela função, sem nome de pessoa; sem números nem resultados (regra 2). -->
-    <section class="sec" id="depoimentos" aria-labelledby="depoimentos-titulo">
+    <section class="sec sec--suave" id="depoimentos" aria-labelledby="depoimentos-titulo">
       <div class="sec__in">
         <span class="tag revelar">Depoimentos</span>
         <h2 class="revelar" id="depoimentos-titulo">O que dizem <em>nossos clientes</em></h2>
@@ -251,7 +273,7 @@
             </div>
           </li>
           <li class="depoimento" aria-roledescription="slide" aria-label="3 de 6">
-            <blockquote class="depoimento__frase"><p>Reclamação ficava perdida no WhatsApp. Agora cada uma vira um card, alguém fica responsável e eu acompanho até resolver.</p></blockquote>
+            <blockquote class="depoimento__frase"><p>Reclamação ficava perdida no WhatsApp. Agora cada uma vira um cartão, alguém fica responsável e eu acompanho até resolver.</p></blockquote>
             <div class="depoimento__autor">
               <img src="assets/img/clientes/ordos-burger.jpg" width="150" height="150" loading="lazy" alt="">
               <span><strong>Ordo's Burger</strong><small>Gerência</small></span>
@@ -302,14 +324,16 @@
       <div class="sec__in">
         <div class="demo-pedido revelar">
           <div class="demo-pedido__texto">
-            <span class="tag">Demonstração</span>
-            <h2 id="demo-form-titulo">Veja o Opiina <em>na sua operação.</em></h2>
-            <p>Em cerca de 20 minutos, pelo WhatsApp, mostramos o painel funcionando, tiramos suas dúvidas e indicamos o plano certo para o tamanho da sua casa ou rede.</p>
+            <span class="tag" data-demo-tag>Demonstração</span>
+            <h2 id="demo-form-titulo" data-demo-titulo>Veja o Opiina <em>na sua operação.</em></h2>
+            <p data-demo-lede>Em cerca de 20 minutos, pelo WhatsApp, mostramos o painel funcionando, tiramos suas dúvidas e indicamos o plano certo para o tamanho da sua casa ou rede.</p>
             <ul class="lista">
-              <li>Sem compromisso e sem cartão</li>
+              <li>Respondemos no mesmo dia</li>
+              <li data-demo-cartao>Sem compromisso e sem cartão</li>
               <li>A gente configura tudo e treina o gestor</li>
               <li>Sem fidelidade: cancela quando quiser</li>
             </ul>
+            <p class="demo-pedido__teste" data-demo-alternativa>Prefere testar antes? <a href="index.html?teste=1#demonstracao">Peça os 7 dias grátis</a>: a gente cria a conta e libera o painel, sem cobrança.</p>
           </div>
           <form class="demo-form" data-demo-form novalidate>
             <div class="demo-form__campo">
@@ -342,7 +366,7 @@
               </div>
             </div>
             <div class="demo-form__campo">
-              <label for="demo-interesse">O que você quer ver?</label>
+              <label for="demo-interesse" data-demo-rotulo>O que você quer ver?</label>
               <select id="demo-interesse" name="interesse">
                 <option value="pesquisa">Pesquisa de satisfação (NPS)</option>
                 <option value="canal">Só o canal de denúncias</option>
@@ -354,7 +378,7 @@
                 <option value="nao-sei">Ainda não sei</option>
               </select>
             </div>
-            <button class="btn btn--solido btn--grande demo-form__enviar" type="submit">Pedir demonstração pelo WhatsApp</button>
+            <button class="btn btn--solido btn--grande demo-form__enviar" type="submit" data-demo-enviar>Pedir demonstração pelo WhatsApp</button>
             <p class="demo-form__nota">Abre o WhatsApp com a mensagem pronta para você enviar ao (85) 99760-4444. <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20ver%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Prefere escrever do seu jeito?</a></p>
             <p class="demo-form__ok" role="status" data-demo-ok hidden></p>
           </form>
@@ -370,11 +394,11 @@
         <h2 class="revelar" id="duvidas-titulo">Perguntas <em>frequentes</em></h2>
         <div class="faq revelar">
           <details><summary>O que o Opiina faz?</summary><p>Mostra o que o cliente achou da visita. Ele responde pelo QR Code da mesa, a nota e o comentário chegam no painel e o que pede ação vira uma tarefa com responsável. O Opiina também traz um canal de denúncias para clientes e equipe relatarem o que viram de errado.</p></details>
-          <details><summary>Como eu contrato?</summary><p>Peça uma demonstração. Em cerca de 20 minutos, pelo WhatsApp, mostramos o painel e indicamos o plano. Depois a gente configura a sua conta e faz um treinamento rápido com o gestor.</p></details>
+          <details><summary>Como eu contrato?</summary><p>De dois jeitos. Escolha o plano na página da <a href="pesquisa-nps.html#planos">pesquisa NPS</a> ou do <a href="canal-de-denuncias.html#planos">canal de denúncias</a> e toque em "Testar 7 dias grátis" (a gente libera o teste pelo WhatsApp) ou em "Assinar agora". Ou peça uma demonstração: em cerca de 20 minutos, pelo WhatsApp, mostramos o painel e indicamos o plano.</p></details>
           <details><summary>Qual produto eu escolho?</summary><p>Para saber o que o cliente achou e organizar as reclamações, a <a href="pesquisa-nps.html">pesquisa de satisfação</a>, que já traz o canal de denúncias. Se você precisa só de um lugar para clientes e equipe relatarem o que viram de errado, por exemplo para ajudar a cumprir a Lei 14.457/2022 e a NR-1, o <a href="canal-de-denuncias.html">canal de denúncias</a>. Na dúvida, a gente indica na demonstração.</p></details>
           <details><summary>Posso ter os dois?</summary><p>Pode. Os planos Start, Pro e Redes têm a pesquisa NPS, o canal de denúncias e todas as outras funções do Opiina. Muda só quantas unidades e quantos usuários você precisa.</p></details>
-          <details><summary>Tem teste grátis?</summary><p>Tem. Todos os planos começam com 7 dias grátis. Para continuar depois disso, o pagamento é feito pelo próprio painel, numa página segura da Stripe.</p></details>
-          <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, sem multa e sem fidelidade. O acesso continua até o fim do mês já pago. Se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro. Se não fizer o pagamento depois do 7º dia grátis, o painel fica bloqueado.</p></details>
+          <details><summary>Tem teste grátis?</summary><p>Tem. Todos os planos têm 7 dias grátis. Toque em "Testar 7 dias grátis" no plano, mande seus dados pelo WhatsApp e a gente cria a sua conta, configura tudo e libera o painel. Nada é cobrado nesses dias.</p></details>
+          <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, sem multa e sem fidelidade. O acesso continua até o fim do mês já pago. Se pedir em até 7 dias depois da primeira cobrança, devolvemos o valor inteiro. Cancelando nos 7 dias grátis, nada é cobrado.</p></details>
           <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O painel abre no navegador, no endereço da sua empresa (sua-marca.opiina.com), no computador ou no celular.</p></details>
         </div>
         <p class="fino faq__ajuda revelar">Ficou com alguma dúvida? <a href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
@@ -433,10 +457,19 @@
       </div>
     </nav>
     <div class="rodape__base">
-      <span>© <span data-ano>2026</span> Opiina</span>
+      <span>© <span data-ano>2026</span> Opiina · <a href="termos-de-uso.html">Termos de uso</a> · <a href="politica-de-privacidade.html">Privacidade</a></span>
+      <p class="rodape__empresa">AIO Suporte Consultoria e Locação de Equipamentos de Tecnologia Ltda. · CNPJ 38.237.312/0001-96 · Rua 2 de Outubro, 23, Parquelândia, Fortaleza/CE, CEP 60455-040</p>
       <p class="rodape__credito"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="assets/img/devmais-logo-dark.svg" alt="Dev+" height="20"></a> Desenvolvido por <a href="https://devmais.com">Dev+</a> · <a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>
     </div>
   </footer>
+
+
+  <!-- Barra de ação no celular (2026-12-08): aparece fora do topo, dos planos, do formulário e do CTA final -->
+  <div class="barra-acao" data-barra-acao inert>
+    <a class="btn btn--solido barra-acao__teste" href="index.html?teste=1#demonstracao">Testar 7 dias grátis</a>
+    <a class="btn btn--contorno barra-acao__zap" href="https://wa.me/5585997604444?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Opiina%20e%20quero%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.3 1.6 1.9 3.3 3.6 3.8l1.1-1 1.6.8c-.2.9-.9 1.5-1.8 1.4-2.8-.3-5.3-2.8-5.6-5.6-.1-.9.5-1.6 1.4-1.8l.8 1.6Z"/></svg>WhatsApp</a>
+  </div>
+
 
   <!-- Voltar ao início: sem JS é um link comum para o hero; com JS aparece só depois que o hero sai da tela -->
   <a class="voltar-topo" href="#inicio" aria-label="Voltar ao início" data-voltar-topo>

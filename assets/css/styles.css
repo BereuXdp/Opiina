@@ -294,6 +294,15 @@ h1 em, h2 em {
   background: #16803D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat;
 }
 .planos__garantia + .planos__ajuda { margin-top: 16px; }
+/* Teste grátis com cartão (2026-12-07): linha acima da garantia e link de demonstração embaixo do botão do plano */
+.planos__teste { max-width: 720px; margin: 28px auto 0; color: var(--mudo); font-size: 15px; line-height: 1.55; text-align: center; }
+.planos__teste + .planos__garantia { margin-top: 14px; }
+/* Segundo botão do plano (2026-12-07): "Assinar agora", paga já, sem teste */
+.btn--plano.btn--plano-claro, .plano--destaque .btn--plano.btn--plano-claro { margin-top: 10px; border: 1px solid transparent; background: #EAF2FF; box-shadow: none; color: var(--link); }
+.btn--plano.btn--plano-claro:hover, .plano--destaque .btn--plano.btn--plano-claro:hover { background: #DCE9FF; }
+.plano-largo__compra .btn--plano.btn--plano-claro { margin-top: 10px; }
+.demo-pedido__teste { margin-top: 18px; color: var(--mudo); font-size: 15px; line-height: 1.55; }
+.demo-pedido__teste a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .faq__ajuda { margin-top: 24px; }
 
 /* Faixa de fatos (só informações verificadas) */
@@ -1196,6 +1205,9 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
 .plano-largo__nota { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--linha); color: var(--mudo); font-size: 14px; line-height: 1.55; }
 .link-texto { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .link-texto[hidden] { display: none; }
+/* Alvo de toque ≥ 44px sem mudar o desenho do texto (2026-12-08) */
+.link-texto { position: relative; }
+.link-texto::after { content: ""; position: absolute; inset: -11px -4px; }
 
 @media (max-width: 900px) {
   .plano-largo { grid-template-columns: 1fr; }
@@ -1369,3 +1381,63 @@ h3 { font-weight: 600; letter-spacing: -.02em; }
   .hero--parceria .linha--menor { font-size: .62em; }
   .caminho { padding: 24px 20px; }
 }
+
+/* Selo "Pagamento seguro pela Stripe" (2026-12-08): abaixo dos planos e no cadastro, agora que o teste pede cartão */
+/* Selo de pagamento seguro (2026-12-08, cliente: "usa a logo da Stripe e esses selos"): só o que é verdade —
+   conexão SSL, Stripe e os cartões aceitos. Sem Site Blindado, Google ou Mercado Pago (não confirmados / não usados). */
+.pag-seguro { display: grid; justify-items: center; gap: 10px; max-width: 720px; margin: 18px auto 0; padding: 16px 20px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; color: var(--mudo); font-size: 14px; line-height: 1.45; text-align: center; }
+.pag-seguro__linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin: 0; }
+.pag-seguro__linha strong { color: var(--texto); font-weight: 600; }
+.pag-seguro__cadeado { flex: none; width: 18px; height: 18px; fill: none; stroke: #16803D; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pag-seguro__ssl { display: inline-flex; align-items: center; gap: 6px; }
+.pag-seguro__sep { width: 1px; height: 18px; margin: 0 4px; background: var(--linha); }
+.pag-seguro__stripe { width: auto; height: 30px; margin: -6px 0 -6px -8px; }
+.pag-seguro__bandeiras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pag-seguro__bandeiras svg { display: block; width: 48px; height: 32px; }
+.pag-seguro__nota { margin: 0; font-size: 13px; }
+.pag-seguro--esq { justify-items: start; margin: 14px 0 0; text-align: left; }
+.pag-seguro--esq .pag-seguro__linha, .pag-seguro--esq .pag-seguro__bandeiras { justify-content: flex-start; }
+.pag-seguro + .planos__garantia { margin-top: 16px; }
+@media (max-width: 560px) { .pag-seguro__sep { display: none; } .pag-seguro__ssl { flex-basis: 100%; justify-content: center; } }
+
+/* Aviso de cookies (2026-12-08): só aparece quando o GA4 ou o pixel da Meta estão ligados em analytics.js */
+.cookies { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; max-width: 760px; margin: 0 auto; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; box-shadow: 0 24px 60px -24px rgba(10, 26, 51, .45); color: var(--texto); font-size: 14px; line-height: 1.5; }
+.cookies p { flex: 1 1 320px; margin: 0; }
+.cookies a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cookies__acoes { display: flex; gap: 10px; }
+.cookies__acoes .btn { min-height: 44px; padding: 0 20px; }
+
+/* Barra de ação no celular (2026-12-08): "Testar 7 dias grátis" + WhatsApp, fixa embaixo; só até 900px e só com JS */
+.barra-acao { display: none; }
+@media (max-width: 900px) {
+  .barra-acao {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; gap: 10px; align-items: center;
+    padding: 10px max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: rgba(255, 255, 255, .96); border-top: 1px solid var(--linha);
+    box-shadow: 0 -10px 30px -18px rgba(10, 26, 51, .35);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transform: translateY(110%); transition: transform .3s var(--suave);
+  }
+  .barra-acao--visivel { transform: none; }
+  .barra-acao .btn { min-height: 48px; padding: 0 16px; font-size: 15px; }
+  .barra-acao__teste { flex: 1; justify-content: center; }
+  .barra-acao__zap { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+  .barra-acao__zap svg { width: 20px; height: 20px; fill: none; stroke: #16803D; stroke-width: 1.8; stroke-linejoin: round; }
+  .com-barra-acao .voltar-topo { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .barra-acao { transition: none; } }
+
+/* Resultados (2026-12-08): 4 números reais de um cliente; 4 colunas → 2 → 1 */
+.resultados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.resultado { padding: 26px 24px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; transition: transform .25s var(--suave); }
+.resultado:hover { transform: translateY(-4px); }
+.resultado__numero { display: block; font-size: clamp(32px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.resultado h3 { margin: 14px 0 6px; font-size: 18px; font-weight: 600; }
+.resultado p { margin: 0; color: var(--mudo); font-size: 15px; line-height: 1.5; }
+@media (max-width: 1099px) { .resultados { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .resultados { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .resultado { transition: none; } .resultado:hover { transform: none; } }
+.rodape__empresa { flex-basis: 100%; order: 3; margin: 0; color: var(--mudo); font-size: 13px; line-height: 1.5; }
+.resultado__icone { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--grad); }
+.resultado__icone svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

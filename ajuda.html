@@ -17,7 +17,7 @@
 </head>
 <body class="pagina-legal">
   <!-- Central de ajuda pública (pedido do cliente, 2026-12-04): como o sistema funciona por dentro, para visitantes.
-       Só fatos confirmados. Decisões do cliente: sem prazos por prioridade (ainda proposta), escala 0 a 5 (igual ao site),
+       Só fatos confirmados. Decisões do cliente: sem prazos por prioridade (ainda proposta), escala 0 a 10 (cliente, 2026-12-08),
        20 categorias sim, frequência de atualização das avaliações não.
        Imagens (2026-12-04): capturas do protótipo por tools/capturas-ajuda-site.mjs, recortadas sem prazos, desfechos, filtros e exportação. -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -126,15 +126,15 @@
         <p>Cada unidade tem o próprio link e QR Code da pesquisa. Imprima o QR Code para a mesa ou o balcão, ou mande o link por mensagem. O cliente responde pelo celular, sem baixar aplicativo, e a resposta cai direto no painel.</p>
         <div class="ajuda-figuras">
           <figure class="ajuda-figura"><img src="assets/img/ajuda/pesquisa-qr.webp" width="840" height="1172" alt="Janela com o QR Code e o link da pesquisa de uma unidade, com os botões Copiar link e Baixar QR Code" loading="lazy" decoding="async"><figcaption>Cada unidade tem o próprio QR Code e link.</figcaption></figure>
-          <figure class="ajuda-figura"><img src="assets/img/ajuda/pesquisa-cliente.webp" width="936" height="904" alt="Pesquisa no celular: pergunta de 0 a 5 com a nota 5 marcada e uma pergunta com estrelas" loading="lazy" decoding="async"><figcaption>O que o cliente responde, pelo celular.</figcaption></figure>
+          <figure class="ajuda-figura"><img src="assets/img/ajuda/pesquisa-cliente.webp" width="936" height="988" alt="Pesquisa no celular: pergunta de 0 a 10 com a nota 10 marcada e uma pergunta com estrelas" loading="lazy" decoding="async"><figcaption>O que o cliente responde, pelo celular.</figcaption></figure>
         </div>
 
         <h3>Como a nota é lida</h3>
-        <p>A pergunta vai de 0 a 5:</p>
+        <p>A pergunta vai de 0 a 10:</p>
         <dl class="ajuda-lista">
-          <div><dt><span class="ajuda-selo ajuda-selo--verde">5 · Promotor</span></dt><dd>Gostou e recomendaria a casa.</dd></div>
-          <div><dt><span class="ajuda-selo ajuda-selo--ambar">4 · Neutro</span></dt><dd>Ficou satisfeito, mas sem entusiasmo.</dd></div>
-          <div><dt><span class="ajuda-selo ajuda-selo--vermelho">0 a 3 · Detrator</span></dt><dd>Saiu insatisfeito. Vale tratar antes que vire reclamação.</dd></div>
+          <div><dt><span class="ajuda-selo ajuda-selo--verde">9 ou 10 · Promotor</span></dt><dd>Gostou e recomendaria a casa.</dd></div>
+          <div><dt><span class="ajuda-selo ajuda-selo--ambar">7 ou 8 · Neutro</span></dt><dd>Ficou satisfeito, mas sem entusiasmo.</dd></div>
+          <div><dt><span class="ajuda-selo ajuda-selo--vermelho">0 a 6 · Detrator</span></dt><dd>Saiu insatisfeito. Vale tratar antes que vire reclamação.</dd></div>
         </dl>
         <p><strong>O NPS</strong> é a porcentagem de promotores menos a porcentagem de detratores. Exemplo: com 60% de promotores e 15% de detratores, o NPS é 45.</p>
         <h3>O que acontece com cada resposta</h3>
@@ -165,7 +165,8 @@
   <footer class="rodape">
     <a class="marca marca--pequena" href="index.html" aria-label="Opiina — página inicial">
       <img class="marca__icone" src="assets/icons/logo-opiina-256.png" alt="" width="256" height="256">
-      <span>© 2026 Opiina</span>
+      <span>© 2026 Opiina · <a href="termos-de-uso.html">Termos de uso</a> · <a href="politica-de-privacidade.html">Privacidade</a></span>
+      <p class="rodape__empresa">AIO Suporte Consultoria e Locação de Equipamentos de Tecnologia Ltda. · CNPJ 38.237.312/0001-96 · Rua 2 de Outubro, 23, Parquelândia, Fortaleza/CE, CEP 60455-040</p>
     </a>
     <p class="rodape__credito"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="assets/img/devmais-logo-dark.svg" alt="Dev+" height="20"></a> Desenvolvido por <a href="https://devmais.com">Dev+</a> · <a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>
   </footer>

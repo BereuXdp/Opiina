@@ -56,6 +56,9 @@ function validarPlano() {
 
 // Pré-marca o plano vindo do link (ex.: "Começar com o Pro" na home).
 const planoDoLink = new URLSearchParams(location.search).get('plan');
+// Botão "Assinar agora" do site (2026-12-07): ?modo=assinar paga já, sem os 7 dias grátis
+const assinarAgora = new URLSearchParams(location.search).get('modo') === 'assinar';
+if (assinarAgora) document.querySelector('[data-sub-cadastro]').textContent = 'Escolha o plano, crie seu acesso e diga o nome da empresa. Depois você paga o plano na página segura da Stripe e já entra no painel.';
 const opcaoDoLink = opcoesPlano.find((opcao) => opcao.value === planoDoLink);
 if (opcaoDoLink) opcaoDoLink.checked = true;
 
@@ -196,12 +199,23 @@ function mostrarSucesso() {
   const preencher = (chave, texto) => { sucesso.querySelector(`[data-s="${chave}"]`).textContent = texto; };
 
   const texto = sucesso.querySelector('[data-sucesso-texto]');
-  texto.textContent = `${nome ? `${nome}, a` : 'A'} conta${empresa ? ` de ${empresa}` : ''} no Opiina foi criada. Seus 7 dias grátis começaram hoje: o pagamento é feito depois, pelo painel.`;
+  texto.textContent = `${nome ? `${nome}, a` : 'A'} conta${empresa ? ` de ${empresa}` : ''} no Opiina foi criada. ${assinarAgora ? 'Falta só o pagamento do plano.' : 'Falta só cadastrar o cartão: nada é cobrado agora.'}`;
   preencher('plano', `${plano.nome} · ${plano.preco} por mês`);
   preencher('endereco', endereco.textContent);
-  // 7 dias grátis (cliente, 2026-11-23): a conta entra direto no painel; o pagamento é feito depois, pelo painel
-  // (Checkout da Stripe → pagamento-concluido.html). Depois do 7º dia, sem pagamento, o painel fica bloqueado.
+  // 7 dias grátis com cartão (cliente, 2026-12-07): depois de criar a conta, o cliente cadastra o cartão no Checkout
+  // da Stripe (assinatura com trial_period_days: 7). Nada é cobrado agora; a primeira cobrança é no 8º dia.
+  // Volta em pagamento-concluido.html?teste=1. O painel só trava se essa cobrança falhar.
   const chavePlano = opcoesPlano.find((o) => o.checked).value;
+  const cobranca = new Date(); cobranca.setDate(cobranca.getDate() + 7);
+  const dataCobranca = cobranca.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  preencher('cobranca', assinarAgora ? `${plano.preco} hoje` : `${plano.preco} em ${dataCobranca}`);
+  if (assinarAgora) {
+    sucesso.querySelector('[data-passos-teste]').hidden = true;
+    sucesso.querySelector('[data-passos-assinar]').hidden = false;
+    sucesso.querySelector('[data-pagar]').textContent = 'Ir para o pagamento';
+  }
+  sucesso.querySelector('[data-pagar]').href = assinarAgora ? `pagamento-concluido.html?plan=${chavePlano}` : `pagamento-concluido.html?plan=${chavePlano}&teste=1`;
+  sucesso.querySelector('[data-pagar-nota]').textContent = assinarAgora ? `Cobrança de ${plano.preco} hoje, depois todo mês. Garantia: pediu em até 7 dias, devolvemos o valor inteiro.` : `Os 7 dias grátis começam hoje. Primeira cobrança: ${plano.preco} em ${dataCobranca}. Sem fidelidade: cancele quando quiser.`;
   // Com cupom: a indicação vai para o painel do parceiro como "Cadastrou"; o pagamento a marca como paga.
   const cupom = parceiros.normalizarCupom(campoCupom.value);
   sucesso.querySelector('[data-linha-cupom]').hidden = !cupom;
