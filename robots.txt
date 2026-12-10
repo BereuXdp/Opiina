@@ -1,0 +1,7 @@
+# Opiina — site público (2026-12-10)
+User-agent: *
+Allow: /
+# Demonstração do painel com dados fictícios: fora da busca
+Disallow: /painel/
+
+Sitemap: https://opiina.com/sitemap.xml
